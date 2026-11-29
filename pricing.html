@@ -82,11 +82,45 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            position: relative;
         }
         .rate-column.vip-banner {
             border: 2px solid #D4AF37;
             background: #151410;
-            position: relative;
+        }
+        .rate-column.standard-featured {
+            border: 2px solid #D4AF37;
+        }
+        .tier-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 2px 12px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .tier-badge.vip {
+            background: #e71d36;
+            color: #fff;
+            box-shadow: 0 2px 6px rgba(231, 29, 54, 0.4);
+        }
+        .tier-badge.gold {
+            background: #D4AF37;
+            color: #090909;
+        }
+        .tier-badge.pass {
+            background: #2b2618;
+            color: #F3E5AB;
+            border: 1px solid rgba(212, 175, 55, 0.65);
+        }
+        .tier-badge.boost {
+            background: #1d2838;
+            color: #d6e6ff;
+            border: 1px solid rgba(140, 185, 255, 0.5);
         }
         .rate-column h3 {
             font-size: 15px;
@@ -267,9 +301,43 @@
 
         <div class="section-title">Roster Tiers &amp; Rates</div>
         <div class="rates-container">
-            <!-- Standard Listing Tier (Highlighted as Top Request) -->
-            <div class="rate-column" style="border: 2px solid #D4AF37; position: relative;">
-                <span style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #D4AF37; color: #090909; padding: 2px 12px; border-radius: 10px; font-size: 10px; font-weight: bold; text-transform: uppercase;">Top Request</span>
+            <!-- Top Left: Premium Banner Tier (Elite VIP Upgrade) -->
+            <div class="rate-column vip-banner">
+                <span class="tier-badge vip">Premium Elite VIP</span>
+                <div>
+                    <h3>Premium Banner &amp; VIP</h3>
+                    <table class="rate-table">
+                        <tr>
+                            <td>Monthly Rate</td>
+                            <td>$99 / mo</td>
+                            <td>High-Visibility Banner</td>
+                        </tr>
+                        <tr>
+                            <td>Free Trial</td>
+                            <td>30 Days</td>
+                            <td>Includes 30-day trial</td>
+                        </tr>
+                    </table>
+
+                    <div class="banner-features">
+                        <strong>Exclusive VIP Package Features:</strong>
+                        <ul>
+                            <li><strong>Highest Exposure &amp; Top Placement:</strong> Guaranteed permanent placement at the absolute top of the listing pages.</li>
+                            <li><strong>Custom Styling &amp; Gold Name:</strong> Premium gold font treatment paired with an iconic red heart motif.</li>
+                            <li><strong>Activated SMS &amp; WhatsApp Links:</strong> Direct inquiry buttons integrated seamlessly into your profile header.</li>
+                            <li><strong>Priority Support:</strong> Dedicated concierge assistance for rapid media updates.</li>
+                            <li><strong>VIP Loyalty Rewards:</strong> Receive a $100 digital gift card after 6 consecutive paid months and a $200 digital gift card at 12 consecutive paid months (excludes 30-day free trial; active VIP subscription required).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="action-stack">
+                    <a href="apply.html?tier=banner" class="subscribe-btn banner">Apply for VIP Banner</a>
+                </div>
+            </div>
+
+            <!-- Top Right: Standard Listing Tier (Highlighted as Top Request) -->
+            <div class="rate-column standard-featured">
+                <span class="tier-badge gold">Top Request</span>
                 <div>
                     <h3>Standard Listing</h3>
                     <table class="rate-table">
@@ -297,8 +365,9 @@
                 </div>
             </div>
 
-            <!-- 7-Day Pass Tier -->
+            <!-- Bottom Left: 7-Day Pass Tier -->
             <div class="rate-column">
+                <span class="tier-badge pass">Short-Term One-Off</span>
                 <div>
                     <h3>7-Day Pass</h3>
                     <table class="rate-table">
@@ -328,8 +397,9 @@
                 </div>
             </div>
 
-            <!-- Spotlight Boost Tier -->
+            <!-- Bottom Right: Spotlight Boost Tier -->
             <div class="rate-column">
+                <span class="tier-badge boost">Top Grid Add-On</span>
                 <div>
                     <h3>Spotlight Boost</h3>
                     <table class="rate-table">
@@ -356,40 +426,6 @@
                 <div class="action-stack">
                     <a href="https://buy.stripe.com/bJebJ3btudfH36Cakn8ww03" class="subscribe-btn spotlight" target="_blank" rel="noopener">Existing Provider Boost ($25)</a>
                     <a href="apply.html?tier=spotlight" class="subscribe-btn secondary-outline">New Applicant — Apply &amp; Boost</a>
-                </div>
-            </div>
-
-            <!-- Premium Banner Tier (Elite VIP Upgrade) -->
-            <div class="rate-column vip-banner">
-                <span style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #e71d36; color: white; padding: 2px 12px; border-radius: 10px; font-size: 10px; font-weight: bold; text-transform: uppercase; box-shadow: 0 2px 6px rgba(231,29,54,0.4);">Premium Elite VIP</span>
-                <div>
-                    <h3>Premium Banner &amp; VIP</h3>
-                    <table class="rate-table">
-                        <tr>
-                            <td>Monthly Rate</td>
-                            <td>$99 / mo</td>
-                            <td>High-Visibility Banner</td>
-                        </tr>
-                        <tr>
-                            <td>Free Trial</td>
-                            <td>30 Days</td>
-                            <td>Includes 30-day trial</td>
-                        </tr>
-                    </table>
-
-                    <div class="banner-features">
-                        <strong>Exclusive VIP Package Features:</strong>
-                        <ul>
-                            <li><strong>Highest Exposure &amp; Top Placement:</strong> Guaranteed permanent placement at the absolute top of the listing pages.</li>
-                            <li><strong>Custom Styling &amp; Gold Name:</strong> Premium gold font treatment paired with an iconic red heart motif.</li>
-                            <li><strong>Activated SMS &amp; WhatsApp Links:</strong> Direct inquiry buttons integrated seamlessly into your profile header.</li>
-                            <li><strong>Priority Support:</strong> Dedicated concierge assistance for rapid media updates.</li>
-                            <li><strong>VIP Loyalty Rewards:</strong> Receive a $100 digital gift card after 6 consecutive paid months and a $200 digital gift card at 12 consecutive paid months (excludes 30-day free trial; active VIP subscription required).</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="action-stack">
-                    <a href="apply.html?tier=banner" class="subscribe-btn banner">Apply for VIP Banner</a>
                 </div>
             </div>
         </div>
