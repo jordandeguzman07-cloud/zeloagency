@@ -549,6 +549,46 @@
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(212, 175, 55, 0.45);
         }
 
+        .pricing-card.addon-card {
+            background: #10151d;
+            border: 1px solid rgba(96, 165, 250, 0.55);
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.14);
+        }
+
+        .pricing-card.addon-card:hover {
+            border-color: #93c5fd;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(96, 165, 250, 0.32);
+        }
+
+        .addon-card-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #172554;
+            color: #bfdbfe;
+            border: 1px solid rgba(96, 165, 250, 0.65);
+            padding: 5px 18px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            white-space: nowrap;
+        }
+
+        .addon-card-note {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 4px;
+            background: rgba(96, 165, 250, 0.08);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+            text-align: left;
+        }
+
         .tier-perks-list {
             list-style: none;
             padding: 0;
@@ -838,7 +878,7 @@
 
     <!-- Frozen Top Launch Event Link & Product Summary Bar with 42 Spots Scarcity Anchor -->
     <div class="top-launch-bar">
-        🚀 <strong>Zelo Escorts Official Launch &amp; Founding 50 EVENT (42 of 50 spots remaining):</strong> 7-Day Pass ($25 AUD one-off), Standard Listing ($49/mo with 30-day trial), Spotlight Boost ($25 AUD one-off), &amp; Premium Banner ($99/mo with 30-day trial).
+        🚀 <strong>Zelo Escorts Official Launch &amp; Founding 50 EVENT (42 of 50 spots remaining):</strong> 7-Day Pass ($25 AUD one-off), Standard Listing ($49/mo with 30-day trial), Spotlight Boost ($25 AUD one-off add-on), &amp; Premium Banner &amp; VIP ($99/mo with 30-day trial).
         <a href="apply.html">Join the Roster Now ›</a>
     </div>
 
@@ -1269,35 +1309,33 @@
                         </ul>
                     </div>
                     <div>
-                        <a href="https://buy.stripe.com/9B6cN7dBC2B3dLg78b8ww04" target="_blank" rel="noopener" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Get 7-Day Pass ($25) ›</a>
+                        <a href="apply.html?tier=7-day-pass" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Get 7-Day Pass ($25) ›</a>
                         <br>
-                        <a href="apply.html?tier=7-day-pass" class="secondary-tier-link">Apply with 7-Day Pass</a>
+                        <a href="https://buy.stripe.com/28EfZjdBC8Zr5eK6478ww05" target="_blank" rel="noopener" class="secondary-tier-link">Extend Your 7-Day Pass</a>
                     </div>
                 </div>
 
-                <!-- Plan 3: Spotlight Boost ($25 AUD one-off) -->
-                <div class="pricing-card">
+                <!-- Plan 3: Spotlight Boost Add-On ($25 AUD one-off) -->
+                <div class="pricing-card addon-card">
                     <div>
-                        <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">Top Grid Add-On</span>
-                        <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main);">👑 Spotlight Boost</h3>
-                        <p style="font-size: 2.4rem; font-weight: 400; font-family: var(--font-serif); color: var(--accent); margin-bottom: 15px;">$25 <span style="font-size: 0.9rem; font-family: var(--font-sans); color: var(--text-muted);">AUD one-off</span></p>
-                        <p style="color: var(--text-muted); margin-bottom: 22px; font-size: 0.9rem; line-height: 1.6;">One-off boost (quantity 1–10) for top-row grid visibility. Existing providers can boost anytime.</p>
-                        <ul class="tier-perks-list">
-                            <li>Priority top-row grid placement with Stage Name / Alias &amp; phone checkout for existing providers</li>
+                        <span class="addon-card-badge">Checkout Add-On</span>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px; color: #e0eeff;">Spotlight Boost</h3>
+                        <p style="font-size: 2.4rem; font-weight: 400; font-family: var(--font-serif); color: #7dd3fc; margin-bottom: 15px;">$25 <span style="font-size: 0.9rem; font-family: var(--font-sans); color: #94a3b8;">AUD one-off</span></p>
+                        <p style="color: #94a3b8; margin-bottom: 22px; font-size: 0.9rem; line-height: 1.6;">Optional add-on (quantity 1–10) inside Stripe checkout for priority top-row grid visibility.</p>
+                        <ul class="tier-perks-list" style="border-top-color: rgba(96, 165, 250, 0.25);">
+                            <li>Top-row grid placement available as a recommended add-on during Stripe checkout</li>
                         </ul>
                     </div>
-                    <div>
-                        <a href="https://buy.stripe.com/bJebJ3btudfH36Cakn8ww03" target="_blank" rel="noopener" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Existing Provider Boost ($25) ›</a>
-                        <br>
-                        <a href="apply.html?tier=spotlight" class="secondary-tier-link">New Applicant — Apply &amp; Boost</a>
+                    <div class="addon-card-note">
+                        <strong>Checkout Add-On:</strong> Select a listing plan or 7-Day Pass, then add <strong>Spotlight Boost Upgrade</strong> inside Stripe checkout.
                     </div>
                 </div>
 
-                <!-- Plan 4: Banner Ad ($99/mo) -->
+                <!-- Plan 4: Premium Banner & VIP ($99/mo) -->
                 <div class="pricing-card">
                     <div>
                         <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">⭐ Premium</span>
-                        <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main);">🚀 Banner Ad</h3>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main);">👑 Premium Banner &amp; VIP</h3>
                         <p style="font-size: 2.4rem; font-weight: 400; font-family: var(--font-serif); color: var(--accent); margin-bottom: 15px;">$99 <span style="font-size: 0.9rem; font-family: var(--font-sans); color: var(--text-muted);">/ month</span></p>
                         <p style="color: var(--text-muted); margin-bottom: 22px; font-size: 0.9rem; line-height: 1.6;">High-visibility premium display banner ad placement across the network (Includes 30-day trial).</p>
                         <ul class="tier-perks-list">
@@ -1306,7 +1344,7 @@
                         </ul>
                     </div>
                     <div>
-                        <a href="apply.html?tier=banner" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Apply for Banner ›</a>
+                        <a href="apply.html?tier=banner" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Apply for VIP Banner ›</a>
                     </div>
                 </div>
             </div>
