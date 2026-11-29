@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricing &amp; Roster Tiers | Zelo Escorts</title>
-    <meta name="description" content="Flat-rate independent directory pricing on Zelo Escorts: 7-Day Pass ($25 one-off), Standard Listing ($49/mo), Spotlight Boost ($25 one-off), and Premium Banner & VIP ($99/mo) with 30-day free trial options.">
+    <meta name="description" content="Flat-rate independent directory pricing on Zelo Escorts: 7-Day Pass ($25 one-off), Standard Listing ($49/mo), Spotlight Boost ($25 one-off add-on), and Premium Banner & VIP ($99/mo) with 30-day free trial options.">
     <link rel="canonical" href="https://zeloescorts.com.au/pricing.html">
     <style>
         body {
@@ -91,6 +91,21 @@
         .rate-column.standard-featured {
             border: 2px solid #D4AF37;
         }
+        .rate-column.addon-column {
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            background: #10151d;
+        }
+        .rate-column.addon-column h3 {
+            border-bottom: 1px solid rgba(96, 165, 250, 0.25);
+            color: #e0eeff;
+        }
+        .rate-column.addon-column .rate-table td:nth-child(2) {
+            color: #7dd3fc;
+        }
+        .rate-column.addon-column .banner-features {
+            border-top: 1px dashed rgba(96, 165, 250, 0.3);
+            border-bottom: 1px dashed rgba(96, 165, 250, 0.3);
+        }
         .tier-badge {
             position: absolute;
             top: -12px;
@@ -118,9 +133,9 @@
             border: 1px solid rgba(212, 175, 55, 0.65);
         }
         .tier-badge.boost {
-            background: #1d2838;
-            color: #d6e6ff;
-            border: 1px solid rgba(140, 185, 255, 0.5);
+            background: #172554;
+            color: #bfdbfe;
+            border: 1px solid rgba(96, 165, 250, 0.65);
         }
         .rate-column h3 {
             font-size: 15px;
@@ -169,6 +184,16 @@
         }
         .banner-features li {
             margin-bottom: 5px;
+        }
+        .addon-note {
+            margin-top: 18px;
+            padding: 12px 14px;
+            border-radius: 4px;
+            background: rgba(96, 165, 250, 0.08);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            font-size: 12px;
+            color: #cbd5e1;
+            line-height: 1.5;
         }
         .action-stack {
             display: flex;
@@ -296,7 +321,7 @@
 
         <div class="section-title">Overview</div>
         <p class="about-text">
-            Select your advertising placement option to launch your portfolio profile live across the Zelo Escorts network with an active 30-day free trial on monthly plans, or grab a flexible 7-Day Pass or Spotlight Boost.
+            Select your advertising placement option to launch your portfolio profile live across the Zelo Escorts network with an active 30-day free trial on monthly plans, or grab a flexible 7-Day Pass with optional Spotlight Boost add-on at checkout.
         </p>
 
         <div class="section-title">Roster Tiers &amp; Rates</div>
@@ -396,42 +421,40 @@
                     </div>
                 </div>
                 <div class="action-stack">
-                    <a href="apply.html?tier=7-day-pass" class="subscribe-btn">Apply with 7-Day Pass</a>
-                    <a href="https://buy.stripe.com/9B6cN7dBC2B3dLg78b8ww04" class="subscribe-btn secondary-outline" target="_blank" rel="noopener">Direct 7-Day Pass Checkout ($25)</a>
+                    <a href="apply.html?tier=7-day-pass" class="subscribe-btn spotlight">Get 7-Day Pass ($25)</a>
+                    <a href="https://buy.stripe.com/28EfZjdBC8Zr5eK6478ww05" class="subscribe-btn secondary-outline" target="_blank" rel="noopener">Extend Your 7-Day Pass</a>
                 </div>
             </div>
 
-            <!-- Bottom Right: Spotlight Boost Tier -->
-            <div class="rate-column">
-                <span class="tier-badge boost">Top Grid Add-On</span>
+            <!-- Bottom Right: Spotlight Boost Add-On -->
+            <div class="rate-column addon-column">
+                <span class="tier-badge boost">Checkout Add-On</span>
                 <div>
                     <h3>Spotlight Boost</h3>
                     <table class="rate-table">
                         <tr>
-                            <td>One-Off Rate</td>
+                            <td>Add-On Rate</td>
                             <td>$25 AUD</td>
                             <td>Top Row Grid Position</td>
                         </tr>
                         <tr>
                             <td>Quantity</td>
                             <td>1–10 Boosts</td>
-                            <td>Non-recurring add-on</td>
+                            <td>Optional Stripe add-on</td>
                         </tr>
                     </table>
 
                     <div class="banner-features">
-                        <strong>How Spotlight Boost Works:</strong>
+                        <strong>How the Spotlight Boost Add-On Works:</strong>
                         <ul>
                             <li><strong>Top-Row Grid Visibility:</strong> Elevates your profile card into priority top-row grid positions to capture maximum visitor attention and click-throughs.</li>
-                            <li><strong>Flexible Multi-Boost Quantities (1–10):</strong> Select 1 boost or stack up to 10 boosts in a single one-off checkout—no recurring subscription.</li>
-                            <li><strong>Existing Providers (Instant Re-Boost):</strong> Already live on Zelo? Use the direct checkout with your required <strong>Stage Name / Alias</strong> and mobile number—no new application required.</li>
-                            <li><strong>New Applicants:</strong> Submit your application first or add Spotlight Boost as a recommended add-on during Stripe checkout.</li>
+                            <li><strong>Flexible Multi-Boost Quantities (1–10):</strong> Select 1 boost or stack up to 10 boosts as an optional add-on during Stripe checkout—no recurring subscription.</li>
+                            <li><strong>Checkout Add-On Only:</strong> Included as a recommended add-on inside Stripe checkout rather than a standalone base plan.</li>
                         </ul>
                     </div>
                 </div>
-                <div class="action-stack">
-                    <a href="https://buy.stripe.com/bJebJ3btudfH36Cakn8ww03" class="subscribe-btn spotlight" target="_blank" rel="noopener">Existing Provider Boost ($25)</a>
-                    <a href="apply.html?tier=spotlight" class="subscribe-btn secondary-outline">New Applicant — Apply &amp; Boost</a>
+                <div class="addon-note">
+                    <strong>Checkout Add-On:</strong> Select your base listing plan or pass on the left, then add <strong>Spotlight Boost Upgrade ($25 AUD)</strong> directly inside Stripe checkout.
                 </div>
             </div>
         </div>
