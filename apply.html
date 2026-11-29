@@ -10,10 +10,11 @@
 
       gtag('config', 'G-KB6ZGW8ZF3');
     </script>
+    <meta name="google-site-verification" content="hn6LpSxHUMWnbvaWEUucTXW8TImGtWerQDFOFN3pna0" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apply for Listing | Zelo Escorts Australia</title>
-    <meta name="description" content="Apply for an independent companion listing on Zelo Escorts Australia. Flat-rate monthly pricing starting at $49/month with a 30-day trial and 100% earnings kept.">
+    <meta name="description" content="Apply for an independent companion listing on Zelo Escorts Australia. Flat-rate pricing with a 7-Day Pass ($25 one-off) or monthly plans starting at $49/month with a 30-day trial and 100% earnings kept.">
     <link rel="canonical" href="https://zeloescorts.com.au/apply.html">
     <style>
         * { box-sizing: border-box; }
@@ -176,7 +177,8 @@
             white-space: nowrap;
         }
         .badge-top { background: #d4af37; color: #000; }
-        .badge-boost { background: #2a2412; color: #f3e5ab; border: 1px solid rgba(212, 175, 55, 0.5); }
+        .badge-pass { background: #2b2618; color: #f3e5ab; border: 1px solid rgba(212, 175, 55, 0.55); }
+        .badge-boost { background: #1d2838; color: #d6e6ff; border: 1px solid rgba(140, 185, 255, 0.45); }
         .badge-vip { background: #b91c1c; color: #fff; }
         .tier-row {
             display: flex;
@@ -248,7 +250,8 @@
                 </div>
                 <select name="Listing_Tier" id="listingTier" required>
                     <option value="Standard Monthly Listing ($49/mo) (Includes 30-day trial)">Standard Monthly Listing ($49 / month) (Includes 30-day trial)</option>
-                    <option value="Spotlight Boost Upgrade ($25/wk)">Spotlight Boost Upgrade ($25 / week)</option>
+                    <option value="7-Day Pass ($25 AUD one-off)">7-Day Pass ($25 AUD one-off)</option>
+                    <option value="Spotlight Boost Upgrade ($25 AUD one-off)">Spotlight Boost Upgrade ($25 AUD one-off)</option>
                     <option value="Premium Banner Advertisement ($99/mo) (Includes 30-day trial)">Premium Banner Advertisement ($99 / month) (Includes 30-day trial)</option>
                 </select>
 
@@ -428,14 +431,28 @@
                 </ul>
             </div>
 
-            <div class="tier-box" data-tier-match="Spotlight Boost Upgrade ($25/wk)">
+            <div class="tier-box" data-tier-match="7-Day Pass ($25 AUD one-off)">
+                <div class="tier-top">
+                    <span class="tier-title">7-Day Pass</span>
+                    <span class="tier-badge badge-pass">One-Off Pass</span>
+                </div>
+                <div class="tier-row"><span>One-Off Rate</span><strong>$25 AUD</strong></div>
+                <div class="tier-row"><span>Placement</span><span>7-Day Standard Listing</span></div>
+                <div class="tier-row"><span>Billing</span><strong>One-Time (Non-recurring)</strong></div>
+                <ul class="tier-features">
+                    <li>Ideal for short-term runs or touring without a recurring monthly subscription.</li>
+                    <li>Optional $25 Spotlight Boost add-on available inside Stripe checkout.</li>
+                </ul>
+            </div>
+
+            <div class="tier-box" data-tier-match="Spotlight Boost Upgrade ($25 AUD one-off)">
                 <div class="tier-top">
                     <span class="tier-title">Spotlight Boost</span>
-                    <span class="tier-badge badge-boost">Boost</span>
+                    <span class="tier-badge badge-boost">Top Grid Add-On</span>
                 </div>
-                <div class="tier-row"><span>Weekly Rate</span><strong>$25 / wk</strong></div>
-                <div class="tier-row"><span>Exposure</span><strong>Massive (Top Row Grid)</strong></div>
-                <div class="tier-row"><span>Placement</span><span>Priority placement</span></div>
+                <div class="tier-row"><span>One-Off Rate</span><strong>$25 AUD</strong></div>
+                <div class="tier-row"><span>Quantity</span><strong>1–10 Boosts</strong></div>
+                <div class="tier-row"><span>Placement</span><span>Top Row Grid Position</span></div>
                 <ul class="tier-features">
                     <li>Featured top-row visibility across the listing grid for extra profile traffic.</li>
                 </ul>
@@ -452,8 +469,7 @@
                 <ul class="tier-features">
                     <li><strong>Highest Exposure &amp; Top Placement:</strong> Guaranteed placement at the top of listing pages.</li>
                     <li><strong>Custom Styling &amp; Gold Name:</strong> Premium gold font treatment paired with a red heart motif.</li>
-                    <li><strong>Activated SMS &amp; WhatsApp Links:</strong> Direct inquiry buttons in your profile header.</li>
-                    <li><strong>Priority Support:</strong> Dedicated concierge assistance for rapid media updates.</li>
+                    <li><strong>24/7 Priority Support:</strong> Dedicated concierge assistance for rapid media updates.</li>
                     <li><strong>VIP Loyalty Rewards:</strong> Receive a $100 digital gift card after 6 consecutive paid months and a $200 digital gift card at 12 consecutive paid months (excludes 30-day free trial; active VIP subscription required).</li>
                 </ul>
             </div>
@@ -482,7 +498,7 @@
             });
         }
 
-        // Auto-select dropdown based on URL query parameter from homepage buttons
+        // Auto-select dropdown based on URL query parameter from homepage/pricing buttons
         window.addEventListener('DOMContentLoaded', () => {
             const citySelect = document.getElementById('citySelect');
             const otherCityWrap = document.getElementById('otherCityWrap');
@@ -507,8 +523,10 @@
             if (tierSelect) {
                 if (tierParam === 'standard') {
                     tierSelect.value = 'Standard Monthly Listing ($49/mo) (Includes 30-day trial)';
+                } else if (tierParam === '7-day-pass') {
+                    tierSelect.value = '7-Day Pass ($25 AUD one-off)';
                 } else if (tierParam === 'spotlight') {
-                    tierSelect.value = 'Spotlight Boost Upgrade ($25/wk)';
+                    tierSelect.value = 'Spotlight Boost Upgrade ($25 AUD one-off)';
                 } else if (tierParam === 'banner') {
                     tierSelect.value = 'Premium Banner Advertisement ($99/mo) (Includes 30-day trial)';
                 }
@@ -650,8 +668,10 @@
 
                 if (selectedTier.includes('Premium Banner')) {
                     stripeUrl = 'https://buy.stripe.com/28EeVf0OQ1wZaz4fEH8ww02'; // $99 Banner Link
+                } else if (selectedTier.includes('7-Day Pass')) {
+                    stripeUrl = 'https://buy.stripe.com/9B6cN7dBC2B3dLg78b8ww04'; // $25 7-Day Pass Link
                 } else if (selectedTier.includes('Spotlight Boost')) {
-                    stripeUrl = 'https://buy.stripe.com/28E3cx1SU7Vn5eKgIL8ww01'; // $25 Spotlight Boost Link
+                    stripeUrl = 'https://buy.stripe.com/bJebJ3btudfH36Cakn8ww03'; // $25 Spotlight Boost Link
                 }
 
                 // Build clean FormData payload
