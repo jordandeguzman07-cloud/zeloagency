@@ -161,7 +161,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         /* Base Reset & Variables: Obsidian & Champagne Gold Theme */
-- {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -538,12 +538,40 @@
             border-radius: 3px;
             box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
             transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
 
         .pricing-card:hover {
             transform: translateY(-6px);
             border-color: #fff2b2;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 35px rgba(212, 175, 55, 0.45);
+        }
+
+        .tier-perks-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 28px 0;
+            text-align: left;
+            border-top: 1px dashed rgba(212, 175, 55, 0.25);
+            padding-top: 14px;
+        }
+
+        .tier-perks-list li {
+            font-size: 0.83rem;
+            color: #cccccc;
+            line-height: 1.5;
+            margin-bottom: 8px;
+            padding-left: 14px;
+            position: relative;
+        }
+
+        .tier-perks-list li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
         }
 
         .image-placeholder {
@@ -1113,6 +1141,7 @@
 
               <div style="background: #111; padding: 18px; border-radius: 6px; border: 1px solid #222;">
                 <div style="font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 6px;">✅ Secure Cloudflare-Powered Application</div>
+                <div style="font-size: 1.5rem; display: none;"></div>
                 <div style="font-size: 0.88rem; color: #888; line-height: 1.5;">Encrypted submissions, immutable R2 JSON data backups, and instant email receipts.</div>
               </div>
 
@@ -1200,29 +1229,51 @@
             <div class="contact-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
                 <!-- Plan 1: Standard ($49/mo) -->
                 <div class="pricing-card">
-                    <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">Highly Requested</span>
-                    <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main);">Standard Listing</h3>
-                    <p style="font-size: 2.4rem; font-weight: 400; font-family: var(--font-serif); color: var(--accent); margin-bottom: 15px;">$49 <span style="font-size: 0.9rem; font-family: var(--font-sans); color: var(--text-muted);">/ month</span></p>
-                    <p style="color: var(--text-muted); margin-bottom: 35px; font-size: 0.9rem; line-height: 1.6;">Premium grid card placement directory slot active across Australia 24/7 (Includes 30-day trial).</p>
-                    <a href="apply.html?tier=standard" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Apply &amp; Join ›</a>
+                    <div>
+                        <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">Highly Requested</span>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main);">Standard Listing</h3>
+                        <p style="font-size: 2.4rem; font-weight: 400; font-family: var(--font-serif); color: var(--accent); margin-bottom: 15px;">$49 <span style="font-size: 0.9rem; font-family: var(--font-sans); color: var(--text-muted);">/ month</span></p>
+                        <p style="color: var(--text-muted); margin-bottom: 22px; font-size: 0.9rem; line-height: 1.6;">Premium grid card placement directory slot active across Australia 24/7 (Includes 30-day trial).</p>
+                        <ul class="tier-perks-list">
+                            <li>24/7 directory placement with direct SMS &amp; WhatsApp links</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <a href="apply.html?tier=standard" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Apply &amp; Join ›</a>
+                    </div>
                 </div>
 
                 <!-- Plan 2: Spotlight Boost ($25/wk) -->
                 <div class="pricing-card">
-                    <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">Top Choice</span>
-                    <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main);">👑 Spotlight Boost</h3>
-                    <p style="font-size: 2.4rem; font-weight: 400; font-family: var(--font-serif); color: var(--accent); margin-bottom: 15px;">$25 <span style="font-size: 0.9rem; font-family: var(--font-sans); color: var(--text-muted);">/ week</span></p>
-                    <p style="color: var(--text-muted); margin-bottom: 35px; font-size: 0.9rem; line-height: 1.6;">Lock your portfolio card directly inside our top row grid positions for massive exposure.</p>
-                    <a href="apply.html?tier=spotlight" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Apply &amp; Boost ›</a>
+                    <div>
+                        <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">Top Choice</span>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main);">👑 Spotlight Boost</h3>
+                        <p style="font-size: 2.4rem; font-weight: 400; font-family: var(--font-serif); color: var(--accent); margin-bottom: 15px;">$25 <span style="font-size: 0.9rem; font-family: var(--font-sans); color: var(--text-muted);">/ week</span></p>
+                        <p style="color: var(--text-muted); margin-bottom: 22px; font-size: 0.9rem; line-height: 1.6;">Lock your portfolio card directly inside our top row grid positions for massive exposure.</p>
+                        <ul class="tier-perks-list">
+                            <li>Priority top-row grid placement for extra profile visibility</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <a href="apply.html?tier=spotlight" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Apply &amp; Boost ›</a>
+                    </div>
                 </div>
 
                 <!-- Plan 3: Banner Ad ($99/mo) -->
                 <div class="pricing-card">
-                    <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">⭐ Premium</span>
-                    <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main);">🚀 Banner Ad</h3>
-                    <p style="font-size: 2.4rem; font-weight: 400; font-family: var(--font-serif); color: var(--accent); margin-bottom: 15px;">$99 <span style="font-size: 0.9rem; font-family: var(--font-sans); color: var(--text-muted);">/ month</span></p>
-                    <p style="color: var(--text-muted); margin-bottom: 35px; font-size: 0.9rem; line-height: 1.6;">High-visibility premium display banner ad placement across the network (Includes 30-day trial).</p>
-                    <a href="apply.html?tier=banner" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Apply for Banner ›</a>
+                    <div>
+                        <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">⭐ Premium</span>
+                        <h3 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main);">🚀 Banner Ad</h3>
+                        <p style="font-size: 2.4rem; font-weight: 400; font-family: var(--font-serif); color: var(--accent); margin-bottom: 15px;">$99 <span style="font-size: 0.9rem; font-family: var(--font-sans); color: var(--text-muted);">/ month</span></p>
+                        <p style="color: var(--text-muted); margin-bottom: 22px; font-size: 0.9rem; line-height: 1.6;">High-visibility premium display banner ad placement across the network (Includes 30-day trial).</p>
+                        <ul class="tier-perks-list">
+                            <li>Top placement, custom gold styling, direct links &amp; priority support</li>
+                            <li><strong>VIP Loyalty Rewards:</strong> $100 digital gift card after 6 consecutive paid months and $200 digital gift card at 12 consecutive paid months (excludes 30-day free trial; active VIP subscription required).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <a href="apply.html?tier=banner" class="contact-link" style="background: var(--accent); color: var(--bg-obsidian); padding: 14px 25px; border-radius: 2px; text-decoration: none; display: inline-block; font-weight: 600; width: 85%; border: none;">Apply for Banner ›</a>
+                    </div>
                 </div>
             </div>
         </div>
