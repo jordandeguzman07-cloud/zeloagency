@@ -378,7 +378,7 @@
                 <!-- Portfolio Photos Upload -->
                 <div class="section-header" style="margin-top: 35px;">Portfolio Photos</div>
 
-                <label for="photos">Portfolio Photos (1 to 6 photos)</label>
+                <label for="photos">Portfolio Photos (1 to 12 photos)</label>
                 <input type="file" name="Photos" id="photos" accept="image/*" multiple required>
                 <span class="file-hint">Photos are automatically compressed before upload to speed up submission.</span>
 
@@ -619,8 +619,8 @@
                     return;
                 }
 
-                if (fileCount < 1 || fileCount > 6) {
-                    setStatus('error', 'Please select between 1 and 6 portfolio photos.');
+                if (fileCount < 1 || fileCount > 12) {
+                    setStatus('error', 'Please select between 1 and 12 portfolio photos.');
                     return;
                 }
 
