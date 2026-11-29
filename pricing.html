@@ -12,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pricing &amp; Roster Tiers | Zelo Escorts</title>
-    <meta name="description" content="Flat-rate independent directory pricing on Zelo Escorts: Standard Listing ($49/mo), Spotlight Boost ($25/wk), and Premium Banner & VIP ($99/mo) with 30-day free trial options.">
+    <meta name="description" content="Flat-rate independent directory pricing on Zelo Escorts: 7-Day Pass ($25 one-off), Standard Listing ($49/mo), Spotlight Boost ($25 one-off), and Premium Banner & VIP ($99/mo) with 30-day free trial options.">
     <link rel="canonical" href="https://zeloescorts.com.au/pricing.html">
     <style>
         body {
@@ -63,18 +63,18 @@
             font-family: serif;
             color: #D4AF37;
         }
-        .about-text { 
-            font-size: 14px; 
-            line-height: 1.6; 
-            color: #aaa; 
+        .about-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #aaa;
         }
-        .rates-container { 
-            display: flex; 
-            gap: 30px; 
-            margin-bottom: 25px; 
+        .rates-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-bottom: 25px;
         }
-        .rate-column { 
-            flex: 1; 
+        .rate-column {
             border: 1px solid rgba(212, 175, 55, 0.3);
             padding: 20px;
             border-radius: 6px;
@@ -88,36 +88,36 @@
             background: #151410;
             position: relative;
         }
-        .rate-column h3 { 
-            font-size: 15px; 
-            text-transform: uppercase; 
+        .rate-column h3 {
+            font-size: 15px;
+            text-transform: uppercase;
             margin-top: 0;
-            margin-bottom: 15px; 
-            letter-spacing: 0.5px; 
-            font-family: serif; 
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2); 
-            padding-bottom: 8px; 
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+            font-family: serif;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding-bottom: 8px;
             color: #F8F8F8;
         }
-        .rate-table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            font-size: 13px; 
+        .rate-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
         }
-        .rate-table td { 
-            padding: 10px 0; 
-            border-bottom: 1px solid #1c1c1c; 
+        .rate-table td {
+            padding: 10px 0;
+            border-bottom: 1px solid #1c1c1c;
             vertical-align: top;
             color: #ccc;
         }
-        .rate-table td:nth-child(2) { 
-            text-align: right; 
+        .rate-table td:nth-child(2) {
+            text-align: right;
             font-weight: bold;
             color: #D4AF37;
         }
-        .rate-table td:last-child { 
-            text-align: right; 
-            color: #8E8E8E; 
+        .rate-table td:last-child {
+            text-align: right;
+            color: #8E8E8E;
             font-size: 12px;
         }
         .banner-features {
@@ -136,17 +136,23 @@
         .banner-features li {
             margin-bottom: 5px;
         }
-        .subscribe-btn { 
-            background: #222; 
-            color: #fff; 
-            border: 1px solid rgba(212, 175, 55, 0.3); 
-            padding: 12px 20px; 
-            font-size: 11px; 
-            text-transform: uppercase; 
-            letter-spacing: 1px; 
-            cursor: pointer; 
-            font-weight: bold; 
-            border-radius: 4px; 
+        .action-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .subscribe-btn {
+            background: #222;
+            color: #fff;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 12px 20px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
             text-decoration: none;
             display: block;
             text-align: center;
@@ -162,25 +168,30 @@
             font-weight: 800;
             border: none;
         }
-        .subscribe-box { 
-            border: 1px solid rgba(212, 175, 55, 0.3); 
-            padding: 25px; 
-            margin-top: 30px; 
-            background: #121212; 
-            border-radius: 4px; 
+        .subscribe-btn.secondary-outline {
+            background: transparent;
+            color: #F3E5AB;
+            border: 1px solid rgba(212, 175, 55, 0.5);
         }
-        .subscribe-box h4 { 
-            margin: 0 0 8px 0; 
-            font-size: 14px; 
-            text-transform: uppercase; 
-            letter-spacing: 1px; 
-            font-family: serif; 
+        .subscribe-box {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 25px;
+            margin-top: 30px;
+            background: #121212;
+            border-radius: 4px;
+        }
+        .subscribe-box h4 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: serif;
             color: #D4AF37;
         }
-        .subscribe-box p { 
-            margin: 0 0 15px 0; 
-            font-size: 13px; 
-            color: #aaa; 
+        .subscribe-box p {
+            margin: 0 0 15px 0;
+            font-size: 13px;
+            color: #aaa;
         }
         .subscribe-actions {
             display: flex;
@@ -234,7 +245,7 @@
             margin-right: 12px;
         }
         @media (max-width: 768px) {
-            .rates-container { flex-direction: column; gap: 20px; }
+            .rates-container { grid-template-columns: 1fr; gap: 20px; }
         }
     </style>
 </head>
@@ -251,7 +262,7 @@
 
         <div class="section-title">Overview</div>
         <p class="about-text">
-            Select your advertising placement option to launch your portfolio profile live across the Zelo Escorts network with an active 30-day free trial.
+            Select your advertising placement option to launch your portfolio profile live across the Zelo Escorts network with an active 30-day free trial on monthly plans, or grab a flexible 7-Day Pass or Spotlight Boost.
         </p>
 
         <div class="section-title">Roster Tiers &amp; Rates</div>
@@ -281,8 +292,39 @@
                         </ul>
                     </div>
                 </div>
-                <div style="margin-top: 20px;">
+                <div class="action-stack">
                     <a href="apply.html?tier=standard" class="subscribe-btn spotlight">Apply for Standard</a>
+                </div>
+            </div>
+
+            <!-- 7-Day Pass Tier -->
+            <div class="rate-column">
+                <div>
+                    <h3>7-Day Pass</h3>
+                    <table class="rate-table">
+                        <tr>
+                            <td>One-Off Rate</td>
+                            <td>$25 AUD</td>
+                            <td>7-Day Standard Listing</td>
+                        </tr>
+                        <tr>
+                            <td>Billing</td>
+                            <td>One-Time</td>
+                            <td>Non-recurring</td>
+                        </tr>
+                    </table>
+
+                    <div class="banner-features">
+                        <strong>7-Day Pass Features:</strong>
+                        <ul>
+                            <li><strong>Short-Term or Touring Placement:</strong> Ideal for quick campaigns without a recurring monthly subscription.</li>
+                            <li><strong>Optional Spotlight Add-On:</strong> Add a $25 Spotlight Boost during Stripe checkout.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="action-stack">
+                    <a href="apply.html?tier=7-day-pass" class="subscribe-btn">Apply with 7-Day Pass</a>
+                    <a href="https://buy.stripe.com/9B6cN7dBC2B3dLg78b8ww04" class="subscribe-btn secondary-outline" target="_blank" rel="noopener">Direct 7-Day Pass Checkout ($25)</a>
                 </div>
             </div>
 
@@ -292,19 +334,28 @@
                     <h3>Spotlight Boost</h3>
                     <table class="rate-table">
                         <tr>
-                            <td>Weekly Rate</td>
-                            <td>$25 / wk</td>
+                            <td>One-Off Rate</td>
+                            <td>$25 AUD</td>
                             <td>Top Row Grid Position</td>
                         </tr>
                         <tr>
-                            <td>Exposure</td>
-                            <td>Massive</td>
-                            <td>Priority placement</td>
+                            <td>Quantity</td>
+                            <td>1–10 Boosts</td>
+                            <td>Non-recurring add-on</td>
                         </tr>
                     </table>
+
+                    <div class="banner-features">
+                        <strong>Spotlight Boost Features:</strong>
+                        <ul>
+                            <li><strong>Existing Providers:</strong> Re-boost anytime with your Stage Name / Alias and mobile number—no re-application required.</li>
+                            <li><strong>New Applicants:</strong> Apply first or add Spotlight Boost right inside Stripe checkout.</li>
+                        </ul>
+                    </div>
                 </div>
-                <div style="margin-top: 20px;">
-                    <a href="apply.html?tier=spotlight" class="subscribe-btn">Apply &amp; Boost</a>
+                <div class="action-stack">
+                    <a href="https://buy.stripe.com/bJebJ3btudfH36Cakn8ww03" class="subscribe-btn spotlight" target="_blank" rel="noopener">Existing Provider Boost ($25)</a>
+                    <a href="apply.html?tier=spotlight" class="subscribe-btn secondary-outline">New Applicant — Apply &amp; Boost</a>
                 </div>
             </div>
 
@@ -325,7 +376,7 @@
                             <td>Includes 30-day trial</td>
                         </tr>
                     </table>
-                    
+
                     <div class="banner-features">
                         <strong>Exclusive VIP Package Features:</strong>
                         <ul>
@@ -337,7 +388,7 @@
                         </ul>
                     </div>
                 </div>
-                <div style="margin-top: 20px;">
+                <div class="action-stack">
                     <a href="apply.html?tier=banner" class="subscribe-btn banner">Apply for VIP Banner</a>
                 </div>
             </div>
