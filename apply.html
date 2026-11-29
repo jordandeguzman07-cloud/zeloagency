@@ -251,7 +251,6 @@
                 <select name="Listing_Tier" id="listingTier" required>
                     <option value="Standard Monthly Listing ($49/mo) (Includes 30-day trial)">Standard Monthly Listing ($49 / month) (Includes 30-day trial)</option>
                     <option value="7-Day Pass ($25 AUD one-off)">7-Day Pass ($25 AUD one-off)</option>
-                    <option value="Spotlight Boost Upgrade ($25 AUD one-off)">Spotlight Boost Upgrade ($25 AUD one-off)</option>
                     <option value="Premium Banner Advertisement ($99/mo) (Includes 30-day trial)">Premium Banner Advertisement ($99 / month) (Includes 30-day trial)</option>
                 </select>
 
@@ -445,19 +444,6 @@
                 </ul>
             </div>
 
-            <div class="tier-box" data-tier-match="Spotlight Boost Upgrade ($25 AUD one-off)">
-                <div class="tier-top">
-                    <span class="tier-title">Spotlight Boost</span>
-                    <span class="tier-badge badge-boost">Top Grid Add-On</span>
-                </div>
-                <div class="tier-row"><span>One-Off Rate</span><strong>$25 AUD</strong></div>
-                <div class="tier-row"><span>Quantity</span><strong>1–10 Boosts</strong></div>
-                <div class="tier-row"><span>Placement</span><span>Top Row Grid Position</span></div>
-                <ul class="tier-features">
-                    <li>Featured top-row visibility across the listing grid for extra profile traffic.</li>
-                </ul>
-            </div>
-
             <div class="tier-box" data-tier-match="Premium Banner Advertisement ($99/mo) (Includes 30-day trial)">
                 <div class="tier-top">
                     <span class="tier-title">Premium Banner &amp; VIP</span>
@@ -471,6 +457,18 @@
                     <li><strong>Custom Styling &amp; Gold Name:</strong> Premium gold font treatment paired with a red heart motif.</li>
                     <li><strong>24/7 Priority Support:</strong> Dedicated concierge assistance for rapid media updates.</li>
                     <li><strong>VIP Loyalty Rewards:</strong> Receive a $100 digital gift card after 6 consecutive paid months and a $200 digital gift card at 12 consecutive paid months (excludes 30-day free trial; active VIP subscription required).</li>
+                </ul>
+            </div>
+
+            <div class="tier-box">
+                <div class="tier-top">
+                    <span class="tier-title">Spotlight Boost (Add-On)</span>
+                    <span class="tier-badge badge-boost">Optional Add-On</span>
+                </div>
+                <div class="tier-row"><span>One-Off Rate</span><strong>$25 AUD</strong></div>
+                <div class="tier-row"><span>Placement</span><span>Top Row Grid Position</span></div>
+                <ul class="tier-features">
+                    <li>Available as a checkout add-on for new applicants or a direct boost for existing providers.</li>
                 </ul>
             </div>
 
@@ -525,8 +523,6 @@
                     tierSelect.value = 'Standard Monthly Listing ($49/mo) (Includes 30-day trial)';
                 } else if (tierParam === '7-day-pass') {
                     tierSelect.value = '7-Day Pass ($25 AUD one-off)';
-                } else if (tierParam === 'spotlight') {
-                    tierSelect.value = 'Spotlight Boost Upgrade ($25 AUD one-off)';
                 } else if (tierParam === 'banner') {
                     tierSelect.value = 'Premium Banner Advertisement ($99/mo) (Includes 30-day trial)';
                 }
@@ -670,8 +666,6 @@
                     stripeUrl = 'https://buy.stripe.com/28EeVf0OQ1wZaz4fEH8ww02'; // $99 Banner Link
                 } else if (selectedTier.includes('7-Day Pass')) {
                     stripeUrl = 'https://buy.stripe.com/9B6cN7dBC2B3dLg78b8ww04'; // $25 7-Day Pass Link
-                } else if (selectedTier.includes('Spotlight Boost')) {
-                    stripeUrl = 'https://buy.stripe.com/bJebJ3btudfH36Cakn8ww03'; // $25 Spotlight Boost Link
                 }
 
                 // Build clean FormData payload
