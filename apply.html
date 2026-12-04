@@ -55,7 +55,7 @@
         }
 
         label { display: block; margin-top: 15px; color: #d4af37; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
-        input, select, textarea { width: 100%; max-width: 100%; padding: 12px; margin-top: 5px; background: #222; border: 1px solid #333; color: #fff; border-radius: 4px; }
+        input, select, textarea { width: 100%; max-width: 100%; padding: 12px; margin-top: 5px; background: #222; border: 1px solid #333; color: #fff; border-radius: 4px; font-family: inherit; }
         input[type="file"] { background: #1a1a1a; padding: 10px; border: 1px dashed #d4af37; cursor: pointer; }
         .file-hint { display: block; margin-top: 6px; font-size: 0.78rem; color: #9c9c9c; line-height: 1.4; }
         .video-preview-wrap { margin-top: 10px; display: none; }
@@ -389,6 +389,28 @@
                 </div>
 
 
+                <!-- Availability & Touring (Optional) -->
+                <div class="section-header">Availability &amp; Touring (Optional)</div>
+                <span class="file-hint" style="margin-bottom: 8px;">Optional — leave blank if you prefer to confirm your schedule and touring plans after approval.</span>
+
+                <label for="availabilityPreset">Typical Days / Hours Preset</label>
+                <select id="availabilityPreset" onchange="applyAvailabilityPreset(this.value)">
+                    <option value="">-- Choose a quick preset or enter custom below --</option>
+                    <option value="Flexible / By Appointment">Flexible / By Appointment</option>
+                    <option value="Mon–Sun 1:00 pm – 10:00 pm">Mon–Sun 1:00 pm – 10:00 pm</option>
+                    <option value="Mon–Fri Evenings &amp; Weekends By Appointment">Mon–Fri Evenings &amp; Weekends By Appointment</option>
+                </select>
+
+                <label for="availabilitySchedule">Typical Days / Hours</label>
+                <input type="text" id="availabilitySchedule" name="Availability_Schedule" placeholder="e.g., Flexible / By Appointment, Mon–Sun 1:00 pm – 10:00 pm, or custom hours">
+
+                <label for="availabilityNotes">Availability Notes</label>
+                <textarea id="availabilityNotes" name="Availability_Notes" rows="3" placeholder="e.g., 2 hours notice preferred, pre-bookings recommended, no back-to-back bookings"></textarea>
+
+                <label for="upcomingTours">Upcoming Tour Cities &amp; Dates</label>
+                <input type="text" id="upcomingTours" name="Upcoming_Tours" placeholder='e.g., "Melbourne — mid-month" or "None planned"'>
+
+
                 <!-- Portfolio Photos Upload -->
                 <div class="section-header" style="margin-top: 35px;">Portfolio Photos</div>
 
@@ -499,6 +521,14 @@
             if (!box) return;
             box.className = 'status-box ' + type;
             box.innerHTML = message;
+        }
+
+        function applyAvailabilityPreset(val) {
+            if (!val) return;
+            const input = document.getElementById('availabilitySchedule');
+            if (input) {
+                input.value = val;
+            }
         }
 
         function syncPricingHighlight() {
