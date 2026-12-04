@@ -252,6 +252,10 @@
                 <label for="stageName">Stage Name / Alias</label>
                 <input type="text" id="stageName" name="Stage_Name" required placeholder="e.g. Alex Rivera">
 
+                <label for="referralCode">Referral Code (Optional)</label>
+                <input type="text" id="referralCode" name="Referral_Code" placeholder="e.g. WILLOW">
+                <span class="file-hint">Referred by an existing Zelo model? Enter their referral code here so they can receive their referral reward—it does not change your listing rate.</span>
+
                 <div class="tier-label-row">
                     <label for="listingTier">Select Offering / Listing Tier</label>
                     <a href="#pricingGuide" class="tier-arrow-pointer">→ Tier Rates</a>
@@ -526,7 +530,13 @@
 
             const urlParams = new URLSearchParams(window.location.search);
             const tierParam = urlParams.get('tier');
+            const refParam = urlParams.get('ref');
             const tierSelect = document.getElementById('listingTier');
+            const referralInput = document.getElementById('referralCode');
+
+            if (referralInput && refParam) {
+                referralInput.value = refParam.trim();
+            }
 
             if (tierSelect) {
                 if (tierParam === 'standard') {
@@ -661,6 +671,7 @@
                 setStatus('info', 'Preparing media payload and sending to Cloudflare Worker...');
 
                 const selectedTier = document.getElementById('listingTier').value;
+                const referralCodeValue = (document.getElementById('referralCode')?.value || '').trim().toUpperCase();
 
                 // Collect checked services into a text string
                 const selectedServices = [];
@@ -689,6 +700,7 @@
                     }
                 }
 
+                formData.set('Referral_Code', referralCodeValue);
                 formData.set('Listing_Tier', selectedTier);
                 formData.set('Services', servicesString);
                 formData.set('Photo_Count', String(fileCount));
