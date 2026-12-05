@@ -427,155 +427,116 @@
         .availability-table td:last-child { text-align: right; color: var(--text-muted); }
         .availability-note { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 35px; line-height: 1.6; }
 
-        /* Dynamic & High-Clarity Touring Section */
+        /* Touring Section with Dynamic Blended Backdrop */
         .touring-showcase {
             position: relative;
             overflow: hidden;
             border: 1px solid var(--border-subtle);
-            border-radius: 6px;
-            padding: 38px 34px;
+            border-radius: 4px;
+            padding: 36px 32px;
             margin-bottom: 40px;
             background-color: #0b0b0b;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
             transition: border-color 0.4s ease, box-shadow 0.4s ease;
         }
 
         .touring-showcase:hover {
             border-color: var(--border-glow);
-            box-shadow: 0 22px 50px rgba(212, 175, 55, 0.12);
+            box-shadow: 0 18px 42px rgba(212, 175, 55, 0.12);
         }
 
         .touring-bg {
             position: absolute;
-            inset: 0;
+            inset: -12px;
             background: url("images/touring-backdrop.jpg") center / cover no-repeat;
-            opacity: 0.45;
-            transform: scale(1.02);
-            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+            opacity: 0.55;
+            animation: touringPanZoom 24s ease-in-out infinite alternate;
+            transition: opacity 0.45s ease;
             z-index: 0;
+            will-change: transform;
         }
 
         .touring-showcase:hover .touring-bg {
-            transform: scale(1.07);
-            opacity: 0.55;
+            opacity: 0.72;
         }
 
-        .touring-overlay {
+        @keyframes touringPanZoom {
+            0% {
+                transform: scale(1.03) translate3d(-1.2%, -0.8%, 0);
+            }
+            50% {
+                transform: scale(1.08) translate3d(0.8%, 0.6%, 0);
+            }
+            100% {
+                transform: scale(1.11) translate3d(1.6%, -0.6%, 0);
+            }
+        }
+
+        .touring-showcase::before {
+            content: "";
             position: absolute;
             inset: 0;
             background:
-                linear-gradient(105deg, rgba(9, 9, 9, 0.95) 0%, rgba(9, 9, 9, 0.82) 52%, rgba(9, 9, 9, 0.45) 100%),
-                radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.18) 0%, transparent 60%);
+                linear-gradient(115deg, rgba(9, 9, 9, 0.88) 0%, rgba(14, 14, 14, 0.68) 55%, rgba(9, 9, 9, 0.78) 100%),
+                radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.2), transparent 55%);
             z-index: 1;
             pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .touring-bg {
+                animation: none;
+                transform: none;
+            }
         }
 
         .touring-content {
             position: relative;
             z-index: 2;
-        }
-
-        .touring-header-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 14px;
+            max-width: 740px;
         }
 
         .touring-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.72rem;
+            display: inline-block;
+            font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.2em;
             color: var(--accent);
-        }
-
-        .touring-pulse {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--accent);
-            box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
-            animation: goldPulse 2.2s infinite;
-        }
-
-        @keyframes goldPulse {
-            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
-            70% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
-        }
-
-        .touring-status-pill {
-            font-size: 0.68rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--accent-light);
-            background: rgba(212, 175, 55, 0.12);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            padding: 5px 12px;
-            border-radius: 999px;
-            backdrop-filter: blur(6px);
+            margin-bottom: 10px;
         }
 
         .touring-heading {
             font-family: var(--font-serif);
-            font-size: 1.75rem;
-            font-weight: 500;
-            color: #FFFFFF;
-            margin-bottom: 10px;
+            font-size: 1.55rem;
+            font-weight: 400;
+            color: var(--text-main);
+            margin-bottom: 12px;
             letter-spacing: 0.04em;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
         }
 
         .touring-copy {
-            font-size: 0.94rem;
-            color: #E6E6E6;
+            font-size: 0.92rem;
+            color: #d4d4d4;
             line-height: 1.75;
-            max-width: 650px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
-        .touring-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
+        .touring-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(212, 175, 55, 0.22);
+            font-size: 0.8rem;
+            color: var(--accent-light);
         }
 
-        .touring-stat-card {
-            background: rgba(14, 14, 14, 0.78);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 4px;
-            padding: 14px 16px;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .touring-stat-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-        }
-
-        .touring-stat-card label {
-            display: block;
-            color: var(--accent);
+        .touring-meta-item span {
+            color: var(--text-muted);
             text-transform: uppercase;
-            font-size: 0.66rem;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            margin-bottom: 4px;
-        }
-
-        .touring-stat-card span {
-            display: block;
-            color: #FFFFFF;
-            font-size: 0.88rem;
-            font-weight: 500;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            margin-right: 6px;
         }
 
         .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; font-size: 0.9rem; margin-bottom: 25px; background: var(--bg-card); padding: 30px; border-radius: 3px; border: 1px solid var(--border-subtle); }
@@ -658,7 +619,7 @@
         }
 
         @media (max-width: 768px) {
-            .top-image-grid, .specs-grid, .contact-grid, .selfie-grid, .video-grid, .touring-cards-grid { grid-template-columns: 1fr; }
+            .top-image-grid, .specs-grid, .contact-grid, .selfie-grid, .video-grid { grid-template-columns: 1fr; }
             .top-image-grid img { height: 380px; }
             .touring-showcase { padding: 26px 20px; }
             .sticky-action-bar { padding: 10px 15px; flex-direction: column; gap: 8px; text-align: center; }
@@ -801,34 +762,16 @@
         <div class="section-title">Tours</div>
         <div class="touring-showcase">
             <div class="touring-bg"></div>
-            <div class="touring-overlay"></div>
             <div class="touring-content">
-                <div class="touring-header-row">
-                    <div class="touring-kicker">
-                        <span class="touring-pulse"></span>
-                        Travel &amp; Touring
-                    </div>
-                    <span class="touring-status-pill">✈ Fly Me To You Open</span>
-                </div>
-
+                <div class="touring-kicker">Travel &amp; Touring</div>
                 <h3 class="touring-heading">Albany, WA &amp; Great Southern Surrounds</h3>
                 <p class="touring-copy">
-                    Currently based in Albany, Western Australia and servicing the Great Southern and surrounds. No separate city tour dates are scheduled at the moment—interstate and regional <strong>Fly Me To You</strong> bookings are available by private enquiry.
+                    Currently based in Albany, Western Australia and servicing the Great Southern and surrounds. No separate city tour dates are listed right now, with Fly Me To You arrangements available by private enquiry. Reach out directly via SMS or WhatsApp to discuss travel dates or bespoke bookings.
                 </p>
-
-                <div class="touring-cards-grid">
-                    <div class="touring-stat-card">
-                        <label>Home Base</label>
-                        <span>Albany, Western Australia</span>
-                    </div>
-                    <div class="touring-stat-card">
-                        <label>Regional Coverage</label>
-                        <span>Great Southern &amp; Surrounds</span>
-                    </div>
-                    <div class="touring-stat-card">
-                        <label>Interstate / Tour Status</label>
-                        <span>Fly Me To You — By Enquiry</span>
-                    </div>
+                <div class="touring-meta-row">
+                    <div class="touring-meta-item"><span>Home Base</span>Albany, WA</div>
+                    <div class="touring-meta-item"><span>Regional Coverage</span>Great Southern &amp; Surrounds</div>
+                    <div class="touring-meta-item"><span>Fly Me To You</span>Available by Enquiry</div>
                 </div>
             </div>
         </div>
