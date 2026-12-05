@@ -15,6 +15,18 @@
     <title>SiennaBabe | Tasmania Independent Escort &amp; Phone 0435 920 749 | Zelo Escorts</title>
     <meta name="description" content="SiennaBabe (0435 920 749 / 0435920749), independent Tasmania companion on Zelo Escorts. View rates, specifications, availability, and direct SMS or WhatsApp contact.">
     <link rel="canonical" href="https://zeloescorts.com.au/siennababe.html">
+
+    <!-- Open Graph & X (Twitter) Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SiennaBabe | Tasmania Independent Companion">
+    <meta name="twitter:description" content="Verified independent companion profile in Tasmania on Zelo Escorts. Direct SMS or WhatsApp contact &amp; zero commissions.">
+    <meta name="twitter:image" content="https://zeloescorts.com.au/images/SiennaBabe.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Zelo Escorts Australia">
+    <meta property="og:title" content="SiennaBabe | Tasmania Independent Companion">
+    <meta property="og:description" content="Verified independent companion profile in Tasmania on Zelo Escorts. Direct SMS or WhatsApp contact &amp; zero commissions.">
+    <meta property="og:image" content="https://zeloescorts.com.au/images/SiennaBabe.jpg">
+    <meta property="og:url" content="https://zeloescorts.com.au/siennababe.html">
     
     <!-- Google Structured Data (Schema.org) connecting name and phone number to Zelo Escorts -->
     <script type="application/ld+json">
@@ -34,7 +46,6 @@
           }
         },
         "telephone": "0435 920 749",
-        "email": "admin@zeloescorts.com.au",
         "identifier": "Zelo Escorts Independent Directory",
         "url": "https://zeloescorts.com.au/siennababe.html"
       }
@@ -153,26 +164,26 @@
         .site-header p {
             margin: 10px 0 0 0;
             font-size: 0.85rem;
-            letter-spacing: 0.25px;
+            letter-spacing: 0.25em;
             color: var(--text-muted);
             text-transform: uppercase;
         }
 
         .tier-badge-container {
-            margin-top: 15px;
+            margin-top: 18px;
         }
 
         .tier-badge {
             display: inline-block;
-            background: rgba(212, 175, 55, 0.15);
+            background: rgba(212, 175, 55, 0.08);
             border: 1px solid var(--accent);
             color: var(--accent-light);
             font-weight: 500;
             font-size: 0.72rem;
-            padding: 6px 14px;
-            border-radius: 20px;
+            padding: 7px 22px;
+            border-radius: 999px;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.2em;
         }
 
         .profile-container {
@@ -406,12 +417,117 @@
         .availability-table td:last-child { text-align: right; color: var(--text-muted); }
         .availability-note { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 35px; line-height: 1.6; }
 
-        /* Subscription & Box Styling */
-        .subscribe-box { border: 1px solid var(--border-subtle); padding: 30px; margin-top: 30px; margin-bottom: 35px; background: var(--bg-card); border-radius: 3px; }
-        .subscribe-box h4 { margin: 0 0 10px 0; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-serif); color: var(--accent); font-weight: 400; }
-        .subscribe-box p { margin: 0 0 20px 0; font-size: 0.88rem; color: var(--text-muted); }
-        .subscribe-btn { background: var(--accent); color: var(--bg-obsidian); border: none; padding: 12px 22px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.15em; cursor: pointer; font-weight: 600; border-radius: 2px; transition: all 0.3s ease; }
-        .subscribe-btn:hover { background: #fff2b2; }
+        /* Touring Section with Dynamic Blended Backdrop */
+        .touring-showcase {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            padding: 36px 32px;
+            margin-bottom: 40px;
+            background-color: #0b0b0b;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .touring-showcase:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 18px 42px rgba(212, 175, 55, 0.12);
+        }
+
+        .touring-bg {
+            position: absolute;
+            inset: -12px;
+            background: url("images/touring-backdrop.jpg") center / cover no-repeat;
+            opacity: 0.55;
+            animation: touringPanZoom 24s ease-in-out infinite alternate;
+            transition: opacity 0.45s ease;
+            z-index: 0;
+            will-change: transform;
+        }
+
+        .touring-showcase:hover .touring-bg {
+            opacity: 0.72;
+        }
+
+        @keyframes touringPanZoom {
+            0% {
+                transform: scale(1.03) translate3d(-1.2%, -0.8%, 0);
+            }
+            50% {
+                transform: scale(1.08) translate3d(0.8%, 0.6%, 0);
+            }
+            100% {
+                transform: scale(1.11) translate3d(1.6%, -0.6%, 0);
+            }
+        }
+
+        .touring-showcase::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(115deg, rgba(9, 9, 9, 0.88) 0%, rgba(14, 14, 14, 0.68) 55%, rgba(9, 9, 9, 0.78) 100%),
+                radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.2), transparent 55%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .touring-bg {
+                animation: none;
+                transform: none;
+            }
+        }
+
+        .touring-content {
+            position: relative;
+            z-index: 2;
+            max-width: 740px;
+        }
+
+        .touring-kicker {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .touring-heading {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 400;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .touring-copy {
+            font-size: 0.92rem;
+            color: #d4d4d4;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .touring-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(212, 175, 55, 0.22);
+            font-size: 0.8rem;
+            color: var(--accent-light);
+        }
+
+        .touring-meta-item span {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            margin-right: 6px;
+        }
 
         .contact-grid { display: grid; grid-template-columns: 1fr; gap: 20px; font-size: 0.9rem; margin-bottom: 25px; background: var(--bg-card); padding: 30px; border-radius: 3px; border: 1px solid var(--border-subtle); }
         .contact-item label { display: block; color: var(--text-muted); text-transform: uppercase; font-size: 0.7rem; margin-bottom: 5px; letter-spacing: 0.1em; }
@@ -495,6 +611,7 @@
         @media (max-width: 768px) {
             .top-image-grid, .specs-grid, .contact-grid, .selfie-grid, .video-grid { grid-template-columns: 1fr; }
             .top-image-grid img { height: 380px; }
+            .touring-showcase { padding: 26px 20px; }
             .sticky-action-bar { padding: 10px 15px; flex-direction: column; gap: 8px; text-align: center; }
             .sticky-buttons { width: 100%; justify-content: center; }
             body { padding-bottom: 120px; }
@@ -626,20 +743,21 @@
         </table>
         <p class="availability-note">• Flexible hours by appointment. Please communicate clearly.</p>
 
-        <div class="subscribe-box">
-            <h4>Subscribe to my availability</h4>
-            <p>Be notified when SiennaBabe becomes available for bookings on short notice.</p>
-            <button class="subscribe-btn" onclick="alert('Subscription feature active.')">Subscribe to my availability</button>
-        </div>
-
         <!-- Tours Section -->
         <div class="section-title">Tours</div>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Currently based in Tasmania. Subscribe to receive updates when SiennaBabe plans a tour to your city.</p>
-        
-        <div class="subscribe-box">
-            <h4>Subscribe to my tours in your city</h4>
-            <p>Be notified when SiennaBabe tours to your selected cities</p>
-            <button class="subscribe-btn" onclick="alert('Tour subscription feature active.')">Subscribe to my tours</button>
+        <div class="touring-showcase">
+            <div class="touring-bg"></div>
+            <div class="touring-content">
+                <div class="touring-kicker">Travel &amp; Touring</div>
+                <h3 class="touring-heading">Tasmania Base &amp; Travel Companion</h3>
+                <p class="touring-copy">
+                    Currently based in Tasmania with Fly Me To You and Travel Companion arrangements available by enquiry. Reach out directly via SMS or WhatsApp to discuss travel dates or bespoke bookings.
+                </p>
+                <div class="touring-meta-row">
+                    <div class="touring-meta-item"><span>Home Base</span>Tasmania, AU</div>
+                    <div class="touring-meta-item"><span>Travel &amp; Fly Me To You</span>Available by Enquiry</div>
+                </div>
+            </div>
         </div>
 
         <!-- Contact Section -->
