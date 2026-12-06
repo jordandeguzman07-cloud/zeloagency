@@ -1207,13 +1207,17 @@
             </a>
 
             <!-- Row 4, Slot 3: Alli Spin (next to Willow Grace) -->
-            <a href="alli-spin.html" class="card-link talent-card" data-city="brisbane">
+            <a href="alli-spin.html" class="card-link talent-card" data-city="brisbane melbourne">
                 <div class="card">
                     <span class="badge active">Available</span>
                     <div class="image-placeholder hover-rotate" data-images="images/Alli Spin1.jpg,images/Alli Spin.jpg,images/Alli Spin2.jpg,images/Alli Spin3.jpg,images/Alli Spin4.jpg,images/Alli Spin5.jpg,images/Alli Spin6.jpg,images/Alli Spin7.jpg,images/Alli Spin8.jpg,images/Alli Spin9.jpg,images/Alli Spin10.jpg,images/Alli Spin 11.jpg" style="background-image: url('images/Alli Spin1.jpg'); color: transparent;">Alli Spin</div>
                     <div class="card-info">
                         <h3>Alli Spin</h3>
                         <p>BRISBANE • AGE 26</p>
+                        <span class="card-meta-details" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: #F3E5AB; font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 7px;">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="#D4AF37" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                            Touring Melb • 7 Dec
+                        </span>
                         <span class="card-meta-details">📞 0411 143 909</span>
                     </div>
                 </div>
@@ -1565,7 +1569,8 @@
             // Filter talent cards
             const cards = document.querySelectorAll('.talent-card');
             cards.forEach(card => {
-                if (city === 'all' || card.getAttribute('data-city') === city) {
+                const cities = (card.getAttribute('data-city') || '').split(' ');
+                if (city === 'all' || cities.includes(city)) {
                     card.style.display = 'block';
                 } else {
                     card.style.display = 'none';
