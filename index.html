@@ -690,9 +690,13 @@
             color: transparent;
             font-weight: 500;
             background-size: cover;
-            background-position: center;
+            background-position: center 14%;
             transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease-in-out;
             position: relative;
+        }
+
+        .card:has(.badge.danger-vip) .image-placeholder {
+            margin-top: 28px;
         }
 
         .image-placeholder::after {
@@ -735,7 +739,13 @@
         .badge.off { background-color: rgba(142, 142, 142, 0.85); }
         
         .badge.danger-vip { 
-            background-color: rgba(231, 29, 54, 0.9); 
+            top: 0;
+            left: 0;
+            right: 0;
+            border-radius: 0;
+            padding: 6px 12px;
+            text-align: center;
+            background-color: rgba(231, 29, 54, 0.92); 
             box-shadow: 0 2px 15px rgba(231, 29, 54, 0.6);
             letter-spacing: 0.15em;
         }
@@ -958,14 +968,6 @@
                 height: 440px;
                 background-position: center 12%;
                 margin-top: 28px;
-            }
-            .badge.danger-vip {
-                top: 0;
-                left: 0;
-                right: 0;
-                border-radius: 0;
-                padding: 6px 12px;
-                text-align: center;
             }
             .launch-banner { font-size: 10px; padding: 6px 10px; right: 10px; top: 162px; }
             .compact-hero h2 { font-size: 1.6rem; }
