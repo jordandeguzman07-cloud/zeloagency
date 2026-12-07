@@ -200,7 +200,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         /* Base Reset & Variables: Obsidian & Champagne Gold Theme */
-- {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -695,10 +695,6 @@
             position: relative;
         }
 
-        .skye-card .image-placeholder {
-            background-position: center 22%;
-        }
-
         .image-placeholder::after {
             content: '';
             position: absolute;
@@ -957,7 +953,26 @@
         }
 
         @media (max-width: 768px) {
-            .grid { grid-template-columns: 1fr; }
+            .container { padding: 0 16px; }
+            .grid {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+            .card-link {
+                width: 100%;
+                max-width: 100%;
+            }
+            .card {
+                width: 100%;
+                overflow: hidden;
+            }
+            .image-placeholder {
+                width: 100%;
+                background-position: center;
+            }
             .launch-banner { font-size: 10px; padding: 6px 10px; right: 10px; top: 162px; }
             .compact-hero h2 { font-size: 1.6rem; }
             .zelo-whatsapp-float { right: 16px; bottom: 20px; padding: 10px 16px; font-size: 0.72rem; }
@@ -1125,7 +1140,7 @@
 
             <!-- Row 1, Slot 3: Skye Marie (Premium Elite VIP) -->
             <a href="skye-marie.html" class="card-link talent-card" data-city="sydney">
-                <div class="card skye-card" style="border: 2px solid #d4af37 !important; box-shadow: 0 0 30px rgba(212, 175, 55, 0.45), inset 0 0 15px rgba(212, 175, 55, 0.25) !important; animation: shimmerGlow 3s infinite ease-in-out; background: var(--bg-card);">
+                <div class="card" style="border: 2px solid #d4af37 !important; box-shadow: 0 0 30px rgba(212, 175, 55, 0.45), inset 0 0 15px rgba(212, 175, 55, 0.25) !important; animation: shimmerGlow 3s infinite ease-in-out; background: var(--bg-card);">
                     <span class="badge danger-vip">👑 Premium Elite VIP</span>
                     <div class="image-placeholder hover-rotate" data-images="images/Skye Marie1.jpg,images/Skye Marie.jpg,images/Skye Marie2.jpg" style="background-image: url('images/Skye%20Marie1.jpg'); color: transparent;">Skye Marie</div>
                     <div class="card-info">
