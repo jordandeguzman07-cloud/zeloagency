@@ -695,6 +695,11 @@
             position: relative;
         }
 
+        /* Skye-only image framing (moved down in frame) */
+        .skye-card .image-placeholder {
+            background-position: center 80%;
+        }
+
         .image-placeholder::after {
             content: '';
             position: absolute;
@@ -738,12 +743,6 @@
             background-color: rgba(231, 29, 54, 0.9); 
             box-shadow: 0 2px 15px rgba(231, 29, 54, 0.6);
             letter-spacing: 0.15em;
-        }
-
-        /* Skye-only badge nudge (PC & mobile) */
-        .skye-card .badge.danger-vip {
-            top: 10px;
-            left: 10px;
         }
 
         .card-info {
@@ -960,10 +959,6 @@
 
         @media (max-width: 768px) {
             .grid { grid-template-columns: 1fr; }
-            .skye-card .badge.danger-vip {
-                top: 8px;
-                left: 8px;
-            }
             .launch-banner { font-size: 10px; padding: 6px 10px; right: 10px; top: 162px; }
             .compact-hero h2 { font-size: 1.6rem; }
             .zelo-whatsapp-float { right: 16px; bottom: 20px; padding: 10px 16px; font-size: 0.72rem; }
