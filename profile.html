@@ -198,19 +198,6 @@
             color: var(--text-main);
             letter-spacing: 0.05em;
         }
-        .verified-badge {
-            border: 1px solid var(--border-subtle);
-            text-align: center;
-            padding: 12px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent);
-            background: var(--bg-card);
-        }
         .whatsapp-cta {
             background-color: var(--accent);
             color: var(--bg-obsidian);
@@ -412,13 +399,6 @@
             margin-right: 14px;
         }
 
-        /* Subscription & Box Styling */
-        .subscribe-box { border: 1px solid var(--border-subtle); padding: 30px; margin-top: 30px; margin-bottom: 35px; background: var(--bg-card); border-radius: 2px; }
-        .subscribe-box h4 { margin: 0 0 8px 0; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--font-serif); font-weight: 400; color: var(--text-main); }
-        .subscribe-box p { margin: 0 0 20px 0; font-size: 0.85rem; color: var(--text-muted); }
-        .subscribe-btn { background: var(--accent); color: var(--bg-obsidian); border: none; padding: 12px 22px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; cursor: pointer; font-weight: 600; border-radius: 2px; transition: background 0.3s ease; }
-        .subscribe-btn:hover { background: #fff2b2; }
-
         /* Sticky VIP Bottom Bar */
         .vip-floating-bar {
             position: fixed;
@@ -522,7 +502,6 @@
                 <div class="spec-item"><label>Phone</label><span id="spec-phone">Display only</span></div>
                 <div class="spec-item"><label>Hair</label><span id="spec-hair">Display only</span></div>
                 <div class="spec-item"><label>Body Type</label><span id="spec-body">Display only</span></div>
-                <div class="verified-badge">Verified Elite</div>
             </div>
             
             <a id="whatsapp-link" href="#" class="whatsapp-cta" target="_blank">Initiate Private Inquiry for <span id="cta-name">Talent</span></a>
@@ -680,12 +659,6 @@
         </table>
         <p class="availability-note" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 35px; letter-spacing: 0.05em;">• Flexible hours by private appointment.<br>Pre-bookings are recommended to secure availability.</p>
 
-        <div class="subscribe-box">
-            <h4>Subscribe to availability updates</h4>
-            <p>Be notified when <span id="sub-name">Susanna</span> becomes available for engagements on short notice.</p>
-            <button class="subscribe-btn" onclick="alert('Subscription feature active.')">Subscribe to availability</button>
-        </div>
-
         <!-- Tours Section -->
         <div class="section-title">Touring Schedule</div>
         <div class="touring-showcase">
@@ -699,15 +672,9 @@
                 <div class="touring-meta-row">
                     <div class="touring-meta-item"><span>Listing Type</span>Display Only</div>
                     <div class="touring-meta-item"><span>Upcoming Tour</span>None Scheduled Yet</div>
-                    <div class="touring-meta-item"><span>Tour Alerts</span>Available Below</div>
+                    <div class="touring-meta-item"><span>Display Guide</span>Reference Only</div>
                 </div>
             </div>
-        </div>
-        
-        <div class="subscribe-box">
-            <h4>Subscribe to city tour notifications</h4>
-            <p>Be notified when <span id="tour-sub-name">Susanna</span> tours to your selected cities</p>
-            <button class="subscribe-btn" onclick="alert('Tour subscription feature active.')">Subscribe to tours</button>
         </div>
 
         <div class="city-links-bar">
@@ -783,8 +750,6 @@
             document.getElementById('page-title').innerText = "Susanna | Zelo Escorts Display Only";
             document.getElementById('header-name').innerHTML = p.headerText;
             document.getElementById('cta-name').innerText = "Susanna";
-            document.getElementById('sub-name').innerText = "Susanna";
-            document.getElementById('tour-sub-name').innerText = "Susanna";
             document.getElementById('profile-photo-1').src = p.photo1;
             document.getElementById('profile-photo-2').src = p.photo2;
             document.getElementById('spec-city').innerText = p.city;
