@@ -33,6 +33,7 @@
       "mainEntity": {
         "@type": "Person",
         "name": "Bree Carter",
+        "gender": "Female",
         "jobTitle": "Independent Companion & Escort",
         "workLocation": {
           "@type": "Place",
@@ -161,7 +162,7 @@
         .site-header p {
             margin: 10px 0 0 0;
             font-size: 0.85rem;
-            letter-spacing: 0.25px;
+            letter-spacing: 0.25em;
             color: var(--text-muted);
             text-transform: uppercase;
         }
@@ -254,10 +255,18 @@
             border-radius: 3px;
         }
 
+        .profile-specs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
         .profile-specs h2 {
             font-size: 1.6rem;
-            margin-top: 0;
-            margin-bottom: 20px;
+            margin: 0;
             font-family: var(--font-serif);
             font-weight: 400;
             text-transform: uppercase;
@@ -289,17 +298,19 @@
 
         .verified-badge {
             border: 1px solid var(--border-subtle);
-            background: rgba(212, 175, 55, 0.05);
+            background: rgba(212, 175, 55, 0.08);
             text-align: center;
-            padding: 10px;
-            font-size: 0.72rem;
+            padding: 6px 14px;
+            font-size: 0.68rem;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
-            display: flex;
+            letter-spacing: 0.16em;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: var(--accent);
-            border-radius: 2px;
+            gap: 6px;
+            color: var(--accent-light);
+            border-radius: 999px;
         }
 
         /* Activated Direct SMS & WhatsApp Links in Header */
@@ -414,6 +425,120 @@
         .availability-table td:last-child { text-align: right; color: var(--text-muted); }
         .availability-note { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 35px; line-height: 1.6; }
 
+        /* Touring Section with Dynamic Blended Backdrop */
+        .touring-showcase {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            padding: 36px 32px;
+            margin-bottom: 35px;
+            background-color: #0b0b0b;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .touring-showcase:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 18px 42px rgba(212, 175, 55, 0.12);
+        }
+
+        .touring-bg {
+            position: absolute;
+            inset: -12px;
+            background: url("images/touring-backdrop.jpg") center / cover no-repeat;
+            opacity: 0.72;
+            filter: brightness(1.12) contrast(1.05);
+            animation: touringPanZoom 24s ease-in-out infinite alternate;
+            transition: opacity 0.45s ease, filter 0.45s ease;
+            z-index: 0;
+            will-change: transform, opacity, filter;
+        }
+
+        .touring-showcase:hover .touring-bg {
+            opacity: 0.86;
+            filter: brightness(1.18) contrast(1.08);
+        }
+
+        @keyframes touringPanZoom {
+            0% {
+                transform: scale(1.03) translate3d(-1.2%, -0.8%, 0);
+            }
+            50% {
+                transform: scale(1.08) translate3d(0.8%, 0.6%, 0);
+            }
+            100% {
+                transform: scale(1.11) translate3d(1.6%, -0.6%, 0);
+            }
+        }
+
+        .touring-showcase::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(115deg, rgba(9, 9, 9, 0.74) 0%, rgba(14, 14, 14, 0.50) 55%, rgba(9, 9, 9, 0.62) 100%),
+                radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.24), transparent 55%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .touring-bg {
+                animation: none;
+                transform: none;
+            }
+        }
+
+        .touring-content {
+            position: relative;
+            z-index: 2;
+            max-width: 740px;
+        }
+
+        .touring-kicker {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .touring-heading {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 400;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .touring-copy {
+            font-size: 0.92rem;
+            color: #d4d4d4;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .touring-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(212, 175, 55, 0.22);
+            font-size: 0.8rem;
+            color: var(--accent-light);
+        }
+
+        .touring-meta-item span {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            margin-right: 6px;
+        }
+
         /* Subscription & Box Styling */
         .subscribe-box { border: 1px solid var(--border-subtle); padding: 30px; margin-top: 30px; margin-bottom: 35px; background: var(--bg-card); border-radius: 3px; }
         .subscribe-box h4 { margin: 0 0 10px 0; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-serif); color: var(--accent); font-weight: 400; }
@@ -503,6 +628,7 @@
         @media (max-width: 768px) {
             .top-image-grid, .specs-grid, .contact-grid, .selfie-grid, .video-grid { grid-template-columns: 1fr; }
             .top-image-grid img { height: 380px; }
+            .touring-showcase { padding: 26px 20px; }
             .sticky-action-bar { padding: 10px 15px; flex-direction: column; gap: 8px; text-align: center; }
             .sticky-buttons { width: 100%; justify-content: center; }
             body { padding-bottom: 120px; }
@@ -540,17 +666,20 @@
 
         <!-- Profile Specs Section -->
         <div class="profile-specs">
-            <h2>Profile</h2>
+            <div class="profile-specs-header">
+                <h2>Profile</h2>
+                <div class="verified-badge">✓ Photos Verified</div>
+            </div>
             <div class="specs-grid">
                 <div class="spec-item"><label>Location</label><span>Perth</span></div>
                 <div class="spec-item"><label>Height</label><span>162cm</span></div>
                 <div class="spec-item"><label>Eyes</label><span>Brown</span></div>
-                <div class="spec-item"><label>Age</label><span>24</span></div>
+                <div class="spec-item"><label>Gender</label><span>Female</span></div>
                 
+                <div class="spec-item"><label>Age</label><span>24</span></div>
                 <div class="spec-item"><label>Dress Size</label><span>6-8</span></div>
                 <div class="spec-item"><label>Place of Service</label><span>Incall, Outcall</span></div>
                 <div class="spec-item"><label>Phone</label><span>0459 250 154 (0459250154)</span></div>
-                <div class="verified-badge">Photos Verified.</div>
 
                 <div class="spec-item"><label>Hair</label><span>Brunette</span></div>
                 <div class="spec-item"><label>Body Type</label><span>Slim</span></div>
@@ -649,7 +778,21 @@
 
         <!-- Tours Section -->
         <div class="section-title">Tours</div>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Currently based in Perth. Subscribe to receive updates when Bree Carter plans a tour to your city.</p>
+        <div class="touring-showcase">
+            <div class="touring-bg"></div>
+            <div class="touring-content">
+                <div class="touring-kicker">Travel &amp; Touring</div>
+                <h3 class="touring-heading">Perth Base — Tour Updates Coming Soon</h3>
+                <p class="touring-copy">
+                    Currently based in Perth, with no upcoming city tours scheduled yet. Reach out directly via SMS or WhatsApp for bookings or subscribe below to receive alerts when Bree Carter plans a tour to your city.
+                </p>
+                <div class="touring-meta-row">
+                    <div class="touring-meta-item"><span>Home Base</span>Perth</div>
+                    <div class="touring-meta-item"><span>Upcoming Tour</span>None Scheduled Yet</div>
+                    <div class="touring-meta-item"><span>Tour Alerts</span>Available Below</div>
+                </div>
+            </div>
+        </div>
         
         <div class="subscribe-box">
             <h4>Subscribe to my tours in your city</h4>
@@ -672,9 +815,12 @@
 
         <div class="city-links-bar">
             Explore city directories:
-            <a href="melbourne-escorts.html">Melbourne Escorts</a>
             <a href="sydney-escorts.html">Sydney Escorts</a>
+            <a href="melbourne-escorts.html">Melbourne Escorts</a>
             <a href="brisbane-escorts.html">Brisbane Escorts</a>
+            <a href="perth-escorts.html">Perth Escorts</a>
+            <a href="adelaide-escorts.html">Adelaide Escorts</a>
+            <a href="tasmania-escorts.html">Tasmania Escorts</a>
             <a href="index.html">Zelo Escorts Home</a>
         </div>
 
