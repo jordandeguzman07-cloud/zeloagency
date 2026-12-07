@@ -22,10 +22,12 @@
             --bg-obsidian: #0B0B0B;
             --bg-card: #141414;
             --accent: #D4AF37; /* Elegant Champagne Gold */
+            --accent-light: #F3E5AB;
             --accent-muted: #AA8C2C;
             --text-main: #F4F4F4;
             --text-muted: #9A9A9A;
             --border-subtle: rgba(212, 175, 55, 0.2);
+            --border-glow: rgba(212, 175, 55, 0.6);
             --success: #2ec4b6;
             --danger: #e71d36;
             --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -145,15 +147,36 @@
             padding: 30px 0;
             margin-bottom: 40px;
         }
+        .profile-specs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
         .profile-specs h2 {
             font-size: 1.4rem;
-            margin-top: 0;
-            margin-bottom: 20px;
+            margin: 0;
             font-family: var(--font-serif);
             font-weight: 400;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--text-main);
+        }
+        .photos-verified-pill {
+            border: 1px solid var(--border-subtle);
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--accent-light);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
         .specs-grid {
             display: grid;
@@ -261,6 +284,134 @@
         .rate-table td:nth-child(2) { text-align: right; padding-right: 15px; color: var(--accent); font-weight: 500; }
         .rate-table td:last-child { text-align: right; color: var(--text-muted); font-size: 0.8rem; }
 
+        /* Touring Section with Dynamic Blended Backdrop */
+        .touring-showcase {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            padding: 36px 32px;
+            margin-bottom: 30px;
+            background-color: #0b0b0b;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .touring-showcase:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 18px 42px rgba(212, 175, 55, 0.12);
+        }
+
+        .touring-bg {
+            position: absolute;
+            inset: -12px;
+            background: url("images/touring-backdrop.jpg") center / cover no-repeat;
+            opacity: 0.72;
+            filter: brightness(1.12) contrast(1.05);
+            animation: touringPanZoom 24s ease-in-out infinite alternate;
+            transition: opacity 0.45s ease, filter 0.45s ease;
+            z-index: 0;
+            will-change: transform, opacity, filter;
+        }
+
+        .touring-showcase:hover .touring-bg {
+            opacity: 0.86;
+            filter: brightness(1.18) contrast(1.08);
+        }
+
+        @keyframes touringPanZoom {
+            0% {
+                transform: scale(1.03) translate3d(-1.2%, -0.8%, 0);
+            }
+            50% {
+                transform: scale(1.08) translate3d(0.8%, 0.6%, 0);
+            }
+            100% {
+                transform: scale(1.11) translate3d(1.6%, -0.6%, 0);
+            }
+        }
+
+        .touring-showcase::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(115deg, rgba(9, 9, 9, 0.74) 0%, rgba(14, 14, 14, 0.50) 55%, rgba(9, 9, 9, 0.62) 100%),
+                radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.24), transparent 55%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .touring-bg {
+                animation: none;
+                transform: none;
+            }
+        }
+
+        .touring-content {
+            position: relative;
+            z-index: 2;
+            max-width: 740px;
+        }
+
+        .touring-kicker {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .touring-heading {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 400;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .touring-copy {
+            font-size: 0.92rem;
+            color: #d4d4d4;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .touring-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(212, 175, 55, 0.22);
+            font-size: 0.8rem;
+            color: var(--accent-light);
+        }
+
+        .touring-meta-item span {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            margin-right: 6px;
+        }
+
+        .city-links-bar {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .city-links-bar a {
+            color: var(--accent-light);
+            text-decoration: underline;
+            margin-right: 14px;
+        }
+
         /* Subscription & Box Styling */
         .subscribe-box { border: 1px solid var(--border-subtle); padding: 30px; margin-top: 30px; margin-bottom: 35px; background: var(--bg-card); border-radius: 2px; }
         .subscribe-box h4 { margin: 0 0 8px 0; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--font-serif); font-weight: 400; color: var(--text-main); }
@@ -326,6 +477,7 @@
 
         @media (max-width: 768px) {
             .top-image-grid, .specs-grid, .rates-container, .selfie-grid, .video-grid { grid-template-columns: 1fr; }
+            .touring-showcase { padding: 26px 20px; }
             .vip-floating-bar { flex-direction: column; gap: 12px; text-align: center; }
             body { padding-bottom: 130px; }
         }
@@ -352,21 +504,25 @@
 
         <!-- Profile Specs Section -->
         <div class="profile-specs">
-            <h2>Curator's Specifications</h2>
+            <div class="profile-specs-header">
+                <h2>Curator's Specifications</h2>
+                <div class="photos-verified-pill">✓ Photos Verified</div>
+            </div>
             <div class="specs-grid">
                 <div class="spec-item"><label>Location</label><span id="spec-city">Display only</span></div>
                 <div class="spec-item"><label>Height</label><span id="spec-height">Display only</span></div>
                 <div class="spec-item"><label>Eyes</label><span id="spec-eyes">Display only</span></div>
-                <div class="spec-item"><label>Email</label><span id="spec-email">Display only</span></div>
+                <div class="spec-item"><label>Gender</label><span id="spec-gender">Display only</span></div>
                 
                 <div class="spec-item"><label>Age</label><span id="spec-age">Display only</span></div>
                 <div class="spec-item"><label>Dress Size</label><span id="spec-dress">Display only</span></div>
                 <div class="spec-item"><label>Place of Service</label><span id="spec-service">Display only</span></div>
-                <div class="verified-badge">Verified Elite</div>
+                <div class="spec-item"><label>Email</label><span id="spec-email">Display only</span></div>
 
                 <div class="spec-item"><label>Phone</label><span id="spec-phone">Display only</span></div>
                 <div class="spec-item"><label>Hair</label><span id="spec-hair">Display only</span></div>
                 <div class="spec-item"><label>Body Type</label><span id="spec-body">Display only</span></div>
+                <div class="verified-badge">Verified Elite</div>
             </div>
             
             <a id="whatsapp-link" href="#" class="whatsapp-cta" target="_blank">Initiate Private Inquiry for <span id="cta-name">Talent</span></a>
@@ -532,12 +688,37 @@
 
         <!-- Tours Section -->
         <div class="section-title">Touring Schedule</div>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">Currently no tours planned. Subscribe to receive updates when <span id="tour-name">Susanna</span> plans a showcase tour to your city</p>
+        <div class="touring-showcase">
+            <div class="touring-bg"></div>
+            <div class="touring-content">
+                <div class="touring-kicker">Travel &amp; Touring</div>
+                <h3 class="touring-heading">Display Showcase — Tour Schedule Guide</h3>
+                <p class="touring-copy">
+                    Display-only listing for viewing only as a guide for a Premium-style account. No active city tours are scheduled on this reference showcase.
+                </p>
+                <div class="touring-meta-row">
+                    <div class="touring-meta-item"><span>Listing Type</span>Display Only</div>
+                    <div class="touring-meta-item"><span>Upcoming Tour</span>None Scheduled Yet</div>
+                    <div class="touring-meta-item"><span>Tour Alerts</span>Available Below</div>
+                </div>
+            </div>
+        </div>
         
         <div class="subscribe-box">
             <h4>Subscribe to city tour notifications</h4>
             <p>Be notified when <span id="tour-sub-name">Susanna</span> tours to your selected cities</p>
             <button class="subscribe-btn" onclick="alert('Tour subscription feature active.')">Subscribe to tours</button>
+        </div>
+
+        <div class="city-links-bar">
+            Explore city directories:
+            <a href="sydney-escorts.html">Sydney Escorts</a>
+            <a href="melbourne-escorts.html">Melbourne Escorts</a>
+            <a href="brisbane-escorts.html">Brisbane Escorts</a>
+            <a href="perth-escorts.html">Perth Escorts</a>
+            <a href="adelaide-escorts.html">Adelaide Escorts</a>
+            <a href="tasmania-escorts.html">Tasmania Escorts</a>
+            <a href="index.html">Zelo Escorts Home</a>
         </div>
 
     </div>
@@ -573,6 +754,7 @@
                 city: "Display only",
                 height: "Display only",
                 eyes: "Display only",
+                gender: "Display only",
                 age: "Display only",
                 dress: "Display only",
                 service: "Display only",
@@ -602,13 +784,13 @@
             document.getElementById('header-name').innerHTML = p.headerText;
             document.getElementById('cta-name').innerText = "Susanna";
             document.getElementById('sub-name').innerText = "Susanna";
-            document.getElementById('tour-name').innerText = "Susanna";
             document.getElementById('tour-sub-name').innerText = "Susanna";
             document.getElementById('profile-photo-1').src = p.photo1;
             document.getElementById('profile-photo-2').src = p.photo2;
             document.getElementById('spec-city').innerText = p.city;
             document.getElementById('spec-height').innerText = p.height;
             document.getElementById('spec-eyes').innerText = p.eyes;
+            document.getElementById('spec-gender').innerText = p.gender;
             document.getElementById('spec-email').innerText = p.email;
             document.getElementById('spec-age').innerText = p.age;
             document.getElementById('spec-dress').innerText = p.dress;
