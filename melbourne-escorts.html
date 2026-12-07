@@ -82,7 +82,7 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
 
         body {
             background-color: var(--bg-obsidian);
@@ -90,6 +90,8 @@
             font-family: var(--font-sans);
             line-height: 1.75;
             -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+            max-width: 100%;
         }
 
         a { color: inherit; text-decoration: none; }
@@ -102,6 +104,7 @@
             background: rgba(9, 9, 9, 0.92);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-subtle);
+            max-width: 100%;
         }
 
         .nav-inner {
@@ -228,6 +231,7 @@
         /* Container & Sections */
         .container {
             max-width: 1120px;
+            width: 100%;
             margin: 0 auto;
             padding: 0 24px 72px;
         }
@@ -262,16 +266,36 @@
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 4px;
-            padding: 24px 20px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            min-width: 0;
+            max-width: 100%;
             transition: border-color 0.25s ease, transform 0.25s ease;
         }
 
         .profile-card:hover {
             border-color: var(--accent);
             transform: translateY(-2px);
+        }
+
+        .profile-card-photo {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .profile-card-body {
+            padding: 22px 20px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            min-width: 0;
         }
 
         .profile-badge {
@@ -499,6 +523,7 @@
             text-align: center;
             color: var(--text-muted);
             font-size: 0.86rem;
+            max-width: 100%;
         }
 
         .footer-links {
@@ -512,6 +537,12 @@
         .footer-links a:hover { color: var(--accent); }
 
         @media (max-width: 640px) {
+            .container { padding: 0 16px 56px; }
+            .profiles-grid {
+                grid-template-columns: minmax(0, 1fr);
+                width: 100%;
+                max-width: 100%;
+            }
             .editorial-card, .faq-section, .provider-cta, .other-cities { padding: 26px 20px; }
             .nav-links { gap: 14px; font-size: 0.78rem; }
         }
@@ -554,13 +585,16 @@
 
             <div class="profiles-grid">
                 <article class="profile-card">
-                    <div>
-                        <span class="profile-badge">Featured Melbourne</span>
-                        <h3>Natalia</h3>
-                        <p class="profile-meta">Melbourne &bull; Age 22 &bull; Direct Phone</p>
-                        <p class="profile-desc">Independent Melbourne companion available for direct enquiries and private bookings across Melbourne and surrounding precincts.</p>
+                    <img src="images/Natalia.jpeg" alt="Natalia" class="profile-card-photo">
+                    <div class="profile-card-body">
+                        <div>
+                            <span class="profile-badge">Featured Melbourne</span>
+                            <h3>Natalia</h3>
+                            <p class="profile-meta">Melbourne &bull; Age 22 &bull; Direct Phone</p>
+                            <p class="profile-desc">Independent Melbourne companion available for direct enquiries and private bookings across Melbourne and surrounding precincts.</p>
+                        </div>
+                        <a href="natalia.html" class="profile-link">View Natalia's Profile</a>
                     </div>
-                    <a href="natalia.html" class="profile-link">View Natalia's Profile</a>
                 </article>
             </div>
         </section>
