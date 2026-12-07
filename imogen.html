@@ -36,6 +36,7 @@
       "mainEntity": {
         "@type": "Person",
         "name": "Imogen",
+        "gender": "Female",
         "jobTitle": "Independent Companion & Escort",
         "workLocation": {
           "@type": "Place",
@@ -258,10 +259,18 @@
             border-radius: 3px;
         }
 
+        .profile-specs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
         .profile-specs h2 {
             font-size: 1.6rem;
-            margin-top: 0;
-            margin-bottom: 20px;
+            margin: 0;
             font-family: var(--font-serif);
             font-weight: 400;
             text-transform: uppercase;
@@ -293,17 +302,19 @@
 
         .verified-badge {
             border: 1px solid var(--border-subtle);
-            background: rgba(212, 175, 55, 0.05);
+            background: rgba(212, 175, 55, 0.08);
             text-align: center;
-            padding: 10px;
-            font-size: 0.72rem;
+            padding: 6px 14px;
+            font-size: 0.68rem;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.15em;
-            display: flex;
+            letter-spacing: 0.16em;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: var(--accent);
-            border-radius: 2px;
+            gap: 6px;
+            color: var(--accent-light);
+            border-radius: 999px;
         }
 
         /* Activated Direct SMS & WhatsApp Links in Header */
@@ -650,17 +661,20 @@
 
         <!-- Profile Specs Section -->
         <div class="profile-specs">
-            <h2>Profile</h2>
+            <div class="profile-specs-header">
+                <h2>Profile</h2>
+                <div class="verified-badge">✓ Photos Verified</div>
+            </div>
             <div class="specs-grid">
                 <div class="spec-item"><label>Location</label><span>Perth</span></div>
                 <div class="spec-item"><label>Height</label><span>175 cm</span></div>
                 <div class="spec-item"><label>Eyes</label><span>Brown</span></div>
-                <div class="spec-item"><label>Age</label><span>37</span></div>
+                <div class="spec-item"><label>Gender</label><span>Female</span></div>
                 
+                <div class="spec-item"><label>Age</label><span>37</span></div>
                 <div class="spec-item"><label>Dress Size</label><span>10</span></div>
                 <div class="spec-item"><label>Place of Service</label><span>Incall, Outcall</span></div>
                 <div class="spec-item"><label>Phone</label><span>0457 822 523 (0457822523)</span></div>
-                <div class="verified-badge">Photos Verified.</div>
 
                 <div class="spec-item"><label>Hair</label><span>Blonde</span></div>
                 <div class="spec-item"><label>Body Type</label><span>Average</span></div>
@@ -777,10 +791,12 @@
 
         <div class="city-links-bar">
             Explore city directories:
-            <a href="perth-escorts.html">Perth Escorts</a>
-            <a href="brisbane-escorts.html">Brisbane Escorts</a>
             <a href="sydney-escorts.html">Sydney Escorts</a>
             <a href="melbourne-escorts.html">Melbourne Escorts</a>
+            <a href="brisbane-escorts.html">Brisbane Escorts</a>
+            <a href="perth-escorts.html">Perth Escorts</a>
+            <a href="adelaide-escorts.html">Adelaide Escorts</a>
+            <a href="tasmania-escorts.html">Tasmania Escorts</a>
             <a href="index.html">Zelo Escorts Home</a>
         </div>
 
