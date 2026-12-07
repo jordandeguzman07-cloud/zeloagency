@@ -330,13 +330,6 @@
             margin-bottom: 4px;
         }
 
-        /* Subscription & Box Styling */
-        .subscribe-box { border: 1px solid var(--border-subtle); padding: 30px; margin-top: 30px; margin-bottom: 35px; background: var(--bg-card); border-radius: 2px; }
-        .subscribe-box h4 { margin: 0 0 8px 0; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--font-serif); font-weight: 400; color: var(--text-main); }
-        .subscribe-box p { margin: 0 0 20px 0; font-size: 0.85rem; color: var(--text-muted); }
-        .subscribe-btn { background: var(--accent); color: var(--bg-obsidian); border: none; padding: 12px 22px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; cursor: pointer; font-weight: 600; border-radius: 2px; transition: background 0.3s ease; }
-        .subscribe-btn:hover { background: #fff2b2; }
-
         /* Touring Section with Dynamic Blended Backdrop */
         .touring-showcase {
             position: relative;
@@ -683,12 +676,6 @@
         </table>
         <p class="availability-note" style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 35px; letter-spacing: 0.05em;">• Flexible hours by private appointment.<br>Pre-bookings are recommended to secure availability.</p>
 
-        <div class="subscribe-box">
-            <h4>Subscribe to availability updates</h4>
-            <p>Be notified when <span id="sub-name">Scarlett Voss</span> becomes available for engagements on short notice.</p>
-            <button class="subscribe-btn" onclick="alert('Subscription feature active.')">Subscribe to availability</button>
-        </div>
-
         <!-- Tours Section -->
         <div class="section-title">Tours</div>
         <div class="touring-showcase">
@@ -705,12 +692,6 @@
                     <div class="touring-meta-item"><span>Travel &amp; Fly Me</span>Available by Enquiry</div>
                 </div>
             </div>
-        </div>
-
-        <div class="subscribe-box">
-            <h4>Subscribe to city tour notifications</h4>
-            <p>Be notified when <span id="tour-sub-name">Scarlett Voss</span> tours to your selected cities.</p>
-            <button class="subscribe-btn" onclick="alert('Tour subscription feature active.')">Subscribe to tours</button>
         </div>
 
         <!-- Contact Section -->
@@ -805,8 +786,6 @@
             document.getElementById('page-title').innerText = "Scarlett Voss | Brisbane Independent Escort & Phone 0461 421 980 | Zelo Escorts";
             document.getElementById('header-name').innerHTML = p.headerText;
             document.getElementById('cta-name').innerText = "Scarlett Voss";
-            document.getElementById('sub-name').innerText = "Scarlett Voss";
-            document.getElementById('tour-sub-name').innerText = "Scarlett Voss";
             document.getElementById('profile-photo-1').src = p.photo1;
             document.getElementById('profile-photo-2').src = p.photo2;
             document.getElementById('spec-city').innerText = p.city;
