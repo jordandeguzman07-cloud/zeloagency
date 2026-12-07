@@ -64,10 +64,12 @@
             --bg-obsidian: #0B0B0B;
             --bg-card: #141414;
             --accent: #D4AF37; /* Elegant Champagne Gold */
+            --accent-light: #F3E5AB;
             --accent-muted: #AA8C2C;
             --text-main: #F4F4F4;
             --text-muted: #9A9A9A;
             --border-subtle: rgba(212, 175, 55, 0.2);
+            --border-glow: rgba(212, 175, 55, 0.6);
             --success: #2ec4b6;
             --danger: #e71d36;
             --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -207,7 +209,7 @@
         .photos-verified-pill {
             border: 1px solid var(--border-subtle);
             background: rgba(212, 175, 55, 0.08);
-            color: #F3E5AB;
+            color: var(--accent-light);
             padding: 6px 14px;
             border-radius: 999px;
             font-size: 0.68rem;
@@ -335,28 +337,118 @@
         .subscribe-btn { background: var(--accent); color: var(--bg-obsidian); border: none; padding: 12px 22px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; cursor: pointer; font-weight: 600; border-radius: 2px; transition: background 0.3s ease; }
         .subscribe-btn:hover { background: #fff2b2; }
 
-        /* Touring Card Styling */
-        .tour-status-card {
-            background: var(--bg-card);
+        /* Touring Section with Dynamic Blended Backdrop */
+        .touring-showcase {
+            position: relative;
+            overflow: hidden;
             border: 1px solid var(--border-subtle);
-            border-radius: 2px;
-            padding: 24px 26px;
-            margin-bottom: 24px;
+            border-radius: 4px;
+            padding: 36px 32px;
+            margin-bottom: 30px;
+            background-color: #0b0b0b;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
         }
-        .tour-status-label {
-            display: block;
+
+        .touring-showcase:hover {
+            border-color: var(--border-glow);
+            box-shadow: 0 18px 42px rgba(212, 175, 55, 0.12);
+        }
+
+        .touring-bg {
+            position: absolute;
+            inset: -12px;
+            background: url("images/touring-backdrop.jpg") center / cover no-repeat;
+            opacity: 0.72;
+            filter: brightness(1.12) contrast(1.05);
+            animation: touringPanZoom 24s ease-in-out infinite alternate;
+            transition: opacity 0.45s ease, filter 0.45s ease;
+            z-index: 0;
+            will-change: transform, opacity, filter;
+        }
+
+        .touring-showcase:hover .touring-bg {
+            opacity: 0.86;
+            filter: brightness(1.18) contrast(1.08);
+        }
+
+        @keyframes touringPanZoom {
+            0% {
+                transform: scale(1.03) translate3d(-1.2%, -0.8%, 0);
+            }
+            50% {
+                transform: scale(1.08) translate3d(0.8%, 0.6%, 0);
+            }
+            100% {
+                transform: scale(1.11) translate3d(1.6%, -0.6%, 0);
+            }
+        }
+
+        .touring-showcase::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(115deg, rgba(9, 9, 9, 0.74) 0%, rgba(14, 14, 14, 0.50) 55%, rgba(9, 9, 9, 0.62) 100%),
+                radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.24), transparent 55%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .touring-bg {
+                animation: none;
+                transform: none;
+            }
+        }
+
+        .touring-content {
+            position: relative;
+            z-index: 2;
+            max-width: 740px;
+        }
+
+        .touring-kicker {
+            display: inline-block;
             font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.18em;
+            letter-spacing: 0.2em;
             color: var(--accent);
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
-        .tour-status-copy {
-            margin: 0;
-            font-size: 0.9rem;
+
+        .touring-heading {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 400;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .touring-copy {
+            font-size: 0.92rem;
+            color: #d4d4d4;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .touring-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px 28px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(212, 175, 55, 0.22);
+            font-size: 0.8rem;
+            color: var(--accent-light);
+        }
+
+        .touring-meta-item span {
             color: var(--text-muted);
-            line-height: 1.7;
+            text-transform: uppercase;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            margin-right: 6px;
         }
 
         .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; font-size: 0.85rem; margin-bottom: 25px; }
@@ -435,6 +527,7 @@
 
         @media (max-width: 768px) {
             .top-image-grid, .specs-grid, .rates-container, .capabilities-grid, .contact-grid, .selfie-grid, .video-grid { grid-template-columns: 1fr; }
+            .touring-showcase { padding: 26px 20px; }
             .vip-floating-bar { flex-direction: column; gap: 12px; text-align: center; }
             body { padding-bottom: 130px; }
         }
@@ -597,14 +690,22 @@
         </div>
 
         <!-- Tours Section -->
-        <div class="section-title">Touring Schedule</div>
-        <div class="tour-status-card">
-            <span class="tour-status-label">Home Base &amp; Travel</span>
-            <p class="tour-status-copy">
-                Based in Brisbane, with no upcoming city tours scheduled at the moment. Travel Companion and Fly Me To You enquiries can be arranged directly by text or WhatsApp.
-            </p>
+        <div class="section-title">Tours</div>
+        <div class="touring-showcase">
+            <div class="touring-bg"></div>
+            <div class="touring-content">
+                <div class="touring-kicker">Travel &amp; Touring</div>
+                <h3 class="touring-heading">Brisbane Base — No Upcoming City Tours Scheduled</h3>
+                <p class="touring-copy">
+                    Based in Brisbane with no upcoming city tours scheduled at the moment, while Travel Companion and Fly Me To You arrangements remain available by enquiry. Reach out directly by text or WhatsApp to discuss bespoke bookings or future tour alerts.
+                </p>
+                <div class="touring-meta-row">
+                    <div class="touring-meta-item"><span>Home Base</span>Brisbane</div>
+                    <div class="touring-meta-item"><span>Upcoming Tour</span>None Scheduled Yet</div>
+                    <div class="touring-meta-item"><span>Travel &amp; Fly Me</span>Available by Enquiry</div>
+                </div>
+            </div>
         </div>
-        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">Subscribe to receive updates when <span id="tour-name">Scarlett Voss</span> plans a showcase tour to your city.</p>
 
         <div class="subscribe-box">
             <h4>Subscribe to city tour notifications</h4>
@@ -702,7 +803,6 @@
             document.getElementById('header-name').innerHTML = p.headerText;
             document.getElementById('cta-name').innerText = "Scarlett Voss";
             document.getElementById('sub-name').innerText = "Scarlett Voss";
-            document.getElementById('tour-name').innerText = "Scarlett Voss";
             document.getElementById('tour-sub-name').innerText = "Scarlett Voss";
             document.getElementById('profile-photo-1').src = p.photo1;
             document.getElementById('profile-photo-2').src = p.photo2;
