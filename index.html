@@ -187,7 +187,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         /* Base Reset & Variables: Obsidian & Champagne Gold Theme */
-- {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -195,6 +195,7 @@
 
         html {
             scroll-behavior: smooth;
+            overflow-x: clip;
         }
 
         :root {
@@ -243,10 +244,17 @@
             line-height: 1.6;
             letter-spacing: 0.03em;
             -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+            max-width: 100%;
+        }
+
+        section, main, header, nav, footer {
+            max-width: 100%;
         }
 
         .container {
             max-width: 1340px;
+            width: 100%;
             margin: 0 auto;
             padding: 0 30px;
         }
@@ -1582,7 +1590,7 @@
             cards.forEach(card => {
                 const cities = (card.getAttribute('data-city') || '').split(' ');
                 if (city === 'all' || cities.includes(city)) {
-                    card.style.display = 'block';
+                    card.style.display = 'flex';
                 } else {
                     card.style.display = 'none';
                 }
