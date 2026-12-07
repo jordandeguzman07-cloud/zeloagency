@@ -200,7 +200,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         /* Base Reset & Variables: Obsidian & Champagne Gold Theme */
-- {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -545,6 +545,7 @@
             color: inherit;
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
 
         .card {
@@ -556,6 +557,8 @@
             height: 100%;
             display: flex;
             flex-direction: column;
+            width: 100%;
+            min-width: 0;
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
         }
 
@@ -695,7 +698,7 @@
             position: relative;
         }
 
-        /* Skye-only image framing to match IMG_0302.png */
+        /* Skye-only image framing */
         .skye-card .image-placeholder {
             background-position: center 22%;
         }
@@ -958,9 +961,22 @@
         }
 
         @media (max-width: 768px) {
-            .grid { grid-template-columns: 1fr; }
-            .image-placeholder { background-position: center center; }
-            .skye-card .image-placeholder { background-position: center 22%; }
+            .container { padding: 0 16px; }
+            .grid {
+                grid-template-columns: minmax(0, 1fr);
+                justify-items: center;
+                width: 100%;
+                max-width: 100%;
+                margin: 0 auto 90px;
+            }
+            .card-link {
+                width: 100%;
+                max-width: 100%;
+            }
+            .card {
+                width: 100%;
+                max-width: 100%;
+            }
             .launch-banner { font-size: 10px; padding: 6px 10px; right: 10px; top: 162px; }
             .compact-hero h2 { font-size: 1.6rem; }
             .zelo-whatsapp-float { right: 16px; bottom: 20px; padding: 10px 16px; font-size: 0.72rem; }
