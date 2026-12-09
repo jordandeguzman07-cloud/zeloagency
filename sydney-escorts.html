@@ -284,13 +284,9 @@
             width: 100%;
             height: 310px;
             object-fit: cover;
-            object-position: center;
+            object-position: center 22%;
             display: block;
             border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .skye-profile-card .profile-card-photo {
-            object-position: center 22%;
         }
 
         .profile-card-body {
@@ -328,6 +324,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
             margin-bottom: 12px;
+            word-break: break-word;
         }
 
         .profile-desc {
@@ -400,6 +397,7 @@
             border: 1px solid rgba(212, 175, 55, 0.2);
             border-radius: 4px;
             padding: 18px 16px;
+            min-width: 0;
         }
 
         .precinct-item h4 {
@@ -542,7 +540,7 @@
 
         @media (max-width: 640px) {
             .container { padding: 0 16px 56px; }
-            .profiles-grid {
+            .profiles-grid, .precincts-grid {
                 grid-template-columns: minmax(0, 1fr);
                 width: 100%;
                 max-width: 100%;
@@ -588,12 +586,12 @@
 
             <div class="profiles-grid">
                 <article class="profile-card skye-profile-card">
-                    <img src="images/Skye%20Marie1.jpg" alt="Skye Marie" class="profile-card-photo">
+                    <img src="images/Skye%20Marie1.jpg" alt="Skye Marie — Sydney Independent Companion (0420 952 910)" class="profile-card-photo">
                     <div class="profile-card-body">
                         <div>
                             <span class="profile-badge">Premium Elite VIP</span>
                             <h3>Skye Marie <span style="color: #e71d36; font-size: 1rem;">❤ VIP</span></h3>
-                            <p class="profile-meta">Sydney &bull; Age 30 &bull; 0420 952 910</p>
+                            <p class="profile-meta">Sydney &bull; Age 30 &bull; 0420 952 910 (0420952910)</p>
                             <p class="profile-desc">Independent Sydney companion available for discreet incall, outcall, and Travel Companion bookings via SMS and WhatsApp.</p>
                         </div>
                         <a href="skye-marie.html" class="profile-link">View Skye Marie's Profile</a>
@@ -601,12 +599,12 @@
                 </article>
 
                 <article class="profile-card">
-                    <img src="images/Effie.jpg" alt="Effie" class="profile-card-photo">
+                    <img src="images/Effie.jpg" alt="Effie — Sydney Independent Companion" class="profile-card-photo">
                     <div class="profile-card-body">
                         <div>
                             <span class="profile-badge">Featured Sydney</span>
                             <h3>Effie</h3>
-                            <p class="profile-meta">Sydney &bull; Age 24 &bull; Email &amp; Telegram</p>
+                            <p class="profile-meta">Sydney &bull; Age 24 &bull; Email &amp; Telegram (@eff1t)</p>
                             <p class="profile-desc">Independent Sydney companion available for direct enquiries via email and Telegram across Sydney and surrounding suburbs.</p>
                         </div>
                         <a href="effie.html" class="profile-link">View Effie's Profile</a>
@@ -614,12 +612,12 @@
                 </article>
 
                 <article class="profile-card">
-                    <img src="chloe.jpeg" alt="Chloe Star" class="profile-card-photo">
+                    <img src="chloe.jpeg" alt="Chloe Star — Sydney Independent Companion (0431 678 050)" class="profile-card-photo">
                     <div class="profile-card-body">
                         <div>
                             <span class="profile-badge">Featured Sydney</span>
                             <h3>Chloe Star</h3>
-                            <p class="profile-meta">Sydney &bull; Age 29 &bull; Direct Phone</p>
+                            <p class="profile-meta">Sydney &bull; Age 29 &bull; 0431 678 050 (0431678050)</p>
                             <p class="profile-desc">Independent Sydney companion offering direct phone enquiries and tailored private bookings across Sydney.</p>
                         </div>
                         <a href="chloe.html" class="profile-link">View Chloe Star's Profile</a>
@@ -627,12 +625,12 @@
                 </article>
 
                 <article class="profile-card">
-                    <img src="images/Kel X1.jpg" alt="Kel X" class="profile-card-photo">
+                    <img src="images/Kel X1.jpg" alt="Kel X — Sydney Independent Companion (0451 419 822)" class="profile-card-photo">
                     <div class="profile-card-body">
                         <div>
                             <span class="profile-badge">Featured Sydney</span>
                             <h3>Kel X</h3>
-                            <p class="profile-meta">Sydney &bull; Age 36 &bull; 0451 419 822</p>
+                            <p class="profile-meta">Sydney &bull; Age 36 &bull; 0451 419 822 (0451419822)</p>
                             <p class="profile-desc">Experienced independent companion available by appointment with direct SMS and WhatsApp contact.</p>
                         </div>
                         <a href="kel-x.html" class="profile-link">View Kel X's Profile</a>
@@ -722,6 +720,7 @@
                 <a href="brisbane-escorts.html">Brisbane Escorts</a>
                 <a href="perth-escorts.html">Perth Escorts</a>
                 <a href="adelaide-escorts.html">Adelaide Escorts</a>
+                <a href="tasmania-escorts.html">Tasmania Escorts</a>
             </div>
         </section>
     </main>
