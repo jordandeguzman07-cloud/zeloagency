@@ -284,7 +284,7 @@
             width: 100%;
             height: 310px;
             object-fit: cover;
-            object-position: center;
+            object-position: center 22%;
             display: block;
             border-bottom: 1px solid var(--border-subtle);
         }
@@ -324,6 +324,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
             margin-bottom: 12px;
+            word-break: break-word;
         }
 
         .profile-desc {
@@ -396,6 +397,7 @@
             border: 1px solid rgba(212, 175, 55, 0.2);
             border-radius: 4px;
             padding: 18px 16px;
+            min-width: 0;
         }
 
         .precinct-item h4 {
@@ -538,7 +540,7 @@
 
         @media (max-width: 640px) {
             .container { padding: 0 16px 56px; }
-            .profiles-grid {
+            .profiles-grid, .precincts-grid {
                 grid-template-columns: minmax(0, 1fr);
                 width: 100%;
                 max-width: 100%;
@@ -586,12 +588,12 @@
 
             <div class="profiles-grid">
                 <article class="profile-card">
-                    <img src="images/Scarlett1.jpeg" alt="Scarlett Voss" class="profile-card-photo">
+                    <img src="images/Scarlett1.jpeg" alt="Scarlett Voss — Brisbane Independent Companion (0461 421 980)" class="profile-card-photo">
                     <div class="profile-card-body">
                         <div>
                             <span class="profile-badge">VIP Spotlight</span>
                             <h3>Scarlett Voss</h3>
-                            <p class="profile-meta">Brisbane &bull; Age 25 &bull; Direct Phone</p>
+                            <p class="profile-meta">Brisbane &bull; Age 25 &bull; 0461 421 980 (0461421980)</p>
                             <p class="profile-desc">Featured Brisbane companion offering direct phone enquiries and private bookings across Brisbane and surrounding precincts.</p>
                         </div>
                         <a href="scarlett-voss.html" class="profile-link">View Scarlett Voss's Profile</a>
@@ -599,12 +601,12 @@
                 </article>
 
                 <article class="profile-card">
-                    <img src="images/Olivia4.jpeg" alt="Olivia" class="profile-card-photo">
+                    <img src="images/Olivia4.jpeg" alt="Olivia — Brisbane Independent Companion (0448 205 912)" class="profile-card-photo">
                     <div class="profile-card-body">
                         <div>
                             <span class="profile-badge">Featured Brisbane</span>
                             <h3>Olivia</h3>
-                            <p class="profile-meta">Brisbane &bull; Age 19 &bull; Direct Phone</p>
+                            <p class="profile-meta">Brisbane &bull; Age 19 &bull; 0448 205 912 (0448205912)</p>
                             <p class="profile-desc">Independent Brisbane companion available for direct phone enquiries and tailored private bookings across Brisbane.</p>
                         </div>
                         <a href="olivia.html" class="profile-link">View Olivia's Profile</a>
@@ -612,12 +614,12 @@
                 </article>
 
                 <article class="profile-card">
-                    <img src="images/Alli%20Spin1.jpg" alt="Alli Spin" class="profile-card-photo">
+                    <img src="images/Alli%20Spin1.jpg" alt="Alli Spin — Brisbane Independent Companion (0411 143 909)" class="profile-card-photo">
                     <div class="profile-card-body">
                         <div>
                             <span class="profile-badge">Featured Brisbane</span>
                             <h3>Alli Spin</h3>
-                            <p class="profile-meta">Brisbane &bull; Age 26 &bull; Direct Phone</p>
+                            <p class="profile-meta">Brisbane &bull; Age 26 &bull; 0411 143 909 (0411143909)</p>
                             <p class="profile-desc">Playful, passionate Brisbane companion and travel companion available for incall, outcall, and touring arrangements.</p>
                         </div>
                         <a href="alli-spin.html" class="profile-link">View Alli Spin's Profile</a>
@@ -707,6 +709,7 @@
                 <a href="melbourne-escorts.html">Melbourne Escorts</a>
                 <a href="perth-escorts.html">Perth Escorts</a>
                 <a href="adelaide-escorts.html">Adelaide Escorts</a>
+                <a href="tasmania-escorts.html">Tasmania Escorts</a>
             </div>
         </section>
     </main>
