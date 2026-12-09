@@ -14,6 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Zelo Escorts | Australian-Owned Independent Platform</title>
     <meta name="description" content="Learn why Zelo Escorts exists: an Australian-owned platform with transparent flat-rate pricing, 100% earnings kept by providers, zero booking commissions, and direct communication.">
+    <link rel="canonical" href="https://zeloescorts.com.au/about.html">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -44,7 +45,7 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
 
         body {
             background-color: var(--bg-obsidian);
@@ -52,6 +53,8 @@
             font-family: var(--font-sans);
             line-height: 1.7;
             -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+            max-width: 100%;
         }
 
         a { color: inherit; text-decoration: none; }
@@ -64,6 +67,7 @@
             background: rgba(9, 9, 9, 0.92);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-subtle);
+            max-width: 100%;
         }
 
         .nav-inner {
@@ -94,6 +98,7 @@
             letter-spacing: 0.06em;
             text-transform: uppercase;
             color: var(--text-main);
+            flex-wrap: wrap;
         }
 
         .nav-links a:hover,
@@ -155,6 +160,7 @@
         /* Main Sections */
         .container {
             max-width: 1100px;
+            width: 100%;
             margin: 0 auto;
             padding: 0 24px 72px;
         }
@@ -195,6 +201,7 @@
             border: 1px solid var(--border-subtle);
             border-radius: 4px;
             padding: 28px 24px;
+            min-width: 0;
         }
 
         .pillar-card h3 {
@@ -289,6 +296,7 @@
             text-align: center;
             color: var(--text-muted);
             font-size: 0.86rem;
+            max-width: 100%;
         }
 
         .footer-links {
@@ -302,6 +310,8 @@
         .footer-links a:hover { color: var(--accent); }
 
         @media (max-width: 640px) {
+            .container { padding: 0 16px 56px; }
+            .pillars-grid { grid-template-columns: minmax(0, 1fr); }
             .section-block, .founding-banner { padding: 28px 20px; }
             .nav-links { gap: 14px; font-size: 0.78rem; }
         }
@@ -338,7 +348,7 @@
         <div class="pillars-grid">
             <article class="pillar-card">
                 <h3>Australian Owned &amp; Operated</h3>
-                <p>Operated locally with an understanding of Australian time zones, city markets, and discrete professional standards.</p>
+                <p>Operated locally with an understanding of Australian time zones, city markets, and discreet professional standards.</p>
                 <ul class="pillar-list">
                     <li>&#10003; Cloudflare-secured infrastructure</li>
                     <li>&#10003; Encrypted application processing &amp; structured tracking</li>
@@ -348,7 +358,7 @@
 
             <article class="pillar-card">
                 <h3>Flat-Rate Model</h3>
-                <p>Predictable, straightforward listing tiers—such as Standard Monthly Listings ($49/mo), Spotlight Boosts ($25), and Banner placements ($99/mo)—with clear pricing upfront and no surprise add-ons.</p>
+                <p>Predictable, straightforward listing tiers—such as Standard Monthly Listings ($49/mo with 30-day trial), 7-Day Pass ($25 AUD one-off), Spotlight Boosts ($25 AUD per 7 days), and Premium Banner &amp; VIP ($99/mo with 30-day trial)—with clear pricing upfront and no surprise add-ons.</p>
             </article>
 
             <article class="pillar-card">
@@ -371,11 +381,11 @@
             <span class="eyebrow">Early Partner Opportunity</span>
             <h2>Founding 50 Program</h2>
             <p>The <strong>Founding 50</strong> recognizes our earliest vetted providers shaping the Zelo Escorts platform from the ground up. Founding members get priority onboarding support, early visibility across key city pages, and a direct voice as we expand regional coverage across Australia.</p>
-            <p style="color: var(--accent-light); font-size: 0.94rem;">Direct Concierge Desk: <a href="mailto:admin@zeloescorts.com.au" style="text-decoration: underline;">admin@zeloescorts.com.au</a> &bull; Phone / WhatsApp: <a href="https://wa.me/61406133210" target="_blank" style="text-decoration: underline;">0406 133 210</a></p>
+            <p style="color: var(--accent-light); font-size: 0.94rem;">Direct Concierge Desk: <a href="mailto:admin@zeloescorts.com.au" style="text-decoration: underline;">admin@zeloescorts.com.au</a> &bull; Phone / WhatsApp: <a href="https://wa.me/61406133210" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">0406 133 210</a></p>
 
             <div class="btn-row">
                 <a href="apply.html" class="btn-primary">Submit Your Application</a>
-                <a href="https://wa.me/61406133210" target="_blank" class="btn-secondary">Message Concierge on WhatsApp</a>
+                <a href="https://wa.me/61406133210" target="_blank" rel="noopener noreferrer" class="btn-secondary">Message Concierge on WhatsApp</a>
             </div>
         </section>
     </main>
@@ -391,7 +401,7 @@
         </div>
         <p>&copy; 2026 Zelo Escorts Australia. All rights reserved. Concierge: 0406 133 210.</p>
         <p style="margin-top:15px;color:var(--text-muted);font-size:0.82rem;">
-            Last Updated: November 2026
+            Last Updated: December 2026
         </p>
     </footer>
 
