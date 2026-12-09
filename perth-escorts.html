@@ -284,7 +284,7 @@
             width: 100%;
             height: 310px;
             object-fit: cover;
-            object-position: center;
+            object-position: center 22%;
             display: block;
             border-bottom: 1px solid var(--border-subtle);
         }
@@ -324,6 +324,7 @@
             color: var(--text-muted);
             font-size: 0.85rem;
             margin-bottom: 12px;
+            word-break: break-word;
         }
 
         .profile-desc {
@@ -396,6 +397,7 @@
             border: 1px solid rgba(212, 175, 55, 0.2);
             border-radius: 4px;
             padding: 18px 16px;
+            min-width: 0;
         }
 
         .precinct-item h4 {
@@ -538,7 +540,7 @@
 
         @media (max-width: 640px) {
             .container { padding: 0 16px 56px; }
-            .profiles-grid {
+            .profiles-grid, .precincts-grid {
                 grid-template-columns: minmax(0, 1fr);
                 width: 100%;
                 max-width: 100%;
@@ -587,12 +589,12 @@
 
             <div class="profiles-grid">
                 <article class="profile-card">
-                    <img src="images/Bree%20Carter.jpg" alt="Bree Carter" class="profile-card-photo">
+                    <img src="images/Bree%20Carter.jpg" alt="Bree Carter — Perth Independent Companion (0459 250 154)" class="profile-card-photo">
                     <div class="profile-card-body">
                         <div>
                             <span class="profile-badge">Featured Perth</span>
                             <h3>Bree Carter</h3>
-                            <p class="profile-meta">Perth &bull; Age 24 &bull; Direct Phone</p>
+                            <p class="profile-meta">Perth &bull; Age 24 &bull; 0459 250 154 (0459250154)</p>
                             <p class="profile-desc">Independent Perth companion available for direct phone enquiries and private bookings across Perth and surrounding precincts.</p>
                         </div>
                         <a href="bree-carter.html" class="profile-link">View Bree Carter's Profile</a>
@@ -600,12 +602,12 @@
                 </article>
 
                 <article class="profile-card">
-                    <img src="images/Imogen.jpg" alt="Imogen" class="profile-card-photo">
+                    <img src="images/Imogen.jpg" alt="Imogen — Perth Independent Companion (0457 822 523)" class="profile-card-photo">
                     <div class="profile-card-body">
                         <div>
                             <span class="profile-badge">Founding Elite Model</span>
                             <h3>Imogen</h3>
-                            <p class="profile-meta">Perth &bull; Age 37 &bull; Direct SMS &amp; WhatsApp</p>
+                            <p class="profile-meta">Perth &bull; Age 37 &bull; 0457 822 523 (0457822523)</p>
                             <p class="profile-desc">Independent Perth companion offering incall, outcall, GFE, PSE, sensual massage, and dinner or event companionship across Perth.</p>
                         </div>
                         <a href="imogen.html" class="profile-link">View Imogen's Profile</a>
@@ -613,12 +615,12 @@
                 </article>
 
                 <article class="profile-card">
-                    <img src="images/willow.jpg" alt="Willow Grace" class="profile-card-photo">
+                    <img src="images/willow.jpg" alt="Willow Grace — Albany Western Australia Companion (0448 607 810)" class="profile-card-photo">
                     <div class="profile-card-body">
                         <div>
                             <span class="profile-badge">Verified Listing</span>
                             <h3>Willow Grace</h3>
-                            <p class="profile-meta">Albany Western Australia &bull; Age 28 &bull; Direct SMS &amp; WhatsApp</p>
+                            <p class="profile-meta">Albany Western Australia &bull; Age 28 &bull; 0448 607 810 (0448607810)</p>
                             <p class="profile-desc">Independent companion based in Albany Western Australia offering incall, outcall, GFE, PSE, and travel arrangements.</p>
                         </div>
                         <a href="willow-grace.html" class="profile-link">View Willow Grace's Profile</a>
@@ -708,6 +710,7 @@
                 <a href="melbourne-escorts.html">Melbourne Escorts</a>
                 <a href="brisbane-escorts.html">Brisbane Escorts</a>
                 <a href="adelaide-escorts.html">Adelaide Escorts</a>
+                <a href="tasmania-escorts.html">Tasmania Escorts</a>
             </div>
         </section>
     </main>
@@ -727,7 +730,7 @@
         </div>
         <p>&copy; 2026 Zelo Escorts Australia. All rights reserved. Concierge: 0406 133 210.</p>
         <p style="margin-top:15px;color:var(--text-muted);font-size:0.82rem;">
-            Last Updated: December 4, 2026
+            Last Updated: December 2026
         </p>
     </footer>
 
