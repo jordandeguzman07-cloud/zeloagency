@@ -13,7 +13,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adelaide Escorts | Independent Companions &amp; Direct Bookings | Zelo Escorts</title>
-    <meta name="description" content="Explore independent Adelaide escorts across Adelaide CBD, North Adelaide, Norwood, Glenelg, and Unley on Zelo Escorts. Direct contact, transparent profiles, and zero booking commissions.">
+    <meta name="description" content="Explore independent Adelaide escorts across Adelaide CBD, North Adelaide, Glenelg, Norwood, and Henley Beach on Zelo Escorts. Direct contact, transparent profiles, and zero booking commissions.">
     <link rel="canonical" href="https://zeloescorts.com.au/adelaide-escorts.html">
     <script type="application/ld+json">
     {
@@ -41,7 +41,7 @@
           "name": "Which Adelaide suburbs and precincts are covered?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Independent Adelaide companions on Zelo advertise across key metropolitan precincts including Adelaide CBD, North Adelaide, Norwood, Unley, Kent Town, Glenelg, Henley Beach, and Mawson Lakes, offering incall, outcall, and dinner companion arrangements depending on each profile."
+            "text": "Independent Adelaide companions on Zelo advertise across key metropolitan precincts including Adelaide CBD, North Adelaide, Glenelg, Norwood, Unley, Henley Beach, and Burnside, offering incall, outcall, and dinner companion arrangements depending on each profile."
           }
         },
         {
@@ -82,7 +82,7 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
 
         body {
             background-color: var(--bg-obsidian);
@@ -90,6 +90,8 @@
             font-family: var(--font-sans);
             line-height: 1.75;
             -webkit-font-smoothing: antialiased;
+            overflow-x: clip;
+            max-width: 100%;
         }
 
         a { color: inherit; text-decoration: none; }
@@ -102,6 +104,7 @@
             background: rgba(9, 9, 9, 0.92);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid var(--border-subtle);
+            max-width: 100%;
         }
 
         .nav-inner {
@@ -128,10 +131,11 @@
             display: flex;
             align-items: center;
             gap: 20px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             letter-spacing: 0.06em;
             text-transform: uppercase;
             color: var(--text-main);
+            flex-wrap: wrap;
         }
 
         .nav-links a:hover,
@@ -228,6 +232,7 @@
         /* Container & Sections */
         .container {
             max-width: 1120px;
+            width: 100%;
             margin: 0 auto;
             padding: 0 24px 72px;
         }
@@ -262,16 +267,27 @@
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 4px;
-            padding: 24px 20px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            min-width: 0;
+            max-width: 100%;
             transition: border-color 0.25s ease, transform 0.25s ease;
         }
 
         .profile-card:hover {
             border-color: var(--accent);
             transform: translateY(-2px);
+        }
+
+        .profile-card-body {
+            padding: 26px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            min-width: 0;
         }
 
         .profile-badge {
@@ -499,6 +515,7 @@
             text-align: center;
             color: var(--text-muted);
             font-size: 0.86rem;
+            max-width: 100%;
         }
 
         .footer-links {
@@ -512,8 +529,14 @@
         .footer-links a:hover { color: var(--accent); }
 
         @media (max-width: 640px) {
+            .container { padding: 0 16px 56px; }
+            .profiles-grid {
+                grid-template-columns: minmax(0, 1fr);
+                width: 100%;
+                max-width: 100%;
+            }
             .editorial-card, .faq-section, .provider-cta, .other-cities { padding: 26px 20px; }
-            .nav-links { gap: 14px; font-size: 0.78rem; }
+            .nav-links { gap: 12px; font-size: 0.78rem; }
         }
     </style>
 </head>
@@ -529,6 +552,7 @@
                 <a href="brisbane-escorts.html">Brisbane</a>
                 <a href="perth-escorts.html">Perth</a>
                 <a href="adelaide-escorts.html" class="active">Adelaide</a>
+                <a href="tasmania-escorts.html">Tasmania</a>
                 <a href="about.html">About</a>
                 <a href="safety.html">Safety</a>
                 <a href="privacy.html">Privacy</a>
@@ -540,9 +564,9 @@
     <section class="hero">
         <span class="eyebrow">South Australia &bull; Independent Directory</span>
         <h1>Adelaide <span>Escorts</span> &amp; Independent Companions</h1>
-        <p class="hero-lead">Discover independent companions across Adelaide CBD, North Adelaide, Norwood, Glenelg, and Unley. Browse curated profiles with transparent rates and connect directly—no agency middlemen and zero booking commissions.</p>
+        <p class="hero-lead">Discover independent companions across Adelaide CBD, North Adelaide, Glenelg, Norwood, and Henley Beach. Browse curated profiles with transparent rates and connect directly—no agency middlemen and zero booking commissions.</p>
         <div class="hero-actions">
-            <a href="#featured-adelaide" class="btn-primary">Browse Featured Profiles</a>
+            <a href="#featured-adelaide" class="btn-primary">Browse Adelaide Showcase</a>
             <a href="apply.html" class="btn-secondary">List Your Adelaide Profile</a>
         </div>
     </section>
@@ -552,17 +576,41 @@
         <section id="featured-adelaide">
             <div class="section-heading">
                 <h2>Featured Adelaide Companions</h2>
-                <p>Curated independent profiles across Adelaide with direct contact options.</p>
+                <p>Curated independent profiles across Adelaide and South Australia with direct contact options.</p>
             </div>
 
-            <div class="profiles-grid"></div>
+            <div class="profiles-grid">
+                <article class="profile-card">
+                    <div class="profile-card-body">
+                        <div>
+                            <span class="profile-badge">Founding 50 Adelaide Slots Open</span>
+                            <h3>Adelaide &amp; SA Showcase</h3>
+                            <p class="profile-meta">Adelaide CBD &bull; North Adelaide &bull; Glenelg &bull; Touring Talent</p>
+                            <p class="profile-desc">Zelo Escorts is actively onboarding independent Adelaide companions and interstate touring talent under our Founding 50 launch with a 30-day complimentary trial and 100% of earnings kept.</p>
+                        </div>
+                        <a href="apply.html" class="profile-link">Claim an Adelaide Founding Slot</a>
+                    </div>
+                </article>
+
+                <article class="profile-card">
+                    <div class="profile-card-body">
+                        <div>
+                            <span class="profile-badge">National Touring &amp; Fly Me To You</span>
+                            <h3>Interstate VIP Companions</h3>
+                            <p class="profile-meta">Sydney &bull; Melbourne &bull; Brisbane &bull; Perth &bull; Tasmania</p>
+                            <p class="profile-desc">Explore verified independent companions across Australia—several of whom offer Fly Me To You and bespoke travel companion bookings to Adelaide by direct enquiry.</p>
+                        </div>
+                        <a href="index.html#featured-profiles" class="profile-link">Browse All Verified Talent</a>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <!-- Editorial SEO Section -->
         <article class="editorial-card">
             <h2>A Refined Approach to Independent Adelaide Escorts</h2>
-            <p>Adelaide is celebrated for its relaxed elegance, acclaimed dining and wine culture, festival calendar, and boutique accommodation. Whether you are visiting on business along North Terrace, staying near Victoria Square in the Adelaide CBD, or unwinding by the coast at Glenelg, discerning clients appreciate genuine presentation, discretion, and direct communication before arranging a meeting.</p>
-            <p>Zelo Escorts offers independent Adelaide escorts a clean, high-trust digital showcase free from noisy classified clutter or third-party reception desks. Every profile highlights clear physical details, transparent incall and outcall rates, service boundaries, and direct SMS or WhatsApp buttons so you can communicate straight with the companion you select.</p>
+            <p>Adelaide combines heritage boulevard elegance, boutique luxury hotels, and a relaxed coastal lifestyle that appeals to South Australian professionals, interstate executives, and visitors attending major festivals and sporting events throughout the year. From upscale suites along North Terrace and King William Street in the Adelaide CBD to quiet private apartments in North Adelaide and seaside stays in Glenelg, discerning clients value clarity, genuine presentation, and effortless discretion.</p>
+            <p>Zelo Escorts was built specifically to give independent Adelaide escorts a dedicated, high-trust showcase free from cluttered ad networks or third-party reception desks. Every profile highlights clear physical attributes, transparent incall and outcall rates, service boundaries, and direct SMS or WhatsApp buttons so you can arrange your booking directly with the companion you choose.</p>
 
             <h3>Key Adelaide Precincts &amp; Availability</h3>
             <p>Independent providers advertising on Zelo Escorts operate across Greater Adelaide's inner-city, eastern, and coastal suburbs, making it straightforward to coordinate private incalls or discreet hotel and residence outcalls:</p>
@@ -570,28 +618,28 @@
             <div class="precincts-grid">
                 <div class="precinct-item">
                     <h4>Adelaide CBD &amp; North Terrace</h4>
-                    <p>Convenient access for corporate travellers and evening hotel visits around Rundle Street, King William Street, and the Riverbank precinct.</p>
+                    <p>Convenient access for corporate travellers and evening hotel visits around King William Street, Rundle East, and the Riverbank precinct.</p>
                 </div>
                 <div class="precinct-item">
-                    <h4>North Adelaide &amp; Kent Town</h4>
-                    <p>Discreet private apartments and relaxed dinner dates along O'Connell Street, Melbourne Street, and inner-east parklands.</p>
-                </div>
-                <div class="precinct-item">
-                    <h4>Norwood &amp; Unley</h4>
-                    <p>Upscale boutique stays and quiet private incalls near The Parade, King William Road, and leafy inner-south neighbourhoods.</p>
+                    <h4>North Adelaide &amp; O'Connell Street</h4>
+                    <p>Discreet boutique accommodation and relaxed dinner dates minutes from Adelaide Oval and the parklands.</p>
                 </div>
                 <div class="precinct-item">
                     <h4>Glenelg &amp; Henley Beach</h4>
-                    <p>Coastal hotel suites and flexible daytime or evening companionship along Jetty Road and Adelaide's western beaches.</p>
+                    <p>Coastal hotel suites, marina dining, and flexible daytime or evening companionship along Adelaide's western beaches.</p>
+                </div>
+                <div class="precinct-item">
+                    <h4>Norwood, Unley &amp; Eastern Suburbs</h4>
+                    <p>Quiet private residences and upscale dining strips along The Parade, King William Road, and Burnside.</p>
                 </div>
             </div>
 
             <h3>Direct Communication &amp; Respectful Booking Etiquette</h3>
-            <p>Because every companion featured on Zelo Escorts works independently, your enquiry goes directly to the individual provider—never an agency booker or call centre. Activated SMS and WhatsApp buttons on each profile let you confirm availability, preferred session duration, and incall or outcall details smoothly.</p>
-            <p>When reaching out to an Adelaide companion, keep your message polite, clear, and concise. Share your name, desired day and time, booking length (such as a one-hour encounter, two-hour dinner engagement, or overnight stay), and whether you prefer an incall or an outcall to a reputable Adelaide hotel or private residence. Respecting each provider's screening preferences and stated boundaries ensures a relaxed, mutually enjoyable experience.</p>
+            <p>Because every companion featured on Zelo Escorts operates independently, your enquiry goes straight to the individual provider rather than an agency receptionist. Direct SMS and WhatsApp links on each profile make it easy to confirm current availability, preferred session duration, and incall or outcall logistics.</p>
+            <p>When reaching out to an Adelaide companion, keep your introduction polite, clear, and concise. Share your name, desired day and time, booking length (such as a one-hour encounter, two-hour dinner date, or overnight arrangement), and whether you prefer an incall or an outcall to a reputable Adelaide hotel or private residence. Respecting each provider's screening process and stated boundaries ensures a smooth, mutually enjoyable experience.</p>
 
             <h3>Why Independent Adelaide Providers Choose Zelo Escorts</h3>
-            <p>Legacy directories and traditional agencies often erode an independent provider's earnings through steep booking commissions, rigid terms, or hidden upsells. Zelo Escorts operates on a transparent flat-rate advertising model—Standard Monthly Listings at $49/month, weekly Spotlight Boosts at $25/week, and Premium Banner placements at $99/month—with zero booking commissions.</p>
+            <p>Many legacy directories and traditional agencies reduce an independent provider's take-home income through steep commission cuts, rigid terms, or hidden upsells. Zelo Escorts operates on a transparent flat-rate advertising model—Standard Monthly Listings at $49/month, a one-off 7-Day Pass at $25 AUD, weekly Spotlight Boosts at $25/week, and Premium Banner placements at $99/month—with zero booking commissions.</p>
             <p>Every Adelaide companion sets her or his own rates, manages personal schedules and screening, and keeps 100% of all booking earnings. Supported by Australian-owned operations, encrypted application handling, and responsive concierge support via <a href="mailto:admin@zeloescorts.com.au" style="color: var(--accent-light); text-decoration: underline;">admin@zeloescorts.com.au</a> or WhatsApp, Zelo is built for sustainable independence in South Australia.</p>
         </article>
 
@@ -606,7 +654,7 @@
 
             <div class="faq-item">
                 <h3>Which Adelaide suburbs and precincts are covered?</h3>
-                <p>Independent Adelaide companions on Zelo advertise across key metropolitan precincts including Adelaide CBD, North Adelaide, Norwood, Unley, Kent Town, Glenelg, Henley Beach, and Mawson Lakes, offering incall, outcall, and dinner companion arrangements depending on each profile.</p>
+                <p>Independent Adelaide companions on Zelo advertise across key metropolitan precincts including Adelaide CBD, North Adelaide, Glenelg, Norwood, Unley, Henley Beach, and Burnside, offering incall, outcall, and dinner companion arrangements depending on each profile.</p>
             </div>
 
             <div class="faq-item">
@@ -639,6 +687,7 @@
                 <a href="melbourne-escorts.html">Melbourne Escorts</a>
                 <a href="brisbane-escorts.html">Brisbane Escorts</a>
                 <a href="perth-escorts.html">Perth Escorts</a>
+                <a href="tasmania-escorts.html">Tasmania Escorts</a>
             </div>
         </section>
     </main>
@@ -651,6 +700,7 @@
             <a href="brisbane-escorts.html">Brisbane</a>
             <a href="perth-escorts.html">Perth</a>
             <a href="adelaide-escorts.html">Adelaide</a>
+            <a href="tasmania-escorts.html">Tasmania</a>
             <a href="about.html">About</a>
             <a href="safety.html">Safety</a>
             <a href="privacy.html">Privacy Policy</a>
@@ -659,7 +709,7 @@
         </div>
         <p>&copy; 2026 Zelo Escorts Australia. All rights reserved. Concierge: 0406 133 210.</p>
         <p style="margin-top:15px;color:var(--text-muted);font-size:0.82rem;">
-            Last Updated: November 2026
+            Last Updated: December 9, 2026
         </p>
     </footer>
 
