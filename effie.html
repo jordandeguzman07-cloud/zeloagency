@@ -27,7 +27,7 @@
     <meta property="og:description" content="Verified independent companion profile in Sydney on Zelo Escorts. Direct Telegram (@eff1t) &amp; email contact with zero commissions.">
     <meta property="og:image" content="https://zeloescorts.com.au/images/Effie.jpg">
     <meta property="og:url" content="https://zeloescorts.com.au/effie.html">
-    
+
     <!-- Google Structured Data (Schema.org) connecting name, email, and Telegram to Zelo Escorts -->
     <script type="application/ld+json">
     {
@@ -65,6 +65,11 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
         }
 
         :root {
@@ -114,10 +119,13 @@
             letter-spacing: 0.03em;
             -webkit-font-smoothing: antialiased;
             padding-bottom: 90px; /* Space for sticky bottom bar */
+            overflow-x: clip;
+            max-width: 100%;
         }
 
         .container {
             max-width: 1340px;
+            width: 100%;
             margin: 0 auto;
             padding: 0 30px;
         }
@@ -153,6 +161,7 @@
             padding: 50px 0 35px;
             border-bottom: 1px solid var(--border-subtle);
             background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.04) 0%, transparent 60%);
+            max-width: 100%;
         }
 
         .site-header h1 {
@@ -192,6 +201,7 @@
 
         .profile-container {
             max-width: 1000px;
+            width: 100%;
             margin: 0 auto;
             padding: 40px 20px 70px 20px;
         }
@@ -209,6 +219,7 @@
             height: 500px;
             display: block;
             object-fit: cover;
+            object-position: center 22%;
             border-radius: 3px;
             border: 1px solid var(--border-subtle);
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -231,6 +242,7 @@
             height: 320px;
             display: block;
             object-fit: cover;
+            object-position: center 22%;
             border-radius: 3px;
             border: 1px solid var(--border-subtle);
             transition: transform 0.5s ease;
@@ -288,6 +300,10 @@
             margin-bottom: 25px;
         }
 
+        .spec-item {
+            min-width: 0;
+        }
+
         .spec-item label {
             display: block;
             color: var(--text-muted);
@@ -300,6 +316,7 @@
         .spec-item span {
             font-weight: 500;
             color: var(--text-main);
+            word-break: break-word;
         }
 
         .verified-badge {
@@ -324,10 +341,11 @@
             display: flex;
             gap: 15px;
             margin-top: 25px;
+            flex-wrap: wrap;
         }
 
         .header-cta-btn {
-            flex: 1;
+            flex: 1 1 200px;
             padding: 14px 20px;
             text-align: center;
             border-radius: 2px;
@@ -543,8 +561,9 @@
         }
 
         .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; font-size: 0.9rem; margin-bottom: 25px; background: var(--bg-card); padding: 30px; border-radius: 3px; border: 1px solid var(--border-subtle); }
+        .contact-item { min-width: 0; }
         .contact-item label { display: block; color: var(--text-muted); text-transform: uppercase; font-size: 0.7rem; margin-bottom: 5px; letter-spacing: 0.1em; }
-        .contact-item span, .contact-item a { font-weight: 600; color: var(--accent); text-decoration: none; }
+        .contact-item span, .contact-item a { font-weight: 600; color: var(--accent); text-decoration: none; word-break: break-word; }
         .contact-item a:hover { text-decoration: underline; }
 
         .back-link {
@@ -564,12 +583,15 @@
             border-top: 1px solid var(--border-subtle);
             font-size: 0.85rem;
             color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            align-items: center;
         }
 
         .city-links-bar a {
             color: var(--accent-light);
             text-decoration: underline;
-            margin-right: 14px;
         }
 
         /* Sticky Bottom Action Bar */
@@ -578,6 +600,7 @@
             bottom: 0;
             left: 0;
             width: 100%;
+            max-width: 100%;
             background: rgba(9, 9, 9, 0.96);
             backdrop-filter: blur(15px);
             border-top: 1px solid var(--accent);
@@ -587,6 +610,7 @@
             align-items: center;
             z-index: 9999;
             box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.8);
+            box-sizing: border-box;
         }
 
         .sticky-title {
@@ -601,6 +625,7 @@
         .sticky-buttons {
             display: flex;
             gap: 15px;
+            flex-wrap: wrap;
         }
 
         .sticky-btn {
@@ -623,8 +648,12 @@
         }
 
         @media (max-width: 768px) {
-            .top-image-grid, .specs-grid, .contact-grid, .selfie-grid, .video-grid, .header-inquiry-actions { grid-template-columns: 1fr; flex-direction: column; }
+            .container { padding: 0 16px; }
+            .profile-container { padding: 28px 16px 60px 16px; }
+            .top-image-grid, .specs-grid, .contact-grid, .selfie-grid, .video-grid, .header-inquiry-actions { grid-template-columns: minmax(0, 1fr); flex-direction: column; }
             .top-image-grid img { height: 380px; }
+            .selfie-grid img { height: 300px; }
+            .profile-specs, .contact-grid { padding: 22px 18px; }
             .touring-showcase { padding: 26px 20px; }
             .sticky-action-bar { padding: 10px 15px; flex-direction: column; gap: 8px; text-align: center; }
             .sticky-buttons { width: 100%; justify-content: center; }
@@ -790,7 +819,7 @@
         </div>
 
         <div class="city-links-bar">
-            Explore city directories:
+            <span>Explore city directories:</span>
             <a href="sydney-escorts.html">Sydney Escorts</a>
             <a href="melbourne-escorts.html">Melbourne Escorts</a>
             <a href="brisbane-escorts.html">Brisbane Escorts</a>
