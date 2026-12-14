@@ -251,6 +251,7 @@
 
         .video-grid video {
             width: 100%;
+            max-height: 520px;
             height: auto;
             display: block;
             object-fit: cover;
@@ -719,11 +720,14 @@
         </div>
 
         <!-- Accordion: Video Gallery -->
-        <details>
+        <details open>
             <summary>Video Gallery</summary>
             <div class="accordion-content">
                 <div class="video-grid">
-                    <p style="font-size: 0.85rem; color: var(--text-muted); grid-column: span 3; text-align: center; padding: 20px;">Videos coming soon.</p>
+                    <video id="alyx-star-video" controls playsinline preload="metadata" poster="images/Alyx%20Star4.jpg">
+                        <source src="https://pub-1e6f1f3520be42f591171a770f7ba685.r2.dev/submissions_alyx_star_d474f561-d5ed-4223-ae96-df9a56bc8413_video.mov" type="video/quicktime">
+                        Your browser does not support the video tag.
+                    </video>
                 </div>
             </div>
         </details>
