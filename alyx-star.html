@@ -57,7 +57,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        * {
+- {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -249,15 +249,40 @@
             border-color: var(--accent);
         }
 
-        .video-grid video {
+        .video-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             width: 100%;
-            max-height: 520px;
+            padding: 16px 0 8px;
+        }
+
+        .video-stage video {
+            width: 100%;
+            max-width: 780px;
+            max-height: 680px;
             height: auto;
             display: block;
-            object-fit: cover;
+            margin: 0 auto;
+            object-fit: contain;
             background: #000;
-            border-radius: 3px;
-            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            border: 1.5px solid var(--accent);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+        }
+
+        .video-fallback-note {
+            display: none;
+            margin-top: 14px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .video-fallback-note a {
+            color: var(--accent-light);
+            text-decoration: underline;
         }
 
         /* Profile Details Box */
@@ -720,14 +745,18 @@
         </div>
 
         <!-- Accordion: Video Gallery -->
-        <details open>
+        <details id="video-gallery-panel" open>
             <summary>Video Gallery</summary>
             <div class="accordion-content">
-                <div class="video-grid">
+                <div class="video-stage">
                     <video id="alyx-star-video" controls playsinline preload="metadata" poster="images/Alyx%20Star4.jpg">
                         <source src="https://pub-1e6f1f3520be42f591171a770f7ba685.r2.dev/submissions_alyx_star_d474f561-d5ed-4223-ae96-df9a56bc8413_video.mov" type="video/quicktime">
+                        <source src="https://pub-1e6f1f3520be42f591171a770f7ba685.r2.dev/submissions_alyx_star_d474f561-d5ed-4223-ae96-df9a56bc8413_video.mov">
                         Your browser does not support the video tag.
                     </video>
+                    <p id="alyx-video-fallback" class="video-fallback-note">
+                        Video isn't playing in this browser? <a href="https://pub-1e6f1f3520be42f591171a770f7ba685.r2.dev/submissions_alyx_star_d474f561-d5ed-4223-ae96-df9a56bc8413_video.mov" target="_blank" rel="noopener">Open video directly</a> (or re-encode the .mov to H.264 .mp4 for Chrome/Windows playback).
+                    </p>
                 </div>
             </div>
         </details>
@@ -869,6 +898,15 @@ Based in Sydney and available for Incall and Outcall bookings by appointment. Re
                 e.preventDefault();
             }
         });
+
+        // Show direct link fallback if browser cannot decode quicktime/HEVC stream
+        const alyxVideo = document.getElementById('alyx-star-video');
+        const alyxFallback = document.getElementById('alyx-video-fallback');
+        if (alyxVideo && alyxFallback) {
+            alyxVideo.addEventListener('error', function () {
+                alyxFallback.style.display = 'block';
+            });
+        }
     </script>
 </body>
 </html>
