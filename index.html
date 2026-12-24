@@ -236,7 +236,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         /* Base Reset & Variables: Obsidian & Champagne Gold Theme */
-- {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -260,6 +260,8 @@
             --border-glow: rgba(212, 175, 55, 0.6);
             --success: #2ec4b6;
             --danger: #e71d36;
+            --xmas-red: #c92a2a;
+            --xmas-green: #2b8a3e;
             --font-serif: 'Cormorant Garamond', Georgia, serif;
             --font-sans: 'Inter', -apple-system, sans-serif;
         }
@@ -329,6 +331,123 @@
             text-decoration: underline;
             margin-left: 8px;
             font-weight: 500;
+        }
+
+        /* Top Half Holiday Theme Banner */
+        .holiday-hero-band {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(201, 42, 42, 0.22), transparent 45%),
+                radial-gradient(circle at 82% 20%, rgba(43, 138, 62, 0.22), transparent 45%),
+                linear-gradient(180deg, #131917 0%, #0d1110 55%, #090909 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 26px 16px 32px;
+        }
+
+        .holiday-snow-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .holiday-flake {
+            position: absolute;
+            top: -12%;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.9rem;
+            animation: holidaySnowFall linear infinite;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+        }
+
+        @keyframes holidaySnowFall {
+            0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.75; }
+            100% { transform: translateY(115vh) translateX(22px); opacity: 0; }
+        }
+
+        .holiday-scene-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .holiday-lights-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(243, 229, 171, 0.25);
+        }
+
+        .holiday-bulb {
+            width: 9px;
+            height: 13px;
+            border-radius: 50% 50% 45% 45%;
+            animation: bulbTwinkle 2.2s infinite ease-in-out;
+        }
+        .holiday-bulb.red { background: #ff595e; box-shadow: 0 0 10px #ff595e; }
+        .holiday-bulb.gold { background: #ffd166; box-shadow: 0 0 10px #ffd166; animation-delay: 0.4s; }
+        .holiday-bulb.green { background: #52b788; box-shadow: 0 0 10px #52b788; animation-delay: 0.8s; }
+        .holiday-bulb.ice { background: #caf0f8; box-shadow: 0 0 10px #caf0f8; animation-delay: 1.2s; }
+
+        @keyframes bulbTwinkle {
+            0%, 100% { opacity: 0.55; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.12); }
+        }
+
+        .holiday-stage {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .holiday-characters {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .holiday-sign {
+            background: linear-gradient(135deg, rgba(139, 24, 24, 0.92), rgba(28, 77, 45, 0.92));
+            border: 1.5px solid var(--accent);
+            border-radius: 6px;
+            padding: 14px 28px;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(212, 175, 55, 0.25);
+        }
+
+        .holiday-sign-eyebrow {
+            font-size: 0.68rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .holiday-sign-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.1;
+            letter-spacing: 0.06em;
+            margin-top: 2px;
+        }
+
+        .holiday-sign-sub {
+            font-size: 0.78rem;
+            color: #f3e5ab;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
         }
 
         /* Top Right Launch Announcement Banner */
@@ -528,6 +647,232 @@
         .btn-outline:hover {
             background: rgba(212, 175, 55, 0.1);
             transform: translateY(-2px);
+        }
+
+        /* VIP Spotlight Carousel (Mystique-Inspired Auto-Rotating Stage) */
+        .vip-spotlight-section {
+            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), #090909 70%);
+            padding: 46px 20px 20px;
+            text-align: center;
+        }
+
+        .vip-spotlight-shell {
+            max-width: 1060px;
+            margin: 0 auto;
+        }
+
+        .vip-spotlight-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .vip-spotlight-eyebrow {
+            color: #ff6b6b;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .vip-spotlight-sub {
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        .vip-carousel-stage {
+            position: relative;
+            display: grid;
+            grid-template-columns: 150px minmax(0, 1fr) 150px;
+            align-items: center;
+            gap: 14px;
+            background: #101216;
+            border: 1.5px solid var(--accent);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 0 36px rgba(212, 175, 55, 0.22);
+            animation: vipSpotlightFlash 3.6s infinite ease-in-out;
+        }
+
+        @keyframes vipSpotlightFlash {
+            0%, 100% {
+                border-color: #d4af37;
+                box-shadow: 0 0 28px rgba(212, 175, 55, 0.22);
+            }
+            50% {
+                border-color: #fff2b2;
+                box-shadow: 0 0 54px rgba(212, 175, 55, 0.55), 0 0 22px rgba(201, 42, 42, 0.25);
+            }
+        }
+
+        .vip-side-card {
+            height: 280px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            opacity: 0.62;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            background: #151515;
+        }
+
+        .vip-side-card:hover {
+            opacity: 0.92;
+            border-color: var(--accent);
+        }
+
+        .vip-side-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        .vip-side-label {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 8px 6px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+            font-size: 0.72rem;
+            color: var(--accent-light);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .vip-center-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+            background: linear-gradient(135deg, #17181d 0%, #101115 100%);
+            border: 1px solid rgba(243, 229, 171, 0.45);
+            border-radius: 8px;
+            overflow: hidden;
+            min-height: 360px;
+        }
+
+        .vip-center-media {
+            position: relative;
+            min-height: 360px;
+            background: #0b0b0b;
+            overflow: hidden;
+        }
+
+        .vip-center-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
+            display: block;
+            transition: opacity 0.35s ease;
+        }
+
+        .vip-flash-pill {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(201, 42, 42, 0.92);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            animation: badgeFlash 2s infinite ease-in-out;
+        }
+
+        .vip-center-info {
+            padding: 28px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+            gap: 12px;
+        }
+
+        .vip-city-meta {
+            color: var(--accent-light);
+            font-size: 0.82rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .vip-center-info h4 {
+            font-family: var(--font-serif);
+            font-size: 2.35rem;
+            font-weight: 500;
+            color: var(--accent);
+            line-height: 1.05;
+        }
+
+        .vip-center-info p {
+            color: #d4d4d4;
+            font-size: 0.92rem;
+        }
+
+        .vip-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .vip-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--accent);
+            background: rgba(10, 10, 10, 0.88);
+            color: var(--accent-light);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .vip-nav-btn:hover {
+            background: var(--accent);
+            color: #090909;
+        }
+        .vip-nav-btn.prev { left: 8px; }
+        .vip-nav-btn.next { right: 8px; }
+
+        .vip-dots-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .vip-dot {
+            width: 28px;
+            height: 6px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255, 255, 255, 0.22);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .vip-dot.active {
+            width: 44px;
+            background: linear-gradient(90deg, #c92a2a, #d4af37);
         }
 
         /* SEO City Description Blocks */
@@ -1000,6 +1345,9 @@
 
         @media (max-width: 992px) {
             .grid { grid-template-columns: repeat(2, 1fr); }
+            .holiday-stage { grid-template-columns: 1fr; gap: 12px; }
+            .vip-carousel-stage { grid-template-columns: 1fr; }
+            .vip-side-card { display: none; }
         }
 
         @media (max-width: 768px) {
@@ -1019,6 +1367,8 @@
                 width: 100%;
                 max-width: 100%;
             }
+            .vip-center-card { grid-template-columns: 1fr; }
+            .vip-center-media { min-height: 280px; }
             .launch-banner { font-size: 10px; padding: 6px 10px; right: 10px; top: 162px; }
             .compact-hero h2 { font-size: 1.6rem; }
             .zelo-whatsapp-float { right: 16px; bottom: 20px; padding: 10px 16px; font-size: 0.72rem; }
@@ -1032,6 +1382,84 @@
         🚀 <strong>Zelo Escorts Official Launch &amp; Founding 50 EVENT (37 of 50 spots remaining):</strong> 7-Day Pass ($25 AUD one-off), Standard Listing ($49/mo with 30-day trial), Spotlight Boost ($25 AUD for 7 days per boost add-on), &amp; Premium Banner &amp; VIP ($99/mo with 30-day trial).
         <a href="apply.html">Join the Roster Now ›</a>
     </div>
+
+    <!-- Top Half Holiday Theme Banner: Snowmen, Christmas Trees, Santa Claus & Happy Holidays Sign -->
+    <section class="holiday-hero-band" aria-label="Happy Holidays seasonal banner">
+        <div class="holiday-snow-layer" id="holiday-snow-layer" aria-hidden="true"></div>
+        <div class="holiday-scene-inner">
+            <div class="holiday-lights-row" aria-hidden="true">
+                <span class="holiday-bulb red"></span>
+                <span class="holiday-bulb gold"></span>
+                <span class="holiday-bulb green"></span>
+                <span class="holiday-bulb ice"></span>
+                <span class="holiday-bulb red"></span>
+                <span class="holiday-bulb gold"></span>
+                <span class="holiday-bulb green"></span>
+                <span class="holiday-bulb ice"></span>
+                <span class="holiday-bulb red"></span>
+                <span class="holiday-bulb gold"></span>
+                <span class="holiday-bulb green"></span>
+                <span class="holiday-bulb ice"></span>
+            </div>
+
+            <div class="holiday-stage">
+                <!-- Left: Christmas Trees & Snowman -->
+                <div class="holiday-characters" aria-hidden="true">
+                    <svg width="78" height="104" viewBox="0 0 80 108" fill="none">
+                        <polygon points="40,10 18,48 62,48" fill="#1f6f43" stroke="#D4AF37" stroke-width="1.5"/>
+                        <polygon points="40,30 14,72 66,72" fill="#278552" stroke="#D4AF37" stroke-width="1.5"/>
+                        <polygon points="40,52 10,92 70,92" fill="#2e9b60" stroke="#D4AF37" stroke-width="1.5"/>
+                        <rect x="34" y="92" width="12" height="12" rx="2" fill="#6b3e26"/>
+                        <polygon points="40,3 42.5,9 49,9.5 44,13.8 45.5,20 40,16.5 34.5,20 36,13.8 31,9.5 37.5,9" fill="#F3E5AB"/>
+                        <circle cx="32" cy="64" r="3" fill="#e71d36"/>
+                        <circle cx="48" cy="78" r="3" fill="#ffd166"/>
+                    </svg>
+                    <svg width="74" height="98" viewBox="0 0 76 102" fill="none">
+                        <rect x="24" y="6" width="28" height="12" rx="2" fill="#c92a2a"/>
+                        <rect x="18" y="16" width="40" height="5" rx="2" fill="#F3E5AB"/>
+                        <circle cx="38" cy="34" r="15" fill="#f8f9fa"/>
+                        <circle cx="38" cy="68" r="24" fill="#f8f9fa"/>
+                        <circle cx="33" cy="31" r="2.2" fill="#111"/>
+                        <circle cx="43" cy="31" r="2.2" fill="#111"/>
+                        <polygon points="38,34 49,37 38,39" fill="#f76707"/>
+                        <circle cx="38" cy="58" r="2.5" fill="#111"/>
+                        <circle cx="38" cy="68" r="2.5" fill="#111"/>
+                        <circle cx="38" cy="78" r="2.5" fill="#111"/>
+                    </svg>
+                </div>
+
+                <!-- Center: Happy Holidays Sign -->
+                <div class="holiday-sign">
+                    <div class="holiday-sign-eyebrow">🎄 Zelo Escorts Seasonal Showcase 🎄</div>
+                    <div class="holiday-sign-title">Happy Holidays</div>
+                    <div class="holiday-sign-sub">Wishing Our Guests &amp; Independent Roster a Warm Festive Season</div>
+                </div>
+
+                <!-- Right: Santa Claus, Snowman & Christmas Tree -->
+                <div class="holiday-characters" aria-hidden="true">
+                    <svg width="82" height="102" viewBox="0 0 84 106" fill="none">
+                        <path d="M22 36 C24 14, 58 14, 62 36 Z" fill="#c92a2a" stroke="#D4AF37" stroke-width="1.4"/>
+                        <rect x="19" y="34" width="46" height="9" rx="4.5" fill="#ffffff"/>
+                        <circle cx="63" cy="34" r="6" fill="#ffffff"/>
+                        <circle cx="42" cy="52" r="16" fill="#ffd8be"/>
+                        <circle cx="36" cy="50" r="2.2" fill="#111"/>
+                        <circle cx="48" cy="50" r="2.2" fill="#111"/>
+                        <path d="M25 56 Q42 82 59 56 Q56 76 42 78 Q28 76 25 56 Z" fill="#ffffff"/>
+                        <path d="M21 98 C21 76, 63 76, 63 98 Z" fill="#c92a2a"/>
+                        <rect x="23" y="85" width="38" height="7" fill="#1c1c1c"/>
+                        <rect x="37" y="84" width="10" height="9" rx="1.5" stroke="#D4AF37" stroke-width="2" fill="none"/>
+                    </svg>
+                    <svg width="68" height="96" viewBox="0 0 72 100" fill="none">
+                        <polygon points="36,12 18,46 54,46" fill="#1f6f43" stroke="#D4AF37" stroke-width="1.4"/>
+                        <polygon points="36,34 14,72 58,72" fill="#278552" stroke="#D4AF37" stroke-width="1.4"/>
+                        <polygon points="36,56 10,88 62,88" fill="#2e9b60" stroke="#D4AF37" stroke-width="1.4"/>
+                        <rect x="31" y="88" width="10" height="10" rx="2" fill="#6b3e26"/>
+                        <circle cx="36" cy="8" r="4" fill="#ffd166"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Top Right Launch Announcement Banner -->
     <div class="launch-banner">
@@ -1097,6 +1525,50 @@
                 <a href="#featured-profiles" class="btn-gold">View Profiles</a>
                 <a href="apply.html" class="btn-outline">Apply For Listing</a>
             </div>
+        </div>
+    </section>
+
+    <!-- Auto-Rotating VIP Spotlight Carousel (Above Welcome Video) -->
+    <section class="vip-spotlight-section" aria-label="VIP Spotlight Carousel">
+        <div class="vip-spotlight-shell">
+            <div class="vip-spotlight-header">
+                <span class="vip-spotlight-eyebrow">✦ VIP Spotlight &bull; Auto-Rotating Showcase</span>
+                <span class="vip-spotlight-sub">Featured VIP talent rotating live — Scarlett Voss &amp; Skye Marie</span>
+            </div>
+
+            <div class="vip-carousel-stage" id="vip-spotlight-carousel">
+                <button type="button" class="vip-nav-btn prev" id="vip-prev-btn" aria-label="Previous VIP slide">‹</button>
+
+                <div class="vip-side-card" id="vip-prev-card" title="Previous VIP slide">
+                    <img id="vip-prev-img" src="images/Skye%20Marie1.jpg" alt="Previous VIP preview">
+                    <div class="vip-side-label" id="vip-prev-label">Skye Marie</div>
+                </div>
+
+                <div class="vip-center-card">
+                    <div class="vip-center-media">
+                        <span class="vip-flash-pill">★ VIP Spotlight</span>
+                        <img id="vip-active-img" src="images/Scarlett1.jpeg" alt="Scarlett Voss VIP Spotlight">
+                    </div>
+                    <div class="vip-center-info">
+                        <div class="vip-city-meta" id="vip-active-meta">BRISBANE &bull; AGE 25 &bull; 0461 421 980</div>
+                        <h4 id="vip-active-name">Scarlett Voss</h4>
+                        <p id="vip-active-desc">Premium Elite VIP showcase with direct independent booking enquiries and rotating gallery highlights.</p>
+                        <div class="vip-actions">
+                            <a id="vip-active-link" href="scarlett-voss.html" class="btn-gold">Open Profile ›</a>
+                            <button type="button" id="vip-toggle-auto" class="btn-outline">Pause Rotation</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vip-side-card" id="vip-next-card" title="Next VIP slide">
+                    <img id="vip-next-img" src="images/Skye%20Marie.jpg" alt="Next VIP preview">
+                    <div class="vip-side-label" id="vip-next-label">Skye Marie</div>
+                </div>
+
+                <button type="button" class="vip-nav-btn next" id="vip-next-btn" aria-label="Next VIP slide">›</button>
+            </div>
+
+            <div class="vip-dots-row" id="vip-dots-row" aria-label="VIP Spotlight slide indicators"></div>
         </div>
     </section>
 
@@ -1639,8 +2111,146 @@
         Live Chat With Us
     </a>
 
-    <!-- Interactive Filtering, Gallery Rotation, & Asset Protection Script -->
+    <!-- Interactive Filtering, Holiday Snow, VIP Spotlight Carousel, Gallery Rotation & Asset Protection -->
     <script>
+        // Top-half snow particles
+        (function initHolidaySnow() {
+            const layer = document.getElementById('holiday-snow-layer');
+            if (!layer) return;
+            const count = 20;
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'holiday-flake';
+                flake.textContent = i % 3 === 0 ? '❄' : '•';
+                flake.style.left = `${(i * 5.1) % 100}%`;
+                flake.style.animationDuration = `${7 + (i % 6) * 1.4}s`;
+                flake.style.animationDelay = `${-(i % 7) * 1.2}s`;
+                flake.style.fontSize = `${10 + (i % 4) * 3}px`;
+                layer.appendChild(flake);
+            }
+        })();
+
+        // VIP Spotlight Auto-Rotating Carousel (Scarlett Voss & Skye Marie)
+        (function initVipSpotlightCarousel() {
+            const slides = [
+                {
+                    name: 'Scarlett Voss',
+                    meta: 'BRISBANE • AGE 25 • 0461 421 980',
+                    desc: 'Premium Elite VIP showcase in Brisbane — direct enquiries and gallery highlights.',
+                    img: 'images/Scarlett1.jpeg',
+                    url: 'scarlett-voss.html'
+                },
+                {
+                    name: 'Skye Marie',
+                    meta: 'SYDNEY • AGE 30 • 0420 952 910',
+                    desc: 'Premium Elite VIP showcase in Sydney — incall, outcall, and travel enquiries.',
+                    img: 'images/Skye%20Marie1.jpg',
+                    url: 'skye-marie.html'
+                },
+                {
+                    name: 'Scarlett Voss',
+                    meta: 'BRISBANE • AGE 25 • 0461 421 980',
+                    desc: 'Featured VIP gallery rotation — Brisbane independent companion portfolio.',
+                    img: 'images/Scarlett3.jpeg',
+                    url: 'scarlett-voss.html'
+                },
+                {
+                    name: 'Skye Marie',
+                    meta: 'SYDNEY • AGE 30 • 0420 952 910',
+                    desc: 'Featured VIP gallery rotation — Sydney independent companion portfolio.',
+                    img: 'images/Skye%20Marie.jpg',
+                    url: 'skye-marie.html'
+                }
+            ];
+
+            const activeImg = document.getElementById('vip-active-img');
+            const activeName = document.getElementById('vip-active-name');
+            const activeMeta = document.getElementById('vip-active-meta');
+            const activeDesc = document.getElementById('vip-active-desc');
+            const activeLink = document.getElementById('vip-active-link');
+            const prevImg = document.getElementById('vip-prev-img');
+            const prevLabel = document.getElementById('vip-prev-label');
+            const nextImg = document.getElementById('vip-next-img');
+            const nextLabel = document.getElementById('vip-next-label');
+            const dotsRow = document.getElementById('vip-dots-row');
+            const prevBtn = document.getElementById('vip-prev-btn');
+            const nextBtn = document.getElementById('vip-next-btn');
+            const prevCard = document.getElementById('vip-prev-card');
+            const nextCard = document.getElementById('vip-next-card');
+            const toggleBtn = document.getElementById('vip-toggle-auto');
+
+            if (!activeImg || !dotsRow) return;
+
+            let index = 0;
+            let isPlaying = true;
+            let timer = null;
+
+            const dotButtons = slides.map((_, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'vip-dot';
+                btn.setAttribute('aria-label', `Show VIP spotlight slide ${i + 1}`);
+                btn.addEventListener('click', () => {
+                    index = i;
+                    render();
+                    restartTimer();
+                });
+                dotsRow.appendChild(btn);
+                return btn;
+            });
+
+            function render() {
+                const current = slides[index];
+                const prev = slides[(index - 1 + slides.length) % slides.length];
+                const next = slides[(index + 1) % slides.length];
+
+                activeImg.style.opacity = '0.35';
+                setTimeout(() => {
+                    activeImg.src = current.img;
+                    activeImg.alt = `${current.name} VIP Spotlight`;
+                    activeImg.style.opacity = '1';
+                }, 140);
+
+                activeName.textContent = current.name;
+                activeMeta.textContent = current.meta;
+                activeDesc.textContent = current.desc;
+                activeLink.href = current.url;
+
+                prevImg.src = prev.img;
+                prevLabel.textContent = prev.name;
+                nextImg.src = next.img;
+                nextLabel.textContent = next.name;
+
+                dotButtons.forEach((d, i) => d.classList.toggle('active', i === index));
+            }
+
+            function step(delta) {
+                index = (index + delta + slides.length) % slides.length;
+                render();
+            }
+
+            function restartTimer() {
+                clearInterval(timer);
+                if (isPlaying) {
+                    timer = setInterval(() => step(1), 3600);
+                }
+            }
+
+            prevBtn?.addEventListener('click', () => { step(-1); restartTimer(); });
+            nextBtn?.addEventListener('click', () => { step(1); restartTimer(); });
+            prevCard?.addEventListener('click', () => { step(-1); restartTimer(); });
+            nextCard?.addEventListener('click', () => { step(1); restartTimer(); });
+
+            toggleBtn?.addEventListener('click', () => {
+                isPlaying = !isPlaying;
+                toggleBtn.textContent = isPlaying ? 'Pause Rotation' : 'Resume Rotation';
+                restartTimer();
+            });
+
+            render();
+            restartTimer();
+        })();
+
         const welcomeVideo = document.getElementById('welcome-video');
         if (welcomeVideo) {
             welcomeVideo.addEventListener('error', () => {
