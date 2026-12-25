@@ -2179,73 +2179,51 @@
             }
         })();
 
-        // VIP Spotlight Auto-Rotating Carousel (Scarlett Voss & Skye Marie)
+        // VIP Spotlight Auto-Rotating Carousel (Alternating Scarlett Voss & Skye Marie every rotation)
         (function initVipSpotlightCarousel() {
-            const slides = [
+            const profiles = [
                 {
                     name: 'Scarlett Voss',
                     meta: 'BRISBANE • AGE 25 • 0461 421 980',
                     desc: 'Premium Elite VIP showcase in Brisbane — direct enquiries and gallery highlights.',
-                    img: 'images/Scarlett.jpeg',
-                    url: 'scarlett-voss.html'
-                },
-                {
-                    name: 'Scarlett Voss',
-                    meta: 'BRISBANE • AGE 25 • 0461 421 980',
-                    desc: 'Premium Elite VIP showcase in Brisbane — direct enquiries and gallery highlights.',
-                    img: 'images/Scarlett1.jpeg',
-                    url: 'scarlett-voss.html'
-                },
-                {
-                    name: 'Scarlett Voss',
-                    meta: 'BRISBANE • AGE 25 • 0461 421 980',
-                    desc: 'Premium Elite VIP showcase in Brisbane — direct enquiries and gallery highlights.',
-                    img: 'images/Scarlett2.jpeg',
-                    url: 'scarlett-voss.html'
-                },
-                {
-                    name: 'Scarlett Voss',
-                    meta: 'BRISBANE • AGE 25 • 0461 421 980',
-                    desc: 'Premium Elite VIP showcase in Brisbane — direct enquiries and gallery highlights.',
-                    img: 'images/Scarlett3.jpeg',
-                    url: 'scarlett-voss.html'
-                },
-                {
-                    name: 'Scarlett Voss',
-                    meta: 'BRISBANE • AGE 25 • 0461 421 980',
-                    desc: 'Premium Elite VIP showcase in Brisbane — direct enquiries and gallery highlights.',
-                    img: 'images/Scarlett4.jpeg',
-                    url: 'scarlett-voss.html'
-                },
-                {
-                    name: 'Scarlett Voss',
-                    meta: 'BRISBANE • AGE 25 • 0461 421 980',
-                    desc: 'Premium Elite VIP showcase in Brisbane — direct enquiries and gallery highlights.',
-                    img: 'images/Scarlett6.jpeg',
-                    url: 'scarlett-voss.html'
+                    url: 'scarlett-voss.html',
+                    images: [
+                        'images/Scarlett.jpeg',
+                        'images/Scarlett1.jpeg',
+                        'images/Scarlett2.jpeg',
+                        'images/Scarlett3.jpeg',
+                        'images/Scarlett4.jpeg',
+                        'images/Scarlett6.jpeg'
+                    ]
                 },
                 {
                     name: 'Skye Marie',
                     meta: 'SYDNEY • AGE 30 • 0420 952 910',
                     desc: 'Premium Elite VIP showcase in Sydney — incall, outcall, and travel enquiries.',
-                    img: 'images/Skye%20Marie.jpg',
-                    url: 'skye-marie.html'
-                },
-                {
-                    name: 'Skye Marie',
-                    meta: 'SYDNEY • AGE 30 • 0420 952 910',
-                    desc: 'Premium Elite VIP showcase in Sydney — incall, outcall, and travel enquiries.',
-                    img: 'images/Skye%20Marie1.jpg',
-                    url: 'skye-marie.html'
-                },
-                {
-                    name: 'Skye Marie',
-                    meta: 'SYDNEY • AGE 30 • 0420 952 910',
-                    desc: 'Premium Elite VIP showcase in Sydney — incall, outcall, and travel enquiries.',
-                    img: 'images/Skye%20Marie2.jpg',
-                    url: 'skye-marie.html'
+                    url: 'skye-marie.html',
+                    images: [
+                        'images/Skye%20Marie.jpg',
+                        'images/Skye%20Marie1.jpg',
+                        'images/Skye%20Marie2.jpg'
+                    ]
                 }
             ];
+
+            // Interleave their gallery images so every rotation switches between Scarlett Voss and Skye Marie
+            const maxLen = Math.max(...profiles.map(p => p.images.length));
+            const slides = [];
+            for (let imgIdx = 0; imgIdx < maxLen; imgIdx++) {
+                profiles.forEach(profile => {
+                    const img = profile.images[imgIdx % profile.images.length];
+                    slides.push({
+                        name: profile.name,
+                        meta: profile.meta,
+                        desc: profile.desc,
+                        url: profile.url,
+                        img
+                    });
+                });
+            }
 
             const activeImg = document.getElementById('vip-active-img');
             const activeName = document.getElementById('vip-active-name');
