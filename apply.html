@@ -423,7 +423,7 @@
 
                 <label for="videoSubmission">Intro / Showcase Video Clip (1 video, up to 75MB)</label>
                 <input type="file" name="Video" id="videoSubmission" accept="video/mp4,video/quicktime,video/webm,video/*">
-                <span class="file-hint" id="videoFileHint">Supported formats: MP4, MOV, WebM. Uploaded directly to Cloudflare Worker / R2 alongside your profile.</span>
+                <span class="file-hint" id="videoFileHint">Supported formats: MP4, MOV, WebM.</span>
                 <div class="video-preview-wrap" id="videoPreviewWrap">
                     <video id="videoPreview" controls playsinline preload="metadata"></video>
                 </div>
@@ -435,6 +435,13 @@
                     <label for="authenticityAgreement">
                         <input type="checkbox" id="authenticityAgreement" name="Authenticity_Policy_Agreed" value="Agreed" required>
                         <span><strong>Authenticity Policy:</strong> No fake profiles allowed — if a profile is reported we will contact you and if you cannot provide verification evidence within 72 hours, we reserve the right to cancel the subscription and remove the profile from the platform.</span>
+                    </label>
+                </div>
+
+                <div class="authenticity-box" style="margin-top: 12px;">
+                    <label for="termsAgreement">
+                        <input type="checkbox" id="termsAgreement" name="Terms_Agreed" value="Agreed" required>
+                        <span>I agree to the <a href="terms.html" target="_blank" rel="noopener" style="color: #d4af37; text-decoration: underline;">Terms &amp; Conditions</a>, including that paid listings and boosts are non-refundable once live (subject to Australian Consumer Law).</span>
                     </label>
                 </div>
 
@@ -594,7 +601,7 @@
                         if (videoWrap) videoWrap.style.display = 'none';
                         if (videoPreview) videoPreview.removeAttribute('src');
                         if (videoHint) {
-                            videoHint.textContent = 'Supported formats: MP4, MOV, WebM. Uploaded directly to Cloudflare Worker / R2 alongside your profile.';
+                            videoHint.textContent = 'Supported formats: MP4, MOV, WebM.';
                         }
                         return;
                     }
@@ -676,11 +683,17 @@
                 const photosInput = document.getElementById('photos');
                 const videoInput = document.getElementById('videoSubmission');
                 const authenticityCheckbox = document.getElementById('authenticityAgreement');
+                const termsCheckbox = document.getElementById('termsAgreement');
                 const fileCount = photosInput && photosInput.files ? photosInput.files.length : 0;
                 const videoFile = videoInput && videoInput.files && videoInput.files[0] ? videoInput.files[0] : null;
 
                 if (authenticityCheckbox && !authenticityCheckbox.checked) {
                     setStatus('error', 'Please agree to the Authenticity Policy before submitting your application.');
+                    return;
+                }
+
+                if (termsCheckbox && !termsCheckbox.checked) {
+                    setStatus('error', 'Please agree to the Terms & Conditions before submitting your application.');
                     return;
                 }
 
@@ -698,7 +711,7 @@
                 const originalBtnText = submitBtn.textContent;
                 submitBtn.textContent = 'Compressing Photos & Uploading...';
                 submitBtn.disabled = true;
-                setStatus('info', 'Preparing media payload and sending to Cloudflare Worker...');
+                setStatus('info', 'Preparing media payload and submitting...');
 
                 const selectedTier = document.getElementById('listingTier').value;
                 const referralCodeValue = (document.getElementById('referralCode')?.value || '').trim().toUpperCase();
@@ -753,7 +766,7 @@
                     formData.append('Video', videoFile, videoFile.name);
                 }
 
-                // Support ?stay=1 query param for local/live Worker testing without auto-redirecting
+                // Support ?stay=1 query param for local/live testing without auto-redirecting
                 const stayAfterTest = new URLSearchParams(window.location.search).get('stay') === '1';
 
                 try {
@@ -771,10 +784,10 @@
                     }
 
                     if (response.ok) {
-                        console.log('Worker transmission successful:', parsedResponse || responseText);
+                        console.log('Submission successful:', parsedResponse || responseText);
                         setStatus(
                             'success',
-                            `Cloudflare Worker accepted submission (HTTP ${response.status}).${videoFile ? ` Video attached: <strong>${videoFile.name}</strong>.` : ''}` +
+                            `Submission received (HTTP ${response.status}).${videoFile ? ` Video attached: <strong>${videoFile.name}</strong>.` : ''}` +
                             (stayAfterTest
                                 ? ` <br>Test mode (<code>?stay=1</code>): Redirect paused. Stripe target: <a href="${stripeUrl}" style="color:#fff;text-decoration:underline;">${stripeUrl}</a>`
                                 : ' Redirecting to Stripe...')
@@ -788,13 +801,13 @@
                             submitBtn.disabled = false;
                         }
                     } else {
-                        throw new Error(`Worker responded with status ${response.status}: ${responseText.slice(0, 200)}`);
+                        throw new Error(`Submission responded with status ${response.status}: ${responseText.slice(0, 200)}`);
                     }
                 } catch (error) {
-                    console.error('Worker error:', error);
+                    console.error('Submission error:', error);
                     setStatus(
                         'error',
-                        `Worker request failed (${error.message}).` +
+                        `Submission request failed (${error.message}).` +
                         (stayAfterTest
                             ? ` Test mode (<code>?stay=1</code>): Staying on page so you can inspect the error.`
                             : ' Proceeding to Stripe checkout...')
