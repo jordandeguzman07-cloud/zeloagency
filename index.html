@@ -245,7 +245,7 @@
         html {
             scroll-behavior: smooth;
             overflow-x: clip;
-            scroll-padding-top: 148px;
+            scroll-padding-top: 112px;
         }
 
         :root {
@@ -263,7 +263,7 @@
             --danger: #e71d36;
             --xmas-red: #c92a2a;
             --xmas-green: #2b8a3e;
-            --top-bar-h: 58px;
+            --top-bar-h: 44px;
             --font-serif: 'Cormorant Garamond', Georgia, serif;
             --font-sans: 'Inter', -apple-system, sans-serif;
         }
@@ -347,7 +347,7 @@
             background: linear-gradient(90deg, #000000, #141414, #000000);
             color: var(--accent-light);
             text-align: center;
-            padding: 9px 15px;
+            padding: 8px 15px;
             font-size: 0.78rem;
             line-height: 1.3;
             font-weight: 400;
@@ -372,7 +372,7 @@
                 radial-gradient(circle at 80% 25%, rgba(125, 211, 252, 0.16), transparent 48%),
                 linear-gradient(180deg, #0a0f1a 0%, #0d1320 65%, #090c12 100%);
             border-bottom: 1px solid rgba(212, 175, 55, 0.45);
-            padding: 24px 18px 26px;
+            padding: 20px 18px 22px;
             text-align: center;
         }
 
@@ -393,11 +393,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 9px;
+            gap: 8px;
         }
 
         .ny-2027-eyebrow {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.24em;
             text-transform: uppercase;
             color: #7dd3fc;
@@ -411,7 +411,7 @@
             gap: 12px;
             flex-wrap: wrap;
             font-family: var(--font-serif);
-            font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+            font-size: clamp(2rem, 4.2vw, 3.1rem);
             font-weight: 600;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -428,7 +428,7 @@
         }
 
         .ny-countdown-label {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.2em;
             text-transform: uppercase;
             color: #cbd5e1;
@@ -436,24 +436,24 @@
 
         .ny-countdown-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(76px, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(4, minmax(74px, 1fr));
+            gap: 8px;
             width: 100%;
-            max-width: 440px;
+            max-width: 420px;
         }
 
         .ny-time-box {
             background: rgba(9, 12, 20, 0.84);
             border: 1px solid rgba(212, 175, 55, 0.6);
             border-radius: 7px;
-            padding: 8px 10px;
+            padding: 7px 8px;
             box-shadow: inset 0 0 14px rgba(212, 175, 55, 0.15);
         }
 
         .ny-time-num {
             display: block;
             font-family: var(--font-serif);
-            font-size: 1.65rem;
+            font-size: 1.55rem;
             font-weight: 600;
             line-height: 1.05;
             color: var(--accent-light);
@@ -463,7 +463,7 @@
 
         .ny-time-unit {
             display: block;
-            font-size: 0.64rem;
+            font-size: 0.62rem;
             letter-spacing: 0.16em;
             text-transform: uppercase;
             color: #94a3b8;
@@ -479,7 +479,7 @@
                 radial-gradient(circle at 82% 20%, rgba(43, 138, 62, 0.22), transparent 45%),
                 linear-gradient(180deg, #131917 0%, #0d1110 55%, #090909 100%);
             border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-            padding: 26px 16px 32px;
+            padding: 22px 16px 26px;
         }
 
         .holiday-snow-layer {
@@ -518,7 +518,7 @@
             justify-content: space-around;
             align-items: center;
             gap: 10px;
-            padding-bottom: 12px;
+            padding-bottom: 10px;
             margin-bottom: 10px;
             border-bottom: 1px dashed rgba(243, 229, 171, 0.25);
         }
@@ -617,7 +617,7 @@
             background-color: rgba(9, 9, 9, 0.86);
             color: white;
             text-align: center;
-            padding: 18px 0 12px;
+            padding: 14px 0 10px;
             border-bottom: 1px solid var(--border-subtle);
             background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 60%);
         }
@@ -626,7 +626,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-bottom: 2px;
+            margin-bottom: 0;
         }
 
         header p {
@@ -639,14 +639,15 @@
             font-family: var(--font-sans);
         }
 
+        /* Frozen City Navigation Filters — sits tight under header divider */
         .filters {
             background: rgba(9, 9, 9, 0.96);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 8px 0;
+            padding: 7px 0;
             margin-top: 0;
             position: sticky;
-            top: var(--top-bar-h, 58px);
+            top: var(--top-bar-h, 44px);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
         }
 
@@ -706,12 +707,13 @@
             color: var(--bg-obsidian);
         }
 
+        /* Ultra-Slim Compact Client-First Hero — clear below sticky filter bar, no top clipping */
         .compact-hero {
             background: linear-gradient(180deg, rgba(17, 17, 17, 0.88) 0%, rgba(9, 9, 9, 0.82) 100%);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 28px 20px 26px;
+            padding: 20px 20px 24px;
             text-align: center;
-            scroll-margin-top: 124px;
+            scroll-margin-top: 104px;
         }
 
         .compact-hero h2 {
@@ -721,14 +723,14 @@
             color: var(--text-main);
             letter-spacing: 0.06em;
             margin-bottom: 8px;
-            line-height: 1.25;
+            line-height: 1.3;
         }
 
         .compact-hero p {
             color: var(--text-muted);
             font-size: 0.9rem;
             max-width: 660px;
-            margin: 0 auto 18px;
+            margin: 0 auto 16px;
         }
 
         .hero-cta-group {
@@ -778,7 +780,7 @@
 
         .vip-spotlight-section {
             background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), rgba(9, 9, 9, 0.82) 70%);
-            padding: 46px 20px 20px;
+            padding: 40px 20px 20px;
             text-align: center;
         }
 
@@ -1031,7 +1033,7 @@
             letter-spacing: 0.12em;
             color: var(--text-main);
             text-transform: uppercase;
-            scroll-margin-top: 148px;
+            scroll-margin-top: 112px;
         }
 
         .grid {
@@ -1489,7 +1491,7 @@
             }
             .vip-center-card { grid-template-columns: 1fr; }
             .vip-center-media { min-height: 280px; }
-            .compact-hero { padding-top: 24px; }
+            .compact-hero { padding-top: 20px; }
             .compact-hero h2 { font-size: 1.6rem; }
             .ny-countdown-grid { grid-template-columns: repeat(4, minmax(56px, 1fr)); gap: 6px; }
             .zelo-whatsapp-float { right: 16px; bottom: 20px; padding: 10px 16px; font-size: 0.72rem; }
@@ -1645,7 +1647,7 @@
     <header>
         <div class="container">
             <div class="header-logo-wrapper">
-                <svg width="250" height="106" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="230" height="94" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M140 10 L170 30 L170 65 L140 85 L110 65 L110 30 Z" stroke="url(#goldGradient)" stroke-width="2.5" fill="none" />
                     <path d="M128 38 H152 L128 58 H152" stroke="url(#goldGradient)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
                     <polygon points="140,20 144,24 140,28 136,24" fill="#D4AF37" />
@@ -1660,7 +1662,7 @@
                 </svg>
             </div>
             <p>♥ Genuine | Exclusive | Memorable ♥</p>
-            <h1 style="color: #ffffff; font-size: 0.8rem; font-weight: 300; letter-spacing: 0.25em; margin-top: 6px; text-transform: uppercase; font-family: var(--font-sans);">Elite Escorts &amp; Independent Companion Directory Australia</h1>
+            <h1 style="color: #ffffff; font-size: 0.8rem; font-weight: 300; letter-spacing: 0.25em; margin-top: 4px; text-transform: uppercase; font-family: var(--font-sans);">Elite Escorts &amp; Independent Companion Directory Australia</h1>
         </div>
     </header>
 
@@ -2230,10 +2232,10 @@
             if (!bar) return;
 
             function updateOffsets() {
-                const barH = Math.ceil(bar.getBoundingClientRect().height) || 58;
+                const barH = Math.ceil(bar.getBoundingClientRect().height) || 44;
                 document.documentElement.style.setProperty('--top-bar-h', `${barH}px`);
-                const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 48;
-                document.documentElement.style.scrollPaddingTop = `${barH + navH + 22}px`;
+                const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 44;
+                document.documentElement.style.scrollPaddingTop = `${barH + navH + 16}px`;
             }
 
             updateOffsets();
