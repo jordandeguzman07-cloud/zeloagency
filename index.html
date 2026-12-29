@@ -299,7 +299,7 @@
             max-width: 100%;
         }
 
-        /* Interactive Ambient Constellation / Sparkle Background Canvas */
+        /* Automatic Interactive Background Sky Canvas */
         #ny-interactive-bg {
             position: fixed;
             inset: 0;
@@ -310,8 +310,8 @@
             opacity: 0.72;
         }
 
-        /* Keep page content cleanly layered above ambient background */
         .top-launch-bar,
+        .ny-2027-band,
         .holiday-hero-band,
         .launch-banner,
         header,
@@ -363,20 +363,20 @@
             font-weight: 500;
         }
 
-        /* Top Half Holiday Theme Banner + Layered 2027 New Year Celebration */
-        .holiday-hero-band {
+        /* Separate Happy New Year 2027 Section (Above Happy Holidays) */
+        .ny-2027-band {
             position: relative;
             overflow: hidden;
             background:
-                radial-gradient(circle at 15% 18%, rgba(201, 42, 42, 0.24), transparent 44%),
-                radial-gradient(circle at 85% 18%, rgba(43, 138, 62, 0.24), transparent 44%),
-                radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.22), transparent 58%),
-                linear-gradient(180deg, #11161f 0%, #0d1218 55%, #090909 100%);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.42);
-            padding: 26px 16px 34px;
+                radial-gradient(circle at 20% 25%, rgba(212, 175, 55, 0.24), transparent 46%),
+                radial-gradient(circle at 80% 25%, rgba(125, 211, 252, 0.16), transparent 48%),
+                linear-gradient(180deg, #0a0f1a 0%, #0d1320 65%, #090c12 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 26px 18px 28px;
+            text-align: center;
         }
 
-        #holiday-fireworks-canvas {
+        #ny-fireworks-canvas {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -385,11 +385,108 @@
             z-index: 1;
         }
 
+        .ny-2027-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1060px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ny-2027-eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #7dd3fc;
+            font-weight: 600;
+        }
+
+        .ny-2027-title {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-family: var(--font-serif);
+            font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            line-height: 1.05;
+            color: var(--accent-light);
+            filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.42));
+        }
+
+        .ny-2027-year {
+            font-variant-numeric: tabular-nums;
+            font-feature-settings: "tnum" 1, "lnum" 1;
+            display: inline-block;
+            color: #fff3c4;
+        }
+
+        .ny-countdown-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #cbd5e1;
+        }
+
+        .ny-countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(76px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .ny-time-box {
+            background: rgba(9, 12, 20, 0.84);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            border-radius: 7px;
+            padding: 8px 10px;
+            box-shadow: inset 0 0 14px rgba(212, 175, 55, 0.15);
+        }
+
+        .ny-time-num {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            font-weight: 600;
+            line-height: 1.05;
+            color: var(--accent-light);
+            font-variant-numeric: tabular-nums;
+            font-feature-settings: "tnum" 1, "lnum" 1;
+        }
+
+        .ny-time-unit {
+            display: block;
+            font-size: 0.64rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        /* Original Happy Holidays Theme Banner (Left Alone) */
+        .holiday-hero-band {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(201, 42, 42, 0.22), transparent 45%),
+                radial-gradient(circle at 82% 20%, rgba(43, 138, 62, 0.22), transparent 45%),
+                linear-gradient(180deg, #131917 0%, #0d1110 55%, #090909 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 26px 16px 32px;
+        }
+
         .holiday-snow-layer {
             position: absolute;
             inset: 0;
             pointer-events: none;
-            z-index: 2;
+            z-index: 1;
             overflow: hidden;
         }
 
@@ -411,8 +508,8 @@
 
         .holiday-scene-inner {
             position: relative;
-            z-index: 3;
-            max-width: 1220px;
+            z-index: 2;
+            max-width: 1180px;
             margin: 0 auto;
         }
 
@@ -422,8 +519,8 @@
             align-items: center;
             gap: 10px;
             padding-bottom: 12px;
-            margin-bottom: 12px;
-            border-bottom: 1px dashed rgba(243, 229, 171, 0.28);
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(243, 229, 171, 0.25);
         }
 
         .holiday-bulb {
@@ -444,7 +541,7 @@
 
         .holiday-stage {
             display: grid;
-            grid-template-columns: 1fr minmax(340px, auto) 1fr;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
             gap: 18px;
         }
@@ -453,139 +550,39 @@
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            gap: 14px;
+            gap: 16px;
         }
 
         .holiday-sign {
-            background: linear-gradient(135deg, rgba(120, 20, 26, 0.92), rgba(16, 24, 38, 0.94) 55%, rgba(26, 72, 46, 0.92));
+            background: linear-gradient(135deg, rgba(139, 24, 24, 0.92), rgba(28, 77, 45, 0.92));
             border: 1.5px solid var(--accent);
-            border-radius: 10px;
-            padding: 16px 28px 18px;
+            border-radius: 6px;
+            padding: 14px 28px;
             text-align: center;
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 28px rgba(212, 175, 55, 0.28);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(212, 175, 55, 0.25);
         }
 
         .holiday-sign-title {
             font-family: var(--font-serif);
-            font-size: clamp(1.55rem, 2.8vw, 2.25rem);
+            font-size: clamp(1.7rem, 3.2vw, 2.55rem);
             font-weight: 600;
             color: #ffffff;
             line-height: 1.1;
             letter-spacing: 0.06em;
-        }
-
-        .holiday-sign-sub {
-            font-size: 0.76rem;
-            color: #f3e5ab;
-            letter-spacing: 0.09em;
-            margin-top: 4px;
-        }
-
-        /* Layered 2027 New Year Showcase inside the Holiday Banner */
-        .ny-2027-overlay {
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(243, 229, 171, 0.35);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .ny-2027-badge {
-            font-family: var(--font-serif);
-            font-size: clamp(1.45rem, 2.7vw, 2.15rem);
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, #fff3c4, #d4af37, #7dd3fc, #fff3c4);
-            background-size: 220% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: nyGoldShift 4.5s linear infinite;
-            filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.45));
-        }
-
-        @keyframes nyGoldShift {
-            0% { background-position: 0% center; }
-            100% { background-position: 220% center; }
-        }
-
-        .ny-countdown-label {
-            font-size: 0.68rem;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: #e2e8f0;
-        }
-
-        .ny-countdown-grid {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(64px, 1fr));
-            gap: 8px;
-            width: 100%;
-            max-width: 390px;
-        }
-
-        .ny-time-box {
-            background: rgba(9, 12, 18, 0.78);
-            border: 1px solid rgba(212, 175, 55, 0.55);
-            border-radius: 6px;
-            padding: 6px 8px;
-            box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.14);
-        }
-
-        .ny-time-num {
-            display: block;
-            font-family: var(--font-serif);
-            font-size: 1.45rem;
-            font-weight: 600;
-            line-height: 1.05;
-            color: var(--accent-light);
-        }
-
-        .ny-time-unit {
-            display: block;
-            font-size: 0.62rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: #cbd5e1;
             margin-top: 2px;
         }
 
-        .ny-controls-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 4px;
-        }
-
-        .ny-mini-btn {
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid rgba(243, 229, 171, 0.55);
-            color: var(--accent-light);
-            font-size: 0.68rem;
+        .holiday-sign-sub {
+            font-size: 0.78rem;
+            color: #f3e5ab;
             letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 5px 11px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .ny-mini-btn:hover,
-        .ny-mini-btn.active {
-            background: var(--accent);
-            color: #090909;
-            border-color: var(--accent);
-            font-weight: 600;
+            margin-top: 4px;
         }
 
         /* Top Right Launch Announcement Banner */
         .launch-banner {
             position: fixed;
-            top: 270px;
+            top: 345px;
             right: 20px;
             background: rgba(15, 15, 15, 0.92);
             backdrop-filter: blur(12px);
@@ -779,7 +776,7 @@
             transform: translateY(-2px);
         }
 
-        /* VIP Spotlight Carousel (Mystique-Inspired Auto-Rotating Stage) */
+        /* VIP Spotlight Carousel */
         .vip-spotlight-section {
             background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), rgba(9, 9, 9, 0.82) 70%);
             padding: 46px 20px 20px;
@@ -1027,7 +1024,7 @@
             line-height: 1.7;
         }
 
-        /* Profile Grid Section - 3 Columns Across on Desktop */
+        /* Profile Grid Section */
         .section-title {
             text-align: center;
             margin: 40px 0 30px;
@@ -1504,7 +1501,7 @@
     </style>
 </head>
 <body>
-    <!-- Interactive Ambient Constellation & Gold Sparkle Background -->
+    <!-- Automatic Interactive Background Sky -->
     <canvas id="ny-interactive-bg" aria-hidden="true"></canvas>
 
     <!-- Frozen Top Launch Event Link & Product Summary Bar with 37 Spots Scarcity Anchor -->
@@ -1513,9 +1510,40 @@
         <a href="apply.html">Join the Roster Now ›</a>
     </div>
 
-    <!-- Top Half Holiday Theme Banner + Layered Happy New Year 2027 Celebration -->
-    <section class="holiday-hero-band" aria-label="Happy Holidays and Happy New Year 2027 banner">
-        <canvas id="holiday-fireworks-canvas" aria-hidden="true"></canvas>
+    <!-- Separate Happy New Year 2027 Section (Above Happy Holidays, Auto-Repeating Fireworks, No Buttons) -->
+    <section class="ny-2027-band" aria-label="Happy New Year 2027 celebration">
+        <canvas id="ny-fireworks-canvas" aria-hidden="true"></canvas>
+        <div class="ny-2027-inner">
+            <div class="ny-2027-eyebrow">✦ Celebration Stage ✦</div>
+            <div class="ny-2027-title">
+                <span>✦ Happy New Year</span>
+                <span class="ny-2027-year">2027</span>
+                <span>✦</span>
+            </div>
+            <div class="ny-countdown-label" id="ny-countdown-label">Countdown to 2027 (AEDT)</div>
+            <div class="ny-countdown-grid" role="timer" aria-live="polite">
+                <div class="ny-time-box">
+                    <span class="ny-time-num" id="ny-days">00</span>
+                    <span class="ny-time-unit">Days</span>
+                </div>
+                <div class="ny-time-box">
+                    <span class="ny-time-num" id="ny-hours">00</span>
+                    <span class="ny-time-unit">Hours</span>
+                </div>
+                <div class="ny-time-box">
+                    <span class="ny-time-num" id="ny-mins">00</span>
+                    <span class="ny-time-unit">Mins</span>
+                </div>
+                <div class="ny-time-box">
+                    <span class="ny-time-num" id="ny-secs">00</span>
+                    <span class="ny-time-unit">Secs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Original Happy Holidays Theme Banner (Left Alone) -->
+    <section class="holiday-hero-band" aria-label="Happy Holidays seasonal banner">
         <div class="holiday-snow-layer" id="holiday-snow-layer" aria-hidden="true"></div>
         <div class="holiday-scene-inner">
             <div class="holiday-lights-row" aria-hidden="true">
@@ -1559,37 +1587,10 @@
                     </svg>
                 </div>
 
-                <!-- Center: Happy Holidays + Happy New Year 2027 & AEDT Countdown -->
+                <!-- Center: Happy Holidays Sign -->
                 <div class="holiday-sign">
                     <div class="holiday-sign-title">Happy Holidays</div>
                     <div class="holiday-sign-sub">Wishing Our Guests &amp; Zelo Family a Merry Christmas and Warm Festive Season</div>
-
-                    <div class="ny-2027-overlay">
-                        <div class="ny-2027-badge">✦ Happy New Year 2027 ✦</div>
-                        <div class="ny-countdown-label" id="ny-countdown-label">Countdown to 2027 (AEDT)</div>
-                        <div class="ny-countdown-grid" role="timer" aria-live="polite">
-                            <div class="ny-time-box">
-                                <span class="ny-time-num" id="ny-days">00</span>
-                                <span class="ny-time-unit">Days</span>
-                            </div>
-                            <div class="ny-time-box">
-                                <span class="ny-time-num" id="ny-hours">00</span>
-                                <span class="ny-time-unit">Hours</span>
-                            </div>
-                            <div class="ny-time-box">
-                                <span class="ny-time-num" id="ny-mins">00</span>
-                                <span class="ny-time-unit">Mins</span>
-                            </div>
-                            <div class="ny-time-box">
-                                <span class="ny-time-num" id="ny-secs">00</span>
-                                <span class="ny-time-unit">Secs</span>
-                            </div>
-                        </div>
-                        <div class="ny-controls-row">
-                            <button type="button" class="ny-mini-btn" id="ny-launch-btn">Launch Fireworks</button>
-                            <button type="button" class="ny-mini-btn active" id="ny-bg-toggle-btn">Interactive Sky: On</button>
-                        </div>
-                    </div>
                 </div>
 
                 <!-- Right: Santa Claus, Reindeer & Christmas Tree -->
@@ -1657,6 +1658,7 @@
     <header>
         <div class="container">
             <div class="header-logo-wrapper">
+                <!-- Hexagon Gold Emblem Logo -->
                 <svg width="250" height="106" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M140 10 L170 30 L170 65 L140 85 L110 65 L110 30 Z" stroke="url(#goldGradient)" stroke-width="2.5" fill="none" />
                     <path d="M128 38 H152 L128 58 H152" stroke="url(#goldGradient)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
@@ -1770,7 +1772,6 @@
 
     <!-- Main Content -->
     <main class="container">
-        <!-- SEO Regional Description Landing Blocks -->
         <div id="seo-all" class="city-seo-block active-block">
             <h2>Australian Escorts &amp; Escorts Australia Directory — Zelo Escorts</h2>
             <p>Welcome to Zelo Escorts, your independent directory for Australian escorts and escorts Australia across Sydney, Melbourne, Brisbane, Perth, Adelaide, and Tasmania. Connect directly with independent companions via SMS, WhatsApp, or email with flat-rate transparency and zero booking commissions.</p>
@@ -2247,9 +2248,9 @@
         Live Chat With Us
     </a>
 
-    <!-- Interactive Filtering, Holiday Snow, Fireworks, Countdown, Interactive Sky, VIP Carousel & Asset Protection -->
+    <!-- Interactive Filtering, Holiday Snow, Auto-Repeating New Year Fireworks, Countdown, Interactive Sky, VIP Carousel & Asset Protection -->
     <script>
-        // Top-half snow particles
+        // Top-half snow particles (inside Happy Holidays banner)
         (function initHolidaySnow() {
             const layer = document.getElementById('holiday-snow-layer');
             if (!layer) return;
@@ -2268,7 +2269,7 @@
 
         // Live Countdown to 2027 (AEDT / UTC+11)
         (function initNewYearCountdown() {
-            const targetMs = Date.UTC(2026, 11, 31, 13, 0, 0); // Jan 1, 2027 00:00:00 AEDT
+            const targetMs = Date.UTC(2026, 11, 31, 13, 0, 0);
             const dEl = document.getElementById('ny-days');
             const hEl = document.getElementById('ny-hours');
             const mEl = document.getElementById('ny-mins');
@@ -2300,10 +2301,9 @@
             setInterval(tick, 1000);
         })();
 
-        // Fireworks inside the Holiday/2027 Banner + Manual Volley Trigger
-        let triggerFireworksVolley = null;
-        (function initBannerFireworks() {
-            const canvas = document.getElementById('holiday-fireworks-canvas');
+        // Auto-repeating Fireworks inside the separate Happy New Year 2027 band
+        (function initNewYearFireworks() {
+            const canvas = document.getElementById('ny-fireworks-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             const palette = ['#F3E5AB', '#D4AF37', '#7dd3fc', '#ff6b6b', '#52b788', '#ffffff'];
@@ -2320,7 +2320,7 @@
             resize();
             window.addEventListener('resize', resize);
 
-            function burst(x, y, count = 34) {
+            function burst(x, y, count = 36) {
                 const color = palette[Math.floor(Math.random() * palette.length)];
                 for (let i = 0; i < count; i++) {
                     const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
@@ -2330,29 +2330,24 @@
                         vx: Math.cos(angle) * speed,
                         vy: Math.sin(angle) * speed,
                         alpha: 1,
-                        decay: 0.014 + Math.random() * 0.014,
+                        decay: 0.013 + Math.random() * 0.013,
                         radius: 1.5 + Math.random() * 2,
                         color
                     });
                 }
             }
 
-            triggerFireworksVolley = function () {
-                const w = canvas.clientWidth || 900;
-                const h = canvas.clientHeight || 220;
-                burst(w * 0.2, h * 0.35, 38);
-                setTimeout(() => burst(w * 0.5, h * 0.28, 46), 160);
-                setTimeout(() => burst(w * 0.8, h * 0.38, 38), 320);
-            };
-
+            let volleyStep = 0;
             let lastAuto = 0;
             function frame(now) {
                 const w = canvas.clientWidth || 900;
-                const h = canvas.clientHeight || 220;
+                const h = canvas.clientHeight || 190;
                 ctx.clearRect(0, 0, w, h);
 
-                if (now - lastAuto > 1550) {
-                    burst(w * (0.14 + Math.random() * 0.72), h * (0.2 + Math.random() * 0.42), 28);
+                if (now - lastAuto > 1250) {
+                    const positions = [0.18, 0.5, 0.82];
+                    burst(w * positions[volleyStep % positions.length], h * (0.24 + (volleyStep % 2) * 0.16), 34);
+                    volleyStep++;
                     lastAuto = now;
                 }
 
@@ -2377,20 +2372,13 @@
                 requestAnimationFrame(frame);
             }
             requestAnimationFrame(frame);
-
-            const launchBtn = document.getElementById('ny-launch-btn');
-            launchBtn?.addEventListener('click', () => {
-                if (triggerFireworksVolley) triggerFireworksVolley();
-            });
         })();
 
-        // Interactive Ambient Constellation & Sparkle Background (pointer-reactive, click-to-spark)
+        // Always-on Interactive Ambient Constellation & Sparkle Background
         (function initInteractiveBackground() {
             const canvas = document.getElementById('ny-interactive-bg');
-            const toggleBtn = document.getElementById('ny-bg-toggle-btn');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            let enabled = true;
             let width = window.innerWidth;
             let height = window.innerHeight;
             const pointer = { x: width * 0.5, y: height * 0.35, active: false };
@@ -2424,7 +2412,6 @@
             }, { passive: true });
 
             window.addEventListener('click', (e) => {
-                if (!enabled) return;
                 if (e.target.closest('a, button, input, video, .card')) return;
                 for (let i = 0; i < 14; i++) {
                     const a = (Math.PI * 2 * i) / 14;
@@ -2439,18 +2426,7 @@
                 }
             });
 
-            toggleBtn?.addEventListener('click', () => {
-                enabled = !enabled;
-                canvas.style.display = enabled ? 'block' : 'none';
-                toggleBtn.classList.toggle('active', enabled);
-                toggleBtn.textContent = enabled ? 'Interactive Sky: On' : 'Interactive Sky: Off';
-            });
-
             function draw() {
-                if (!enabled) {
-                    requestAnimationFrame(draw);
-                    return;
-                }
                 ctx.clearRect(0, 0, width, height);
 
                 for (let i = 0; i < stars.length; i++) {
@@ -2509,7 +2485,7 @@
             requestAnimationFrame(draw);
         })();
 
-        // VIP Spotlight Auto-Rotating Carousel (Alternating Scarlett Voss & Skye Marie every rotation)
+        // VIP Spotlight Auto-Rotating Carousel
         (function initVipSpotlightCarousel() {
             const profiles = [
                 {
