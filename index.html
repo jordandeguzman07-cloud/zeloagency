@@ -245,7 +245,7 @@
         html {
             scroll-behavior: smooth;
             overflow-x: clip;
-            scroll-padding-top: 132px;
+            scroll-padding-top: 150px;
         }
 
         :root {
@@ -268,13 +268,11 @@
             --font-sans: 'Inter', -apple-system, sans-serif;
         }
 
-        /* Image and Video Protection CSS */
         img, video, .image-placeholder {
             -webkit-user-select: none;
             user-select: none;
         }
 
-        /* Custom Scrollbar for Luxury Feel */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -301,7 +299,6 @@
             max-width: 100%;
         }
 
-        /* Automatic Interactive Background Sky Canvas */
         #ny-interactive-bg {
             position: fixed;
             inset: 0;
@@ -582,7 +579,6 @@
             margin-top: 4px;
         }
 
-        /* Top Right Launch Announcement Banner */
         .launch-banner {
             position: fixed;
             top: 345px;
@@ -617,7 +613,6 @@
             100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
         }
 
-        /* Header & Hero Showroom Entrance */
         header {
             background-color: rgba(9, 9, 9, 0.86);
             color: white;
@@ -644,7 +639,6 @@
             font-family: var(--font-sans);
         }
 
-        /* Frozen City Navigation Filters - Dynamically Offset Below Wrapped Top Bar */
         .filters {
             background: rgba(9, 9, 9, 0.96);
             backdrop-filter: blur(15px);
@@ -711,13 +705,13 @@
             color: var(--bg-obsidian);
         }
 
-        /* Ultra-Slim Compact Client-First Hero */
+        /* Ultra-Slim Compact Client-First Hero with generous top clearance */
         .compact-hero {
             background: linear-gradient(180deg, rgba(17, 17, 17, 0.88) 0%, rgba(9, 9, 9, 0.82) 100%);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 34px 20px 30px;
+            padding: 56px 20px 34px;
             text-align: center;
-            scroll-margin-top: 120px;
+            scroll-margin-top: 150px;
         }
 
         .compact-hero h2 {
@@ -727,6 +721,7 @@
             color: var(--text-main);
             letter-spacing: 0.06em;
             margin-bottom: 8px;
+            line-height: 1.25;
         }
 
         .compact-hero p {
@@ -781,7 +776,6 @@
             transform: translateY(-2px);
         }
 
-        /* VIP Spotlight Carousel */
         .vip-spotlight-section {
             background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), rgba(9, 9, 9, 0.82) 70%);
             padding: 46px 20px 20px;
@@ -1002,7 +996,6 @@
             background: linear-gradient(90deg, #c92a2a, #d4af37);
         }
 
-        /* SEO City Description Blocks */
         .city-seo-block {
             display: none;
             background: rgba(18, 18, 18, 0.78);
@@ -1029,7 +1022,6 @@
             line-height: 1.7;
         }
 
-        /* Profile Grid Section */
         .section-title {
             text-align: center;
             margin: 40px 0 30px;
@@ -1039,7 +1031,7 @@
             letter-spacing: 0.12em;
             color: var(--text-main);
             text-transform: uppercase;
-            scroll-margin-top: 120px;
+            scroll-margin-top: 150px;
         }
 
         .grid {
@@ -1299,7 +1291,6 @@
             font-weight: 500;
         }
 
-        /* Distinct Gold X Follow CTA */
         .x-follow-btn {
             display: inline-flex;
             align-items: center;
@@ -1329,7 +1320,6 @@
             line-height: 1;
         }
 
-        /* Contact Section */
         .contact-section {
             background-color: rgba(9, 9, 9, 0.9);
             color: white;
@@ -1424,7 +1414,6 @@
             font-size: 0.82rem;
         }
 
-        /* Floating Luxury WhatsApp "Live Chat With Us" Widget */
         .zelo-whatsapp-float {
             position: fixed;
             bottom: 24px;
@@ -1500,6 +1489,7 @@
             }
             .vip-center-card { grid-template-columns: 1fr; }
             .vip-center-media { min-height: 280px; }
+            .compact-hero { padding-top: 48px; }
             .compact-hero h2 { font-size: 1.6rem; }
             .ny-countdown-grid { grid-template-columns: repeat(4, minmax(56px, 1fr)); gap: 6px; }
             .zelo-whatsapp-float { right: 16px; bottom: 20px; padding: 10px 16px; font-size: 0.72rem; }
@@ -1507,16 +1497,13 @@
     </style>
 </head>
 <body>
-    <!-- Automatic Interactive Background Sky -->
     <canvas id="ny-interactive-bg" aria-hidden="true"></canvas>
 
-    <!-- Frozen Top Launch Event Link & Product Summary Bar with 37 Spots Scarcity Anchor -->
     <div class="top-launch-bar" id="top-launch-bar">
         🚀 <strong>Zelo Escorts Official Launch &amp; Founding 50 EVENT (37 of 50 spots remaining):</strong> 7-Day Pass ($25 AUD one-off), Standard Listing ($49/mo with 30-day trial), Spotlight Boost ($25 AUD for 7 days per boost add-on), &amp; Premium Banner &amp; VIP ($99/mo with 30-day trial).
         <a href="apply.html">Join the Roster Now ›</a>
     </div>
 
-    <!-- Separate Happy New Year 2027 Section (Above Happy Holidays, Auto-Repeating Fireworks, No Buttons) -->
     <section class="ny-2027-band" aria-label="Happy New Year 2027 celebration">
         <canvas id="ny-fireworks-canvas" aria-hidden="true"></canvas>
         <div class="ny-2027-inner">
@@ -1548,7 +1535,6 @@
         </div>
     </section>
 
-    <!-- Original Happy Holidays Theme Banner (Left Alone) -->
     <section class="holiday-hero-band" aria-label="Happy Holidays seasonal banner">
         <div class="holiday-snow-layer" id="holiday-snow-layer" aria-hidden="true"></div>
         <div class="holiday-scene-inner">
@@ -1651,13 +1637,11 @@
         </div>
     </section>
 
-    <!-- Top Right Launch Announcement Banner -->
     <div class="launch-banner">
         <span class="pulse-dot"></span>
         We are officially open &amp; recruiting Australia wide
     </div>
 
-    <!-- Header / Branding -->
     <header>
         <div class="container">
             <div class="header-logo-wrapper">
@@ -1680,7 +1664,6 @@
         </div>
     </header>
 
-    <!-- Frozen Navigation / Filters -->
     <nav class="filters" id="city-filters-nav">
         <ul class="filter-tabs">
             <li><button class="filter-btn active" onclick="filterCity('all', this)">All Talent</button></li>
@@ -1696,7 +1679,6 @@
         </ul>
     </nav>
 
-    <!-- Ultra-Slim Compact Client-First Hero -->
     <section class="compact-hero" id="hero-overview">
         <div class="container">
             <h2>Australia's Premium Independent Directory — Escorts Australia &amp; Australian Escorts</h2>
@@ -1708,7 +1690,6 @@
         </div>
     </section>
 
-    <!-- Auto-Rotating VIP Spotlight Carousel (Above Welcome Video) -->
     <section class="vip-spotlight-section" aria-label="VIP Spotlight Carousel">
         <div class="vip-spotlight-shell">
             <div class="vip-spotlight-header">
@@ -1750,7 +1731,6 @@
         </div>
     </section>
 
-    <!-- Distinguished Guests Direct HTML5 Video Welcome Section -->
     <section style="background: rgba(9, 9, 9, 0.88); padding: 45px 0; border-bottom: 1px solid var(--border-subtle); text-align: center;">
         <div class="container" style="max-width: 900px; margin: 0 auto;">
             <h3 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--accent); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.1em;">An Exclusive Welcome</h3>
@@ -1772,7 +1752,6 @@
         </div>
     </section>
 
-    <!-- Main Content -->
     <main class="container">
         <div id="seo-all" class="city-seo-block active-block">
             <h2>Australian Escorts &amp; Escorts Australia Directory — Zelo Escorts</h2>
@@ -1975,7 +1954,6 @@
         </div>
     </main>
 
-    <!-- PROVIDER SECTION -->
     <div id="provider-info">
         <section style="background: rgba(17, 17, 17, 0.92); color: #fff; padding: 80px 20px; text-align: center; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid #222;">
           <div style="max-width: 900px; margin: 0 auto;">
@@ -2088,7 +2066,6 @@
         </section>
     </div>
 
-    <!-- Roster Pricing Slots -->
     <section style="background: rgba(9, 9, 9, 0.92); padding: 90px 0;">
         <div class="container">
             <h2 style="text-align: center; margin-bottom: 12px; color: var(--text-main); font-family: var(--font-serif); font-size: 2.5rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em;">Join Our Premium Roster</h2>
@@ -2161,7 +2138,6 @@
         </div>
     </section>
 
-    <!-- Booking / Contact Block -->
     <section class="contact-section">
         <div class="container">
             <h2>Connect With Zelo Escorts</h2>
@@ -2180,7 +2156,6 @@
         </div>
     </section>
 
-    <!-- National Geo-Targeted SEO Hub -->
     <section style="background: rgba(6, 6, 6, 0.94); color: var(--text-muted); padding: 60px 20px; font-family: var(--font-sans); font-size: 0.85rem; border-top: 1px solid var(--border-subtle); line-height: 1.8; width: 100%;">
         <div style="max-width: 1340px; margin: 0 auto; text-align: left;">
             <h4 style="color: var(--accent); margin-bottom: 15px; font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-sans);">Zelo Escorts National Coverage Hub — Escorts Australia</h4>
@@ -2219,7 +2194,6 @@
         </div>
     </section>
 
-    <!-- Official Business & Advertisement Footer Hub -->
     <footer style="background: var(--bg-obsidian); color: #ffffff; padding: 60px 20px; text-align: center; border-top: 1px solid var(--accent); width: 100%;">
         <div style="max-width: 1340px; margin: 0 auto;">
             <h3 style="color: var(--accent); margin-bottom: 15px; font-size: 1.6rem; font-family: var(--font-serif); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;">Zelo Escorts Corporate Hub</h3>
@@ -2244,15 +2218,12 @@
         </div>
     </footer>
 
-    <!-- Floating Luxury WhatsApp "Live Chat With Us" Widget -->
     <a href="https://wa.me/61406133210" target="_blank" rel="noopener" class="zelo-whatsapp-float">
         <svg class="zelo-whatsapp-icon" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
         Live Chat With Us
     </a>
 
-    <!-- Sticky Offset Sync, Filtering, Holiday Snow, Auto-Repeating New Year Fireworks, Countdown, Interactive Sky, VIP Carousel & Asset Protection -->
     <script>
-        // Keep sticky filters below wrapped top launch bar and sync scroll padding
         (function syncStickyOffsets() {
             const bar = document.getElementById('top-launch-bar');
             const nav = document.getElementById('city-filters-nav');
@@ -2262,7 +2233,7 @@
                 const barH = Math.ceil(bar.getBoundingClientRect().height) || 58;
                 document.documentElement.style.setProperty('--top-bar-h', `${barH}px`);
                 const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 56;
-                document.documentElement.style.scrollPaddingTop = `${barH + navH + 14}px`;
+                document.documentElement.style.scrollPaddingTop = `${barH + navH + 28}px`;
             }
 
             updateOffsets();
@@ -2272,7 +2243,6 @@
             }
         })();
 
-        // Top-half snow particles (inside Happy Holidays banner)
         (function initHolidaySnow() {
             const layer = document.getElementById('holiday-snow-layer');
             if (!layer) return;
@@ -2289,7 +2259,6 @@
             }
         })();
 
-        // Live Countdown to 2027 (AEDT / UTC+11)
         (function initNewYearCountdown() {
             const targetMs = Date.UTC(2026, 11, 31, 13, 0, 0);
             const dEl = document.getElementById('ny-days');
@@ -2323,7 +2292,6 @@
             setInterval(tick, 1000);
         })();
 
-        // Auto-repeating Fireworks inside the separate Happy New Year 2027 band
         (function initNewYearFireworks() {
             const canvas = document.getElementById('ny-fireworks-canvas');
             if (!canvas) return;
@@ -2396,7 +2364,6 @@
             requestAnimationFrame(frame);
         })();
 
-        // Always-on Interactive Ambient Constellation & Sparkle Background
         (function initInteractiveBackground() {
             const canvas = document.getElementById('ny-interactive-bg');
             if (!canvas) return;
@@ -2507,7 +2474,6 @@
             requestAnimationFrame(draw);
         })();
 
-        // VIP Spotlight Auto-Rotating Carousel
         (function initVipSpotlightCarousel() {
             const profiles = [
                 {
@@ -2715,7 +2681,6 @@
         });
     </script>
 
-    <!-- Start of Tawk.to Live Chat -->
     <script type="text/javascript">
     var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
     Tawk_API.customStyle = {
@@ -2733,6 +2698,5 @@
       s0.parentNode.insertBefore(s1, s0);
     })();
     </script>
-    <!-- End of Tawk.to Live Chat -->
 </body>
 </html>
