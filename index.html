@@ -245,7 +245,7 @@
         html {
             scroll-behavior: smooth;
             overflow-x: clip;
-            scroll-padding-top: 150px;
+            scroll-padding-top: 132px;
         }
 
         :root {
@@ -617,7 +617,7 @@
             background-color: rgba(9, 9, 9, 0.86);
             color: white;
             text-align: center;
-            padding: 26px 0 20px;
+            padding: 20px 0 14px;
             border-bottom: 1px solid var(--border-subtle);
             background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 60%);
         }
@@ -643,7 +643,8 @@
             background: rgba(9, 9, 9, 0.96);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 12px 0;
+            padding: 10px 0;
+            margin-top: 0;
             position: sticky;
             top: var(--top-bar-h, 58px);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
@@ -705,13 +706,12 @@
             color: var(--bg-obsidian);
         }
 
-        /* Ultra-Slim Compact Client-First Hero with generous top clearance */
         .compact-hero {
             background: linear-gradient(180deg, rgba(17, 17, 17, 0.88) 0%, rgba(9, 9, 9, 0.82) 100%);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 56px 20px 34px;
+            padding: 32px 20px 28px;
             text-align: center;
-            scroll-margin-top: 150px;
+            scroll-margin-top: 130px;
         }
 
         .compact-hero h2 {
@@ -1031,7 +1031,7 @@
             letter-spacing: 0.12em;
             color: var(--text-main);
             text-transform: uppercase;
-            scroll-margin-top: 150px;
+            scroll-margin-top: 130px;
         }
 
         .grid {
@@ -1489,7 +1489,7 @@
             }
             .vip-center-card { grid-template-columns: 1fr; }
             .vip-center-media { min-height: 280px; }
-            .compact-hero { padding-top: 48px; }
+            .compact-hero { padding-top: 28px; }
             .compact-hero h2 { font-size: 1.6rem; }
             .ny-countdown-grid { grid-template-columns: repeat(4, minmax(56px, 1fr)); gap: 6px; }
             .zelo-whatsapp-float { right: 16px; bottom: 20px; padding: 10px 16px; font-size: 0.72rem; }
@@ -2233,7 +2233,7 @@
                 const barH = Math.ceil(bar.getBoundingClientRect().height) || 58;
                 document.documentElement.style.setProperty('--top-bar-h', `${barH}px`);
                 const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 56;
-                document.documentElement.style.scrollPaddingTop = `${barH + navH + 28}px`;
+                document.documentElement.style.scrollPaddingTop = `${barH + navH + 20}px`;
             }
 
             updateOffsets();
