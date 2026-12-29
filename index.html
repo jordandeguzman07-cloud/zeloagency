@@ -236,7 +236,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         /* Base Reset & Variables: Obsidian & Champagne Gold Theme */
-- {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -299,6 +299,37 @@
             max-width: 100%;
         }
 
+        /* Interactive Ambient Constellation / Sparkle Background Canvas */
+        #ny-interactive-bg {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.72;
+        }
+
+        /* Keep page content cleanly layered above ambient background */
+        .top-launch-bar,
+        .holiday-hero-band,
+        .launch-banner,
+        header,
+        nav.filters,
+        .compact-hero,
+        .vip-spotlight-section,
+        section,
+        main,
+        footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .top-launch-bar { z-index: 1002; }
+        nav.filters { z-index: 1001; }
+        .launch-banner { z-index: 9999; }
+        .zelo-whatsapp-float { z-index: 99999; }
+
         section, main, header, nav, footer {
             max-width: 100%;
         }
@@ -314,7 +345,6 @@
         .top-launch-bar {
             position: sticky;
             top: 0;
-            z-index: 1002;
             background: linear-gradient(90deg, #000000, #141414, #000000);
             color: var(--accent-light);
             text-align: center;
@@ -333,23 +363,33 @@
             font-weight: 500;
         }
 
-        /* Top Half Holiday Theme Banner */
+        /* Top Half Holiday Theme Banner + Layered 2027 New Year Celebration */
         .holiday-hero-band {
             position: relative;
             overflow: hidden;
             background:
-                radial-gradient(circle at 18% 20%, rgba(201, 42, 42, 0.22), transparent 45%),
-                radial-gradient(circle at 82% 20%, rgba(43, 138, 62, 0.22), transparent 45%),
-                linear-gradient(180deg, #131917 0%, #0d1110 55%, #090909 100%);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-            padding: 26px 16px 32px;
+                radial-gradient(circle at 15% 18%, rgba(201, 42, 42, 0.24), transparent 44%),
+                radial-gradient(circle at 85% 18%, rgba(43, 138, 62, 0.24), transparent 44%),
+                radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.22), transparent 58%),
+                linear-gradient(180deg, #11161f 0%, #0d1218 55%, #090909 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.42);
+            padding: 26px 16px 34px;
+        }
+
+        #holiday-fireworks-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
         }
 
         .holiday-snow-layer {
             position: absolute;
             inset: 0;
             pointer-events: none;
-            z-index: 1;
+            z-index: 2;
             overflow: hidden;
         }
 
@@ -371,8 +411,8 @@
 
         .holiday-scene-inner {
             position: relative;
-            z-index: 2;
-            max-width: 1180px;
+            z-index: 3;
+            max-width: 1220px;
             margin: 0 auto;
         }
 
@@ -382,8 +422,8 @@
             align-items: center;
             gap: 10px;
             padding-bottom: 12px;
-            margin-bottom: 10px;
-            border-bottom: 1px dashed rgba(243, 229, 171, 0.25);
+            margin-bottom: 12px;
+            border-bottom: 1px dashed rgba(243, 229, 171, 0.28);
         }
 
         .holiday-bulb {
@@ -404,7 +444,7 @@
 
         .holiday-stage {
             display: grid;
-            grid-template-columns: 1fr auto 1fr;
+            grid-template-columns: 1fr minmax(340px, auto) 1fr;
             align-items: center;
             gap: 18px;
         }
@@ -413,49 +453,140 @@
             display: flex;
             align-items: flex-end;
             justify-content: center;
-            gap: 16px;
+            gap: 14px;
         }
 
         .holiday-sign {
-            background: linear-gradient(135deg, rgba(139, 24, 24, 0.92), rgba(28, 77, 45, 0.92));
+            background: linear-gradient(135deg, rgba(120, 20, 26, 0.92), rgba(16, 24, 38, 0.94) 55%, rgba(26, 72, 46, 0.92));
             border: 1.5px solid var(--accent);
-            border-radius: 6px;
-            padding: 14px 28px;
+            border-radius: 10px;
+            padding: 16px 28px 18px;
             text-align: center;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 24px rgba(212, 175, 55, 0.25);
-        }
-
-        .holiday-sign-eyebrow {
-            font-size: 0.68rem;
-            letter-spacing: 0.24em;
-            text-transform: uppercase;
-            color: var(--accent-light);
-            font-weight: 600;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 28px rgba(212, 175, 55, 0.28);
         }
 
         .holiday-sign-title {
             font-family: var(--font-serif);
-            font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+            font-size: clamp(1.55rem, 2.8vw, 2.25rem);
             font-weight: 600;
             color: #ffffff;
             line-height: 1.1;
             letter-spacing: 0.06em;
-            margin-top: 2px;
         }
 
         .holiday-sign-sub {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: #f3e5ab;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.09em;
             margin-top: 4px;
+        }
+
+        /* Layered 2027 New Year Showcase inside the Holiday Banner */
+        .ny-2027-overlay {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(243, 229, 171, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ny-2027-badge {
+            font-family: var(--font-serif);
+            font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #fff3c4, #d4af37, #7dd3fc, #fff3c4);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: nyGoldShift 4.5s linear infinite;
+            filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.45));
+        }
+
+        @keyframes nyGoldShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        .ny-countdown-label {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #e2e8f0;
+        }
+
+        .ny-countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(64px, 1fr));
+            gap: 8px;
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .ny-time-box {
+            background: rgba(9, 12, 18, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 6px;
+            padding: 6px 8px;
+            box-shadow: inset 0 0 12px rgba(212, 175, 55, 0.14);
+        }
+
+        .ny-time-num {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.45rem;
+            font-weight: 600;
+            line-height: 1.05;
+            color: var(--accent-light);
+        }
+
+        .ny-time-unit {
+            display: block;
+            font-size: 0.62rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
+        .ny-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .ny-mini-btn {
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(243, 229, 171, 0.55);
+            color: var(--accent-light);
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ny-mini-btn:hover,
+        .ny-mini-btn.active {
+            background: var(--accent);
+            color: #090909;
+            border-color: var(--accent);
+            font-weight: 600;
         }
 
         /* Top Right Launch Announcement Banner */
         .launch-banner {
             position: fixed;
-            top: 240px;
+            top: 270px;
             right: 20px;
-            z-index: 9999;
             background: rgba(15, 15, 15, 0.92);
             backdrop-filter: blur(12px);
             border: 1px solid var(--accent);
@@ -488,12 +619,12 @@
 
         /* Header & Hero Showroom Entrance (Tightened) */
         header {
-            background-color: var(--bg-obsidian);
+            background-color: rgba(9, 9, 9, 0.86);
             color: white;
             text-align: center;
             padding: 26px 0 20px;
             border-bottom: 1px solid var(--border-subtle);
-            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.04) 0%, transparent 60%);
+            background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 60%);
         }
 
         .header-logo-wrapper {
@@ -515,13 +646,12 @@
 
         /* Frozen City Navigation Filters - Perfectly Balanced Single Line */
         .filters {
-            background: rgba(9, 9, 9, 0.95);
+            background: rgba(9, 9, 9, 0.94);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border-subtle);
             padding: 14px 0;
             position: sticky;
             top: 58px;
-            z-index: 1001;
         }
 
         .filter-tabs {
@@ -582,7 +712,7 @@
 
         /* Ultra-Slim Compact Client-First Hero */
         .compact-hero {
-            background: linear-gradient(180deg, #111111 0%, #090909 100%);
+            background: linear-gradient(180deg, rgba(17, 17, 17, 0.88) 0%, rgba(9, 9, 9, 0.82) 100%);
             border-bottom: 1px solid var(--border-subtle);
             padding: 30px 20px;
             text-align: center;
@@ -651,7 +781,7 @@
 
         /* VIP Spotlight Carousel (Mystique-Inspired Auto-Rotating Stage) */
         .vip-spotlight-section {
-            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), #090909 70%);
+            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12), rgba(9, 9, 9, 0.82) 70%);
             padding: 46px 20px 20px;
             text-align: center;
         }
@@ -677,11 +807,6 @@
             font-weight: 700;
             letter-spacing: 0.18em;
             text-transform: uppercase;
-        }
-
-        .vip-spotlight-sub {
-            color: var(--text-muted);
-            font-size: 0.84rem;
         }
 
         .vip-carousel-stage {
@@ -878,7 +1003,7 @@
         /* SEO City Description Blocks */
         .city-seo-block {
             display: none;
-            background: rgba(18, 18, 18, 0.7);
+            background: rgba(18, 18, 18, 0.78);
             border: 1px solid var(--border-subtle);
             padding: 25px 30px;
             margin-top: 30px;
@@ -1203,12 +1328,12 @@
 
         /* Contact Section */
         .contact-section {
-            background-color: var(--bg-obsidian);
+            background-color: rgba(9, 9, 9, 0.9);
             color: white;
             padding: 80px 0;
             text-align: center;
             border-top: 1px solid var(--border-subtle);
-            background-image: radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+            background-image: radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
         }
 
         .contact-section h2 {
@@ -1301,7 +1426,6 @@
             position: fixed;
             bottom: 24px;
             right: 24px;
-            z-index: 99999;
             background: rgba(18, 18, 18, 0.95);
             backdrop-filter: blur(12px);
             border: 1px solid var(--accent, #D4AF37);
@@ -1374,11 +1498,14 @@
             .vip-center-card { grid-template-columns: 1fr; }
             .vip-center-media { min-height: 280px; }
             .compact-hero h2 { font-size: 1.6rem; }
+            .ny-countdown-grid { grid-template-columns: repeat(4, minmax(56px, 1fr)); gap: 6px; }
             .zelo-whatsapp-float { right: 16px; bottom: 20px; padding: 10px 16px; font-size: 0.72rem; }
         }
     </style>
 </head>
 <body>
+    <!-- Interactive Ambient Constellation & Gold Sparkle Background -->
+    <canvas id="ny-interactive-bg" aria-hidden="true"></canvas>
 
     <!-- Frozen Top Launch Event Link & Product Summary Bar with 37 Spots Scarcity Anchor -->
     <div class="top-launch-bar">
@@ -1386,8 +1513,9 @@
         <a href="apply.html">Join the Roster Now ›</a>
     </div>
 
-    <!-- Top Half Holiday Theme Banner: Snowmen, Christmas Trees, Santa Claus & Happy Holidays Sign -->
-    <section class="holiday-hero-band" aria-label="Happy Holidays seasonal banner">
+    <!-- Top Half Holiday Theme Banner + Layered Happy New Year 2027 Celebration -->
+    <section class="holiday-hero-band" aria-label="Happy Holidays and Happy New Year 2027 banner">
+        <canvas id="holiday-fireworks-canvas" aria-hidden="true"></canvas>
         <div class="holiday-snow-layer" id="holiday-snow-layer" aria-hidden="true"></div>
         <div class="holiday-scene-inner">
             <div class="holiday-lights-row" aria-hidden="true">
@@ -1431,58 +1559,65 @@
                     </svg>
                 </div>
 
-                <!-- Center: Happy Holidays Sign -->
+                <!-- Center: Happy Holidays + Happy New Year 2027 & AEDT Countdown -->
                 <div class="holiday-sign">
                     <div class="holiday-sign-title">Happy Holidays</div>
                     <div class="holiday-sign-sub">Wishing Our Guests &amp; Zelo Family a Merry Christmas and Warm Festive Season</div>
+
+                    <div class="ny-2027-overlay">
+                        <div class="ny-2027-badge">✦ Happy New Year 2027 ✦</div>
+                        <div class="ny-countdown-label" id="ny-countdown-label">Countdown to 2027 (AEDT)</div>
+                        <div class="ny-countdown-grid" role="timer" aria-live="polite">
+                            <div class="ny-time-box">
+                                <span class="ny-time-num" id="ny-days">00</span>
+                                <span class="ny-time-unit">Days</span>
+                            </div>
+                            <div class="ny-time-box">
+                                <span class="ny-time-num" id="ny-hours">00</span>
+                                <span class="ny-time-unit">Hours</span>
+                            </div>
+                            <div class="ny-time-box">
+                                <span class="ny-time-num" id="ny-mins">00</span>
+                                <span class="ny-time-unit">Mins</span>
+                            </div>
+                            <div class="ny-time-box">
+                                <span class="ny-time-num" id="ny-secs">00</span>
+                                <span class="ny-time-unit">Secs</span>
+                            </div>
+                        </div>
+                        <div class="ny-controls-row">
+                            <button type="button" class="ny-mini-btn" id="ny-launch-btn">Launch Fireworks</button>
+                            <button type="button" class="ny-mini-btn active" id="ny-bg-toggle-btn">Interactive Sky: On</button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Right: Santa Claus, Reindeer & Christmas Tree -->
                 <div class="holiday-characters" aria-hidden="true">
                     <svg width="96" height="114" viewBox="0 0 110 132" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Waving Arm -->
                         <path d="M27 76 C12 67, 10 47, 21 38 C28 33, 36 39, 34 48 L30 61 L39 68 Z" fill="#d92626" stroke="#181818" stroke-width="3.2" stroke-linejoin="round"/>
                         <circle cx="24" cy="40" r="9.5" fill="#4d3224" stroke="#181818" stroke-width="3"/>
-
-                        <!-- Coat Body -->
                         <path d="M28 66 C28 58, 76 58, 78 68 L84 110 C84 114, 24 114, 24 110 Z" fill="#d92626" stroke="#181818" stroke-width="3.2" stroke-linejoin="round"/>
-                        <!-- White Coat Trim -->
                         <path d="M47 64 L54 111 L61 111 L58 64 Z" fill="#ffffff" stroke="#181818" stroke-width="2.4"/>
                         <path d="M24 103 L84 103 L84 112 L24 112 Z" fill="#ffffff" stroke="#181818" stroke-width="2.6"/>
-
-                        <!-- Left Hand on Hip -->
                         <path d="M74 74 C87 79, 86 95, 72 96 L63 93 L67 82 Z" fill="#d92626" stroke="#181818" stroke-width="3"/>
                         <circle cx="67" cy="91" r="8.5" fill="#4d3224" stroke="#181818" stroke-width="3"/>
-
-                        <!-- Belt & Gold Buckle -->
                         <rect x="26" y="85" width="56" height="12" rx="2" fill="#1e2229" stroke="#181818" stroke-width="2.6"/>
                         <rect x="46" y="83" width="16" height="16" rx="2.5" fill="#f5b700" stroke="#181818" stroke-width="2.6"/>
                         <rect x="50.5" y="87.5" width="7" height="7" rx="1" fill="#1e2229"/>
-
-                        <!-- Boots -->
                         <rect x="33" y="111" width="15" height="13" rx="5" fill="#1e2229" stroke="#181818" stroke-width="2.8"/>
                         <rect x="60" y="111" width="15" height="13" rx="5" fill="#1e2229" stroke="#181818" stroke-width="2.8"/>
-
-                        <!-- Curly Beard -->
                         <path d="M31 58 C24 68, 28 84, 42 87 C49 89, 59 89, 66 84 C78 77, 80 63, 73 54 Z" fill="#ffffff" stroke="#181818" stroke-width="3" stroke-linejoin="round"/>
-
-                        <!-- Head & Rosy Cheeks -->
                         <circle cx="54" cy="49" r="19" fill="#f7c7a3" stroke="#181818" stroke-width="3.2"/>
                         <circle cx="33" cy="51" r="5" fill="#f7c7a3" stroke="#181818" stroke-width="2.6"/>
                         <circle cx="75" cy="51" r="5" fill="#f7c7a3" stroke="#181818" stroke-width="2.6"/>
                         <ellipse cx="40" cy="54" rx="4.8" ry="2.8" fill="#ff8fa3" opacity="0.75"/>
                         <ellipse cx="68" cy="54" rx="4.8" ry="2.8" fill="#ff8fa3" opacity="0.75"/>
-
-                        <!-- Happy Eyes, Nose & Smile -->
                         <path d="M43 47 Q46.5 43 50 47" stroke="#181818" stroke-width="2.6" stroke-linecap="round"/>
                         <path d="M58 47 Q61.5 43 65 47" stroke="#181818" stroke-width="2.6" stroke-linecap="round"/>
                         <circle cx="54" cy="53" r="4" fill="#e59872" stroke="#181818" stroke-width="2"/>
                         <path d="M46 66 Q54 78 62 66 Z" fill="#7a1c24" stroke="#181818" stroke-width="2.2"/>
-
-                        <!-- Mustache -->
                         <path d="M54 58 C46 55, 37 59, 39 66 C43 70, 50 67, 54 62 C58 67, 65 70, 69 66 C71 59, 62 55, 54 58 Z" fill="#ffffff" stroke="#181818" stroke-width="2.6" stroke-linejoin="round"/>
-
-                        <!-- Santa Hat -->
                         <path d="M31 38 C32 13, 68 8, 88 26 C77 25, 67 28, 63 39 Z" fill="#d92626" stroke="#181818" stroke-width="3.2" stroke-linejoin="round"/>
                         <rect x="28" y="33" width="52" height="12" rx="6" fill="#ffffff" stroke="#181818" stroke-width="3"/>
                         <circle cx="90" cy="27" r="8.5" fill="#ffffff" stroke="#181818" stroke-width="3"/>
@@ -1522,21 +1657,11 @@
     <header>
         <div class="container">
             <div class="header-logo-wrapper">
-                <!-- Hexagon Gold Emblem Logo -->
                 <svg width="250" height="106" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Outer Hexagon Crest -->
                     <path d="M140 10 L170 30 L170 65 L140 85 L110 65 L110 30 Z" stroke="url(#goldGradient)" stroke-width="2.5" fill="none" />
-                    
-                    <!-- Monogram Z -->
                     <path d="M128 38 H152 L128 58 H152" stroke="url(#goldGradient)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                    
-                    <!-- Diamond Accent -->
                     <polygon points="140,20 144,24 140,28 136,24" fill="#D4AF37" />
-                    
-                    <!-- Subtitle -->
                     <text x="140" y="105" fill="#D4AF37" font-family="'Inter', sans-serif" font-size="10" font-weight="600" letter-spacing="4" text-anchor="middle">EXCLUSIVE TALENT</text>
-                    
-                    <!-- Gold Gradient Definition -->
                     <defs>
                         <linearGradient id="goldGradient" x1="110" y1="10" x2="170" y2="85" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="#F3E5AB"/>
@@ -1622,12 +1747,11 @@
     </section>
 
     <!-- Distinguished Guests Direct HTML5 Video Welcome Section -->
-    <section style="background: var(--bg-obsidian); padding: 45px 0; border-bottom: 1px solid var(--border-subtle); text-align: center;">
+    <section style="background: rgba(9, 9, 9, 0.88); padding: 45px 0; border-bottom: 1px solid var(--border-subtle); text-align: center;">
         <div class="container" style="max-width: 900px; margin: 0 auto;">
             <h3 style="font-family: var(--font-serif); font-size: 2.2rem; color: var(--accent); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.1em;">An Exclusive Welcome</h3>
             <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 22px; letter-spacing: 0.2em; text-transform: uppercase;">For Our Distinguished Guests</p>
             
-            <!-- Direct HTML5 Video Player Container with Controls for Volume/Sound -->
             <div style="position: relative; width: 100%; max-width: 900px; margin: 0 auto 22px; border-radius: 4px; overflow: hidden; border: 1.5px solid var(--accent); box-shadow: 0 0 40px rgba(212, 175, 55, 0.25); background: #000;">
                 <video id="welcome-video" width="100%" height="auto" controls loop playsinline preload="metadata" style="display: block; width: 100%; height: auto;">
                     <source src="https://pub-1e6f1f3520be42f591171a770f7ba685.r2.dev/zelo-welcome..mp4" type="video/mp4">
@@ -1635,7 +1759,6 @@
                 </video>
             </div>
 
-            <!-- Welcome Subtext & Copy -->
             <p style="color: var(--text-main); font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; letter-spacing: 0.08em; margin-bottom: 10px;">
                 Discover Australia's Finest Independent Companions.
             </p>
@@ -1680,7 +1803,6 @@
         <h2 id="featured-profiles" class="section-title">Featured Portfolios</h2>
         
         <div class="grid" id="talent-grid">
-            <!-- Row 1, Slot 1: Susanna (Premium Elite VIP Showcase) -->
             <a href="profile.html?name=susanna" class="card-link talent-card" data-city="sydney">
                 <div class="card" style="border: 2px solid #d4af37 !important; box-shadow: 0 0 30px rgba(212, 175, 55, 0.45), inset 0 0 15px rgba(212, 175, 55, 0.25) !important; animation: shimmerGlow 3s infinite ease-in-out; background: var(--bg-card);">
                     <span class="badge danger-vip">👑 Premium Elite VIP</span>
@@ -1692,7 +1814,6 @@
                 </div>
             </a>
 
-            <!-- Row 1, Slot 2: Scarlett Voss -->
             <a href="scarlett-voss.html" class="card-link talent-card" data-city="brisbane">
                 <div class="card" style="border: 2px solid #d4af37 !important; box-shadow: 0 0 30px rgba(212, 175, 55, 0.45), inset 0 0 15px rgba(212, 175, 55, 0.25) !important; animation: shimmerGlow 3s infinite ease-in-out; background: var(--bg-card);">
                     <span class="badge danger-vip">👑 Premium Elite VIP</span>
@@ -1705,7 +1826,6 @@
                 </div>
             </a>
 
-            <!-- Row 1, Slot 3: Skye Marie (Premium Elite VIP) -->
             <a href="skye-marie.html" class="card-link talent-card" data-city="sydney">
                 <div class="card skye-card" style="border: 2px solid #d4af37 !important; box-shadow: 0 0 30px rgba(212, 175, 55, 0.45), inset 0 0 15px rgba(212, 175, 55, 0.25) !important; animation: shimmerGlow 3s infinite ease-in-out; background: var(--bg-card);">
                     <span class="badge danger-vip">👑 Premium Elite VIP</span>
@@ -1718,7 +1838,6 @@
                 </div>
             </a>
 
-            <!-- Row 2, Slot 1: Olivia -->
             <a href="olivia.html" class="card-link talent-card" data-city="brisbane">
                 <div class="card">
                     <span class="badge active">Available</span>
@@ -1731,7 +1850,6 @@
                 </div>
             </a>
 
-            <!-- Row 2, Slot 2: Natalia -->
             <a href="natalia.html" class="card-link talent-card" data-city="melbourne">
                 <div class="card">
                     <span class="badge active">Available</span>
@@ -1744,7 +1862,6 @@
                 </div>
             </a>
 
-            <!-- Row 2, Slot 3: Bree Carter -->
             <a href="bree-carter.html" class="card-link talent-card" data-city="perth">
                 <div class="card">
                     <span class="badge active">Available</span>
@@ -1757,7 +1874,6 @@
                 </div>
             </a>
 
-            <!-- Row 3, Slot 1: Effie -->
             <a href="effie.html" class="card-link talent-card" data-city="sydney">
                 <div class="card">
                     <span class="badge active">Available</span>
@@ -1770,7 +1886,6 @@
                 </div>
             </a>
 
-            <!-- Row 3, Slot 2: Chloe Star -->
             <a href="chloe.html" class="card-link talent-card" data-city="sydney">
                 <div class="card">
                     <span class="badge active">Available</span>
@@ -1783,7 +1898,6 @@
                 </div>
             </a>
 
-            <!-- Row 3, Slot 3: SiennaBabe -->
             <a href="siennababe.html" class="card-link talent-card" data-city="tasmania">
                 <div class="card">
                     <span class="badge active">Available</span>
@@ -1796,7 +1910,6 @@
                 </div>
             </a>
 
-            <!-- Row 4, Slot 1: Imogen -->
             <a href="imogen.html" class="card-link talent-card" data-city="perth">
                 <div class="card">
                     <span class="badge active">Available</span>
@@ -1809,7 +1922,6 @@
                 </div>
             </a>
 
-            <!-- Row 4, Slot 2: Willow Grace -->
             <a href="willow-grace.html" class="card-link talent-card" data-city="perth">
                 <div class="card">
                     <span class="badge active">Available</span>
@@ -1822,7 +1934,6 @@
                 </div>
             </a>
 
-            <!-- Row 4, Slot 3: Alli Spin -->
             <a href="alli-spin.html" class="card-link talent-card" data-city="brisbane melbourne">
                 <div class="card">
                     <span class="badge active">Available</span>
@@ -1841,7 +1952,6 @@
                 </div>
             </a>
 
-            <!-- Row 5, Slot 1: Alyx Star -->
             <a href="alyx-star.html" class="card-link talent-card" data-city="sydney melbourne">
                 <div class="card">
                     <span class="badge active">Available</span>
@@ -1862,12 +1972,9 @@
         </div>
     </main>
 
-    <!-- ========================================================================= -->
-    <!-- PROVIDER SECTION: TRUST, BENEFITS, HOW IT WORKS & FOUNDER STORY           -->
-    <!-- ========================================================================= -->
+    <!-- PROVIDER SECTION -->
     <div id="provider-info">
-        <!-- PROVIDER HERO & REAL PROOF TRUST GRID -->
-        <section style="background: #111; color: #fff; padding: 80px 20px; text-align: center; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid #222;">
+        <section style="background: rgba(17, 17, 17, 0.92); color: #fff; padding: 80px 20px; text-align: center; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid #222;">
           <div style="max-width: 900px; margin: 0 auto;">
             <span style="color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; display: block; margin-bottom: 12px;">For Independent Providers</span>
             <h2 style="font-family: var(--font-serif); font-size: 2.8rem; font-weight: 400; margin-bottom: 20px; letter-spacing: 0.04em; line-height: 1.2;">
@@ -1878,7 +1985,6 @@
               Zelo Escorts was created as a transparent alternative to commission-based directories for Australian escorts and independent providers. Keep 100% of your earnings, maintain direct client communication, and advertise through simple flat-rate pricing.
             </p>
 
-            <!-- Primary Action CTA & Micro-copy -->
             <div style="margin-bottom: 45px;">
               <a href="apply.html" style="display: inline-block; background: #d4af37; color: #000; font-size: 1.1rem; font-weight: 700; padding: 16px 36px; border-radius: 6px; text-decoration: none; box-shadow: 0 4px 20px rgba(212,175,55,0.3);">
                 Apply For Listing &rarr;
@@ -1888,53 +1994,41 @@
               </div>
             </div>
 
-            <!-- Enhanced Trust Checkmarks Grid with Real Proof -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; text-align: left; background: #181818; padding: 30px; border-radius: 8px; border: 1px solid #2a2a2a;">
-              
               <div style="background: #111; padding: 18px; border-radius: 6px; border: 1px solid #222;">
                 <div style="font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 6px;">✅ Keep 100% of Your Earnings</div>
                 <div style="font-size: 0.88rem; color: #888; line-height: 1.5;">Zero agency cuts, middleman fees, or hidden percentages taken from your bookings.</div>
               </div>
-
               <div style="background: #111; padding: 18px; border-radius: 6px; border: 1px solid #222;">
                 <div style="font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 6px;">✅ Direct Client Communication</div>
                 <div style="font-size: 0.88rem; color: #888; line-height: 1.5;">Enquiries go straight to your phone or email. No agency dispatchers in the middle.</div>
               </div>
-
               <div style="background: #111; padding: 18px; border-radius: 6px; border: 1px solid #222;">
                 <div style="font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 6px;">✅ No Booking Commissions</div>
                 <div style="font-size: 0.88rem; color: #888; line-height: 1.5;">You control your schedule, rates, and bookings entirely independently.</div>
               </div>
-
               <div style="background: #111; padding: 18px; border-radius: 6px; border: 1px solid #222;">
                 <div style="font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 6px;">✅ Flat Monthly Pricing</div>
                 <div style="font-size: 0.88rem; color: #888; line-height: 1.5;">Predictable, transparent advertising costs with zero unexpected overhead.</div>
               </div>
-
               <div style="background: #111; padding: 18px; border-radius: 6px; border: 1px solid #222;">
                 <div style="font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 6px;">✅ Australia-Wide Exposure</div>
                 <div style="font-size: 0.88rem; color: #888; line-height: 1.5;">Targeted local landing pages indexing across Sydney, Melbourne, Brisbane, and beyond.</div>
               </div>
-
               <div style="background: #111; padding: 18px; border-radius: 6px; border: 1px solid #222;">
                 <div style="font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 6px;">✅ Secure Cloudflare-Powered Application</div>
-                <div style="font-size: 1.5rem; display: none;"></div>
                 <div style="font-size: 0.88rem; color: #888; line-height: 1.5;">Encrypted submissions, immutable R2 JSON data backups, and instant email receipts.</div>
               </div>
-
               <div style="background: #111; padding: 18px; border-radius: 6px; border: 1px solid #222;">
                 <div style="font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 6px;">✅ 24/7 Concierge for Premium Clients</div>
                 <div style="font-size: 0.88rem; color: #888; line-height: 1.5;">Dedicated round-the-clock support for profile updates, media refreshes, and priority listing assistance.</div>
               </div>
-
               <div style="background: #111; padding: 18px; border-radius: 6px; border: 1px solid #222;">
                 <div style="font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 6px;">✅ 100% Authenticity</div>
                 <div style="font-size: 0.88rem; color: #888; line-height: 1.5;">No fake profiles allowed for a genuine experience across every listing on the roster.</div>
               </div>
-
             </div>
 
-            <!-- Highlighted Fake Profile Reporting Notice Underneath -->
             <div style="margin-top: 22px; background: rgba(212, 175, 55, 0.08); border: 1px solid var(--accent); border-radius: 8px; padding: 20px 24px; text-align: center; box-shadow: 0 0 25px rgba(212, 175, 55, 0.14);">
               <div style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px;">⚠️ Important</div>
               <p style="font-size: 0.98rem; color: #ffffff; line-height: 1.6; margin: 0;">
@@ -1944,8 +2038,7 @@
           </div>
         </section>
 
-        <!-- HOW ZELO WORKS SECTION -->
-        <section style="background: #141414; color: #fff; padding: 70px 20px; text-align: center; border-bottom: 1px solid #222;">
+        <section style="background: rgba(20, 20, 20, 0.92); color: #fff; padding: 70px 20px; text-align: center; border-bottom: 1px solid #222;">
           <div style="max-width: 900px; margin: 0 auto;">
             <h2 style="font-family: var(--font-serif); font-size: 2.3rem; font-weight: 400; margin-bottom: 12px; color: #fff; letter-spacing: 0.05em;">How Zelo Works</h2>
             <p style="color: #aaa; font-size: 1.05rem; margin-bottom: 40px;">A streamlined onboarding process designed to get your profile live securely and quickly.</p>
@@ -1956,13 +2049,11 @@
                 <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: #fff;">Apply Online</h3>
                 <p style="color: #bbb; font-size: 0.95rem; line-height: 1.6; margin: 0;">Upload your profile details, verification info, and portfolio photos securely.</p>
               </div>
-
               <div style="background: #1b1b1b; padding: 28px; border-radius: 8px; border: 1px solid #2a2a2a;">
                 <span style="color: #d4af37; font-size: 1.5rem; font-weight: 800; display: block; margin-bottom: 10px;">02</span>
                 <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: #fff;">Get Approved</h3>
                 <p style="color: #bbb; font-size: 0.95rem; line-height: 1.6; margin: 0;">Our curation team reviews your submission within 24 hours. No fake profiles allowed — if a profile is reported we will contact you and if you cannot provide verification evidence within 72 hours, we reserve the right to cancel the subscription and remove the profile from the platform.</p>
               </div>
-
               <div style="background: #1b1b1b; padding: 28px; border-radius: 8px; border: 1px solid #2a2a2a;">
                 <span style="color: #d4af37; font-size: 1.5rem; font-weight: 800; display: block; margin-bottom: 10px;">03</span>
                 <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: #fff;">Go Live</h3>
@@ -1972,11 +2063,9 @@
           </div>
         </section>
 
-        <!-- FOUNDER STORY / WHY ZELO EXISTS SECTION -->
-        <section style="background: #0d0d0d; color: #fff; padding: 80px 20px; border-bottom: 1px solid #222;">
+        <section style="background: rgba(13, 13, 13, 0.92); color: #fff; padding: 80px 20px; border-bottom: 1px solid #222;">
           <div style="max-width: 750px; margin: 0 auto; text-align: left;">
             <h2 style="font-family: var(--font-serif); font-size: 2.3rem; font-weight: 400; margin-bottom: 25px; color: #fff; text-align: center; letter-spacing: 0.05em;">Why Zelo Exists</h2>
-            
             <div style="background: #161616; padding: 40px; border-radius: 8px; border: 1px solid #252525; box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
               <p style="font-size: 1.05rem; color: #ccc; line-height: 1.75; margin-bottom: 20px;">
                 Zelo Escorts was created as a transparent alternative to traditional, commission-based directories for Australian escorts.
@@ -1987,7 +2076,6 @@
               <p style="font-size: 1.05rem; color: #ccc; line-height: 1.75; margin-bottom: 25px;">
                 Our goal is simple: create a premium directory where independent providers can advertise transparently, communicate directly with clients, and retain full control of their business.
               </p>
-              
               <div style="border-top: 1px solid #222; padding-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; color: #888; font-size: 0.9rem;">
                 <span><strong>Zelo Escorts Team</strong> &mdash; Australian Owned &amp; Operated</span>
                 <span style="color: #d4af37;">Direct Support &amp; Response within 24h</span>
@@ -1998,13 +2086,12 @@
     </div>
 
     <!-- Roster Pricing Slots -->
-    <section style="background: #090909; padding: 90px 0;">
+    <section style="background: rgba(9, 9, 9, 0.92); padding: 90px 0;">
         <div class="container">
             <h2 style="text-align: center; margin-bottom: 12px; color: var(--text-main); font-family: var(--font-serif); font-size: 2.5rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em;">Join Our Premium Roster</h2>
             <p style="text-align: center; color: var(--text-muted); margin-bottom: 55px; font-size: 0.95rem; letter-spacing: 0.05em;">Select your advertising placement option to launch your portfolio profile live (37 of 50 founding slots remaining)</p>
             
             <div class="contact-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-                <!-- Plan 1: Standard ($49/mo) -->
                 <div class="pricing-card">
                     <div>
                         <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">Highly Requested</span>
@@ -2020,7 +2107,6 @@
                     </div>
                 </div>
 
-                <!-- Plan 2: 7-Day Pass ($25 AUD one-off) -->
                 <div class="pricing-card">
                     <div>
                         <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">Short-Term One-Off</span>
@@ -2038,7 +2124,6 @@
                     </div>
                 </div>
 
-                <!-- Plan 3: Spotlight Boost Add-On ($25 AUD one-off) -->
                 <div class="pricing-card addon-card">
                     <div>
                         <span class="addon-card-badge">Checkout Add-On</span>
@@ -2054,7 +2139,6 @@
                     </div>
                 </div>
 
-                <!-- Plan 4: Premium Banner & VIP ($99/mo) -->
                 <div class="pricing-card">
                     <div>
                         <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--bg-obsidian); padding: 5px 18px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em;">⭐ Premium</span>
@@ -2094,7 +2178,7 @@
     </section>
 
     <!-- National Geo-Targeted SEO Hub -->
-    <section style="background: #060606; color: var(--text-muted); padding: 60px 20px; font-family: var(--font-sans); font-size: 0.85rem; border-top: 1px solid var(--border-subtle); line-height: 1.8; width: 100%;">
+    <section style="background: rgba(6, 6, 6, 0.94); color: var(--text-muted); padding: 60px 20px; font-family: var(--font-sans); font-size: 0.85rem; border-top: 1px solid var(--border-subtle); line-height: 1.8; width: 100%;">
         <div style="max-width: 1340px; margin: 0 auto; text-align: left;">
             <h4 style="color: var(--accent); margin-bottom: 15px; font-size: 0.95rem; letter-spacing: 0.2em; text-transform: uppercase; font-family: var(--font-sans);">Zelo Escorts National Coverage Hub — Escorts Australia</h4>
             <p style="margin-bottom: 25px; color: var(--text-muted);">
@@ -2140,7 +2224,6 @@
                 Are you an independent provider looking to update your media assets, or a local adult-industry business wanting high-exposure visibility? Get in touch with our operations desk 24/7.
             </p>
             
-            <!-- Contact Phone & Admin Email Details -->
             <p style="margin-bottom: 25px; color: var(--accent-light); font-size: 0.95rem; letter-spacing: 0.05em;">
                 <strong>Concierge Desk:</strong> <a href="tel:0406133210" style="color: var(--accent); text-decoration: none;">0406 133 210</a> &nbsp;|&nbsp; <strong>Email:</strong> <a href="mailto:admin@zeloescorts.com.au" style="color: var(--accent); text-decoration: none;">admin@zeloescorts.com.au</a>
             </p>
@@ -2153,7 +2236,7 @@
             </div>
             
             <p style="color: #555555; font-size: 0.75rem; margin-top: 35px; border-top: 1px solid #151515; padding-top: 25px; letter-spacing: 0.08em;">
-                &copy; 2026 Zelo Escorts Australia. All rights reserved. 18+ Adult Directory &amp; Flat-Rate Advertising Platform. &nbsp;|&nbsp; <a href="terms.html" style="color: #8E8E8E; text-decoration: underline;">Terms &amp; Conditions</a>
+                &copy; 2026–2027 Zelo Escorts Australia. All rights reserved. 18+ Adult Directory &amp; Flat-Rate Advertising Platform. &nbsp;|&nbsp; <a href="terms.html" style="color: #8E8E8E; text-decoration: underline;">Terms &amp; Conditions</a>
             </p>
         </div>
     </footer>
@@ -2164,7 +2247,7 @@
         Live Chat With Us
     </a>
 
-    <!-- Interactive Filtering, Holiday Snow, VIP Spotlight Carousel, Gallery Rotation & Asset Protection -->
+    <!-- Interactive Filtering, Holiday Snow, Fireworks, Countdown, Interactive Sky, VIP Carousel & Asset Protection -->
     <script>
         // Top-half snow particles
         (function initHolidaySnow() {
@@ -2181,6 +2264,249 @@
                 flake.style.fontSize = `${10 + (i % 4) * 3}px`;
                 layer.appendChild(flake);
             }
+        })();
+
+        // Live Countdown to 2027 (AEDT / UTC+11)
+        (function initNewYearCountdown() {
+            const targetMs = Date.UTC(2026, 11, 31, 13, 0, 0); // Jan 1, 2027 00:00:00 AEDT
+            const dEl = document.getElementById('ny-days');
+            const hEl = document.getElementById('ny-hours');
+            const mEl = document.getElementById('ny-mins');
+            const sEl = document.getElementById('ny-secs');
+            const labelEl = document.getElementById('ny-countdown-label');
+            if (!dEl || !hEl || !mEl || !sEl) return;
+
+            function tick() {
+                const diff = targetMs - Date.now();
+                if (diff <= 0) {
+                    dEl.textContent = '00';
+                    hEl.textContent = '00';
+                    mEl.textContent = '00';
+                    sEl.textContent = '00';
+                    if (labelEl) labelEl.textContent = 'Welcome to 2027 (AEDT)';
+                    return;
+                }
+                const totalSec = Math.floor(diff / 1000);
+                const days = Math.floor(totalSec / 86400);
+                const hours = Math.floor((totalSec % 86400) / 3600);
+                const mins = Math.floor((totalSec % 3600) / 60);
+                const secs = totalSec % 60;
+                dEl.textContent = String(days).padStart(2, '0');
+                hEl.textContent = String(hours).padStart(2, '0');
+                mEl.textContent = String(mins).padStart(2, '0');
+                sEl.textContent = String(secs).padStart(2, '0');
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+
+        // Fireworks inside the Holiday/2027 Banner + Manual Volley Trigger
+        let triggerFireworksVolley = null;
+        (function initBannerFireworks() {
+            const canvas = document.getElementById('holiday-fireworks-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const palette = ['#F3E5AB', '#D4AF37', '#7dd3fc', '#ff6b6b', '#52b788', '#ffffff'];
+            const particles = [];
+
+            function resize() {
+                const parent = canvas.parentElement;
+                if (!parent) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = parent.clientWidth * dpr;
+                canvas.height = parent.clientHeight * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            function burst(x, y, count = 34) {
+                const color = palette[Math.floor(Math.random() * palette.length)];
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                    const speed = 1.2 + Math.random() * 3.1;
+                    particles.push({
+                        x, y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        decay: 0.014 + Math.random() * 0.014,
+                        radius: 1.5 + Math.random() * 2,
+                        color
+                    });
+                }
+            }
+
+            triggerFireworksVolley = function () {
+                const w = canvas.clientWidth || 900;
+                const h = canvas.clientHeight || 220;
+                burst(w * 0.2, h * 0.35, 38);
+                setTimeout(() => burst(w * 0.5, h * 0.28, 46), 160);
+                setTimeout(() => burst(w * 0.8, h * 0.38, 38), 320);
+            };
+
+            let lastAuto = 0;
+            function frame(now) {
+                const w = canvas.clientWidth || 900;
+                const h = canvas.clientHeight || 220;
+                ctx.clearRect(0, 0, w, h);
+
+                if (now - lastAuto > 1550) {
+                    burst(w * (0.14 + Math.random() * 0.72), h * (0.2 + Math.random() * 0.42), 28);
+                    lastAuto = now;
+                }
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.032;
+                    p.vx *= 0.985;
+                    p.alpha -= p.decay;
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.globalAlpha = Math.max(0, p.alpha);
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+
+            const launchBtn = document.getElementById('ny-launch-btn');
+            launchBtn?.addEventListener('click', () => {
+                if (triggerFireworksVolley) triggerFireworksVolley();
+            });
+        })();
+
+        // Interactive Ambient Constellation & Sparkle Background (pointer-reactive, click-to-spark)
+        (function initInteractiveBackground() {
+            const canvas = document.getElementById('ny-interactive-bg');
+            const toggleBtn = document.getElementById('ny-bg-toggle-btn');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let enabled = true;
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            const pointer = { x: width * 0.5, y: height * 0.35, active: false };
+            const sparks = [];
+
+            const starCount = Math.min(68, Math.max(28, Math.floor((width * height) / 28000)));
+            const stars = Array.from({ length: starCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                r: 0.9 + Math.random() * 1.9,
+                gold: Math.random() > 0.35
+            }));
+
+            function resize() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            window.addEventListener('pointermove', (e) => {
+                pointer.x = e.clientX;
+                pointer.y = e.clientY;
+                pointer.active = true;
+            }, { passive: true });
+
+            window.addEventListener('click', (e) => {
+                if (!enabled) return;
+                if (e.target.closest('a, button, input, video, .card')) return;
+                for (let i = 0; i < 14; i++) {
+                    const a = (Math.PI * 2 * i) / 14;
+                    const sp = 1.1 + Math.random() * 2.4;
+                    sparks.push({
+                        x: e.clientX,
+                        y: e.clientY,
+                        vx: Math.cos(a) * sp,
+                        vy: Math.sin(a) * sp,
+                        life: 1
+                    });
+                }
+            });
+
+            toggleBtn?.addEventListener('click', () => {
+                enabled = !enabled;
+                canvas.style.display = enabled ? 'block' : 'none';
+                toggleBtn.classList.toggle('active', enabled);
+                toggleBtn.textContent = enabled ? 'Interactive Sky: On' : 'Interactive Sky: Off';
+            });
+
+            function draw() {
+                if (!enabled) {
+                    requestAnimationFrame(draw);
+                    return;
+                }
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    if (s.x < 0 || s.x > width) s.vx *= -1;
+                    if (s.y < 0 || s.y > height) s.vy *= -1;
+
+                    if (pointer.active) {
+                        const dx = pointer.x - s.x;
+                        const dy = pointer.y - s.y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < 150 && dist > 1) {
+                            s.x -= (dx / dist) * 0.45;
+                            s.y -= (dy / dist) * 0.45;
+                        }
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = s.gold ? 'rgba(243, 229, 171, 0.72)' : 'rgba(125, 211, 252, 0.52)';
+                    ctx.fill();
+
+                    for (let j = i + 1; j < stars.length; j++) {
+                        const o = stars[j];
+                        const d = Math.hypot(s.x - o.x, s.y - o.y);
+                        if (d < 115) {
+                            ctx.strokeStyle = `rgba(212, 175, 55, ${(1 - d / 115) * 0.16})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.beginPath();
+                            ctx.moveTo(s.x, s.y);
+                            ctx.lineTo(o.x, o.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                for (let i = sparks.length - 1; i >= 0; i--) {
+                    const sp = sparks[i];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.life -= 0.032;
+                    if (sp.life <= 0) {
+                        sparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.fillStyle = `rgba(243, 229, 171, ${sp.life})`;
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, 2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(draw);
+            }
+            requestAnimationFrame(draw);
         })();
 
         // VIP Spotlight Auto-Rotating Carousel (Alternating Scarlett Voss & Skye Marie every rotation)
@@ -2213,7 +2539,6 @@
                 }
             ];
 
-            // Interleave their gallery images so every rotation switches between Scarlett Voss and Skye Marie
             const maxLen = Math.max(...profiles.map(p => p.images.length));
             const slides = [];
             for (let imgIdx = 0; imgIdx < maxLen; imgIdx++) {
@@ -2321,14 +2646,12 @@
             });
         }
 
-        // Disable right-click context menu on images, videos, and backgrounds
         document.addEventListener('contextmenu', function (e) {
             if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO' || e.target.classList.contains('image-placeholder')) {
                 e.preventDefault();
             }
         });
 
-        // Prevent dragging images or videos to desktop
         document.addEventListener('dragstart', function (e) {
             if (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO' || e.target.classList.contains('image-placeholder')) {
                 e.preventDefault();
@@ -2340,7 +2663,6 @@
             buttons.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
-            // Toggle SEO city description blocks
             const seoBlocks = document.querySelectorAll('.city-seo-block');
             seoBlocks.forEach(block => block.classList.remove('active-block'));
             const targetBlock = document.getElementById('seo-' + city);
@@ -2348,7 +2670,6 @@
                 targetBlock.classList.add('active-block');
             }
 
-            // Filter talent cards
             const cards = document.querySelectorAll('.talent-card');
             cards.forEach(card => {
                 const cities = (card.getAttribute('data-city') || '').split(' ');
@@ -2360,7 +2681,6 @@
             });
         }
 
-        // Hover Image Gallery Rotation Script with Smooth Fade
         document.querySelectorAll('.talent-card').forEach(card => {
             const imgDiv = card.querySelector('.hover-rotate');
             if (!imgDiv) return;
