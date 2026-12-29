@@ -245,7 +245,7 @@
         html {
             scroll-behavior: smooth;
             overflow-x: clip;
-            scroll-padding-top: 132px;
+            scroll-padding-top: 148px;
         }
 
         :root {
@@ -347,9 +347,9 @@
             background: linear-gradient(90deg, #000000, #141414, #000000);
             color: var(--accent-light);
             text-align: center;
-            padding: 10px 15px;
-            font-size: 0.8rem;
-            line-height: 1.35;
+            padding: 9px 15px;
+            font-size: 0.78rem;
+            line-height: 1.3;
             font-weight: 400;
             border-bottom: 1px solid var(--border-subtle);
             letter-spacing: 0.06em;
@@ -372,7 +372,7 @@
                 radial-gradient(circle at 80% 25%, rgba(125, 211, 252, 0.16), transparent 48%),
                 linear-gradient(180deg, #0a0f1a 0%, #0d1320 65%, #090c12 100%);
             border-bottom: 1px solid rgba(212, 175, 55, 0.45);
-            padding: 26px 18px 28px;
+            padding: 24px 18px 26px;
             text-align: center;
         }
 
@@ -393,7 +393,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
         }
 
         .ny-2027-eyebrow {
@@ -617,7 +617,7 @@
             background-color: rgba(9, 9, 9, 0.86);
             color: white;
             text-align: center;
-            padding: 20px 0 14px;
+            padding: 18px 0 12px;
             border-bottom: 1px solid var(--border-subtle);
             background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.06) 0%, transparent 60%);
         }
@@ -643,7 +643,7 @@
             background: rgba(9, 9, 9, 0.96);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 10px 0;
+            padding: 8px 0;
             margin-top: 0;
             position: sticky;
             top: var(--top-bar-h, 58px);
@@ -671,7 +671,7 @@
             background: transparent;
             border: 1px solid var(--border-subtle);
             color: var(--text-muted);
-            padding: 7px 14px;
+            padding: 6px 13px;
             border-radius: 30px;
             cursor: pointer;
             font-weight: 400;
@@ -709,9 +709,9 @@
         .compact-hero {
             background: linear-gradient(180deg, rgba(17, 17, 17, 0.88) 0%, rgba(9, 9, 9, 0.82) 100%);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 32px 20px 28px;
+            padding: 40px 20px 30px;
             text-align: center;
-            scroll-margin-top: 130px;
+            scroll-margin-top: 148px;
         }
 
         .compact-hero h2 {
@@ -1031,7 +1031,7 @@
             letter-spacing: 0.12em;
             color: var(--text-main);
             text-transform: uppercase;
-            scroll-margin-top: 130px;
+            scroll-margin-top: 148px;
         }
 
         .grid {
@@ -1489,7 +1489,7 @@
             }
             .vip-center-card { grid-template-columns: 1fr; }
             .vip-center-media { min-height: 280px; }
-            .compact-hero { padding-top: 28px; }
+            .compact-hero { padding-top: 34px; }
             .compact-hero h2 { font-size: 1.6rem; }
             .ny-countdown-grid { grid-template-columns: repeat(4, minmax(56px, 1fr)); gap: 6px; }
             .zelo-whatsapp-float { right: 16px; bottom: 20px; padding: 10px 16px; font-size: 0.72rem; }
@@ -2232,8 +2232,8 @@
             function updateOffsets() {
                 const barH = Math.ceil(bar.getBoundingClientRect().height) || 58;
                 document.documentElement.style.setProperty('--top-bar-h', `${barH}px`);
-                const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 56;
-                document.documentElement.style.scrollPaddingTop = `${barH + navH + 20}px`;
+                const navH = nav ? Math.ceil(nav.getBoundingClientRect().height) : 48;
+                document.documentElement.style.scrollPaddingTop = `${barH + navH + 22}px`;
             }
 
             updateOffsets();
