@@ -639,15 +639,14 @@
             font-family: var(--font-sans);
         }
 
-        /* Frozen City Navigation Filters — sits tight under header divider */
+        /* PATCH: non-sticky flow so tabs sit cleanly under the gold header line and never cover the hero headline */
         .filters {
             background: rgba(9, 9, 9, 0.96);
             backdrop-filter: blur(15px);
             border-bottom: 1px solid var(--border-subtle);
             padding: 7px 0;
             margin-top: 0;
-            position: sticky;
-            top: var(--top-bar-h, 44px);
+            position: static;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
         }
 
@@ -707,11 +706,11 @@
             color: var(--bg-obsidian);
         }
 
-        /* Ultra-Slim Compact Client-First Hero — clear below sticky filter bar, no top clipping */
+        /* Ultra-Slim Compact Client-First Hero */
         .compact-hero {
             background: linear-gradient(180deg, rgba(17, 17, 17, 0.88) 0%, rgba(9, 9, 9, 0.82) 100%);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 20px 20px 24px;
+            padding: 26px 20px 26px;
             text-align: center;
             scroll-margin-top: 104px;
         }
